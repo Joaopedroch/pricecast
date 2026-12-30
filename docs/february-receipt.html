@@ -128,7 +128,7 @@ th:first-child, td:first-child { text-align: left; padding-left: 0; }
 <section class="notes">
 <div>
 <h2>How to read it</h2>
-<p>Each receipt is one adult's basic basket for a month, as priced by <a href="https://www.dieese.org.br/cesta/">DIEESE</a>. The longer the receipt, the dearer the basket. It frays where the forecast stops being sure. Orange is a published price. The white dot is the forecast. In the North and Northeast the basket has no potato and less beef, so a shorter receipt there is not only a lower price.</p>
+<p>Each receipt is one adult's basic basket for a month, as priced by <a href="https://www.dieese.org.br/cesta/">DIEESE</a>. Its length is the cost: solid to the low end of the likely range, frayed to the high end. Orange is a published price. The white dot is the forecast. In the North and Northeast the basket has no potato and less beef, so a shorter receipt there is not only a lower price.</p>
 <h2>What does not add up</h2>
 <p>The five foods and the total come from <a href="https://github.com/Tokens4Humanity/pricecast/blob/main/docs/brazil-capitals-v2.md">two</a> <a href="https://github.com/Tokens4Humanity/pricecast/blob/main/docs/whole-basket.md">models</a>, so do not subtract one from the other. An <a href="https://github.com/Tokens4Humanity/pricecast/blob/main/docs/sao-paulo-v2.md">earlier model</a> warned that beef, rice and soybean oil would jump 10% in São Paulo. The one printed here does not.</p>
 </div>
@@ -397,7 +397,7 @@ function build() {
 <div class="published" id="november"></div><div class="published" id="february"></div></div>
 <div id="edge" role="slider" tabindex="0" aria-label="Try a total inside the likely range" aria-orientation="vertical"><svg aria-hidden="true"><path id="fray"/><path id="torn"/></svg><span class="nov"></span><span class="feb"></span><span id="knob"><svg width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="#fff" stroke="#05403d" stroke-width="3"/><path d="M11 4.6l3.4 4.4H7.6zM11 17.4l3.4-4.4H7.6z" fill="#05403d"/></svg></span><span id="marks"></span></div>
 <p class="past" id="past"></p></article>
-<div id="others" role="radiogroup" aria-label="All capitals, longest receipt first"><div class="rail"></div><div class="shelf" id="shelf">NO POTATO, LESS BEEF</div>${cities.map(strip).join("")}</div>
+<div id="others" role="radiogroup" aria-label="All capitals, dearest forecast first"><div class="rail"></div><div class="shelf" id="shelf">NO POTATO, LESS BEEF</div>${cities.map(strip).join("")}</div>
 <p class="sr" id="live" aria-live="polite"></p>`;
   $("edge").addEventListener("pointerdown", grab);
   $("edge").addEventListener("keydown", nudge);
