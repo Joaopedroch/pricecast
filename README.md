@@ -35,4 +35,6 @@ The newer v2 model disagrees. It gives no warning for any of the five foods. [Co
 
 A second question comes from [@victorrennan1](https://github.com/orgs/Tokens4Humanity/discussions/7#discussioncomment-20823804). When less food goes to waste on its way to the store, how much of the saving reaches the shopper? A first measurement in 11 Brazilian cities looks at the last step: [does a cheaper tomato at the wholesale market reach the shopper?](docs/pass-through.md)
 
+And what is a warning worth in reais? A family of four that knew every price for the next three months could save about R$44 a year by buying staples ahead. [See the ceiling, the forecasts and the swaps that need no forecast](docs/warning-worth.md).
+
 [Read the contribution guide](CONTRIBUTING.md) · [Join the cost of living discussion](https://github.com/orgs/Tokens4Humanity/discussions/7) · [Contributors](CONTRIBUTORS.md) · [Apache 2.0 license](LICENSE)
