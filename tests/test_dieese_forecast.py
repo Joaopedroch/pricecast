@@ -1,12 +1,17 @@
 """Offline tests for tools/dieese_forecast.py. Every price here is invented."""
 
+import contextlib
 import csv
+import io
 import math
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
+from unittest import mock
+from urllib.parse import parse_qs
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -103,10 +108,57 @@ class ParseDieeseHtml(unittest.TestCase):
         self.assertEqual(list(parsed.keys()), ["2026-03"])
         self.assertAlmostEqual(parsed["2026-03"]["Cesta"], 100.00)
 
+    def test_months_listed_before_publication_are_left_out(self):
+        html = dieese_row("11-2026", ["1.018,49"] + ["5,14"] * 13) + dieese_row("12-2026", ["-"] * 14)
+        self.assertEqual(list(df.parse_dieese_html(html)), ["2026-11"])
+
     def test_empty_or_malformed_html_returns_empty_dict(self):
         for bad in ("", "<html><body>No table</body></html>", "<tr><td>01-2026</td><td>10,00</td></tr>"):
             with self.subTest(bad=bad):
                 self.assertEqual(df.parse_dieese_html(bad), {})
+
+
+class RunDates(unittest.TestCase):
+    """Every command here runs on 8 January 2027."""
+
+    def run_main(self, *args):
+        today = datetime(2027, 1, 8, tzinfo=timezone.utc)
+        with (
+            mock.patch.object(df, "datetime", **{"now.return_value": today}),
+            contextlib.redirect_stdout(io.StringIO()),
+            contextlib.redirect_stderr(io.StringIO()),
+        ):
+            df.main(args)
+
+    def last_month_asked(self, *args):
+        web = mock.MagicMock()
+        web.open.return_value.read.return_value = b""
+        with (
+            tempfile.TemporaryDirectory() as folder,
+            mock.patch.object(df, "build_opener", return_value=web),
+            mock.patch.object(df, "list_dieese_capitals", return_value=([("1", "Vitória", "1988-10")], ["1"])),
+            mock.patch.object(df, "fetch_upstream"),
+        ):
+            self.run_main("fetch", "vitoria", "--data-dir", folder, *args)
+        return parse_qs(web.open.call_args.kwargs["data"].decode())["dataFinal"]
+
+    def test_fetch_asks_for_prices_up_to_the_current_month(self):
+        self.assertEqual(self.last_month_asked(), ["012027"])
+
+    def test_fetch_can_stop_at_the_month_of_a_past_forecast(self):
+        self.assertEqual(self.last_month_asked("--through", "2026-11"), ["112026"])
+        for bad in ("2026-13", "112026", "2026-11-30"):
+            with self.subTest(bad=bad), self.assertRaises(SystemExit):
+                self.last_month_asked("--through", bad)
+
+    def test_exchange_rates_have_no_last_month(self):
+        self.assertNotIn("dataFinal", df.BCB_FX_URL)
+
+    def test_forecast_is_dated_today_unless_told_otherwise(self):
+        for args, expected in (((), "2027-01-08"), (("--made", "2026-12-29"), "2026-12-29")):
+            with self.subTest(args=args), mock.patch.object(df, "forecast_city_v2", return_value=[]) as forecast:
+                self.run_main("forecast", "vitoria.html", *args)
+                self.assertEqual(forecast.call_args.kwargs["made_date"], expected)
 
 
 class CausalRollingZ(unittest.TestCase):
@@ -256,6 +308,14 @@ class BacktestSummary(unittest.TestCase):
         low, high = df.bootstrap_gain(mixed, draws=200)
         self.assertLessEqual(low, high)
         self.assertEqual((low, high), df.bootstrap_gain(mixed, draws=200))
+
+    def test_first_month_is_drawn_as_often_as_the_others(self):
+        # All of the gain is in January. Blocks that never wrap would draw it too rarely.
+        rows = [past("2026-01", 10.0, today=11.2)]
+        rows += [past(f"2026-{m:02d}", 10.0) for m in range(2, 13)]
+        low, high = df.bootstrap_gain(rows)
+        self.assertAlmostEqual(low, 0.0)
+        self.assertAlmostEqual(high, 2.0)
 
 
 class CommittedForecasts(unittest.TestCase):

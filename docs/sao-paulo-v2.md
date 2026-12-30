@@ -66,10 +66,10 @@ A quiet v2 is weak evidence that prices will stay calm, because it missed more t
 
 ```sh
 pip install -r requirements-v2.txt
-python tools/dieese_forecast.py fetch sao-paulo
+python tools/dieese_forecast.py fetch sao-paulo --through 2026-11
 # Save the World Bank monthly file as prices/dieese-v2/worldbank-pink-sheet-2026-12.xlsx
 python tools/dieese_forecast.py backtest prices/dieese-v2/sao-paulo.html
-python tools/dieese_forecast.py forecast prices/dieese-v2/sao-paulo.html
+python tools/dieese_forecast.py forecast prices/dieese-v2/sao-paulo.html --made 2026-12-29
 ```
 
 The World Bank file is the monthly prices `.xlsx` on its [commodity markets page](https://www.worldbank.org/en/research/commodity-markets). Run on macOS with Python 3.12 and the package versions available on 29 December 2026. Other versions may move a value by a cent, as happened with one price and one range limit in Vitória.

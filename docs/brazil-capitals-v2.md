@@ -17,13 +17,13 @@ Overall on São Paulo, v2 lowered average miss from `4.10%` to `3.84%` (`+0.26` 
 
 ## Blind results across 15 unseen capitals
 
-Evaluated untouched across all 15 unseen pre-2005 DIEESE capitals (`10,705` food-months from `2015-01` to `2026-11`), frozen v2 beat today's price in **15 of 15 capitals** and on **5 of 5 foods**, both across the full 12-year span and in the latest year (`2025-12` to `2026-11`). Confidence intervals use moving-block bootstrap (`L = 6`, `B = 5000`) clustered by calendar month so national price shocks are not treated as independent across cities.
+Evaluated untouched across all 15 unseen pre-2005 DIEESE capitals (`10,705` food-months from `2015-01` to `2026-11`), frozen v2 beat today's price in **15 of 15 capitals** and on **5 of 5 foods**, both across the full 12-year span and in the latest year (`2025-12` to `2026-11`). Confidence intervals use moving-block bootstrap (`L = 6`, `B = 5000`) clustered by calendar month so national price shocks are not treated as independent across cities. Corrected on 30 December 2026: the first version drew the middle months of a short period too often, which mainly affected the latest year (it said +0.82 to +1.68).
 
 | Period (15 blind capitals) | Frozen v2 | Today's price | Year-ago price | Gain vs. today (90% CI) | Capitals won |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| All (`2015-01` to `2026-11`, `n=10,705`) | **4.42%** | 5.65% | 14.97% | +1.24 pts (+0.93 to +1.56) | 15 / 15 |
-| `2015-01` to `2025-11` | 4.50% | 5.71% | — | +1.21 pts (+0.90 to +1.56) | 15 / 15 |
-| Latest year (`2025-12` to `2026-11`) | **3.50%** | 4.99% | — | +1.49 pts (+0.82 to +1.68) | 15 / 15 |
+| All (`2015-01` to `2026-11`, `n=10,705`) | **4.42%** | 5.65% | 14.97% | +1.24 pts (+0.93 to +1.54) | 15 / 15 |
+| `2015-01` to `2025-11` | 4.50% | 5.71% | — | +1.21 pts (+0.89 to +1.55) | 15 / 15 |
+| Latest year (`2025-12` to `2026-11`) | **3.50%** | 4.99% | — | +1.49 pts (+0.90 to +2.08) | 15 / 15 |
 
 In the `2025-09` to `2026-11` Vitória comparison window (`n = 75` forecasts), frozen v2 scored **4.29%** average miss against **6.36%** for unchanged prices (`-2.07` percentage points, a 33% relative error reduction).
 
@@ -82,10 +82,12 @@ Offline unit tests run with the Python standard library only. Running the full M
 python -m unittest discover -s tests
 pip install -r requirements-v2.txt
 python tools/dieese_forecast.py capitals
-python tools/dieese_forecast.py fetch vitoria --data-dir prices/dieese-v2
+python tools/dieese_forecast.py fetch vitoria --data-dir prices/dieese-v2 --through 2026-11
 # Save the World Bank Pink Sheet monthly file as prices/dieese-v2/worldbank-pink-sheet-*.xlsx
 python tools/dieese_forecast.py forecast prices/dieese-v2/vitoria.html --data-dir prices/dieese-v2 --made 2026-12-29 --out forecasts/brazil-2027-02/vitoria.csv
 ```
+
+These commands repeat the February 2027 forecast. For a new one, leave out `--through` and `--made`, and write to a new file. The tool then downloads every month DIEESE has published, forecasts three months after the last one and records today's date (UTC). The World Bank file and the exchange rates must reach that last month too. If one of them is late, stop earlier with `--through`.
 
 To repeat the past forecasts of one downloaded city, run the backtest. It takes under a minute on a 10-core laptop. The [São Paulo page](sao-paulo-v2.md) shows an example.
 

@@ -28,6 +28,10 @@ The next test is on record below, made on 2026-12-27 from public data through No
 
 The newer v2 model disagrees. It gives no warning for any of the five foods. [Compare both São Paulo forecasts and repeat the v2 test](docs/sao-paulo-v2.md).
 
+[How much of a state sales tax increase reaches grocery prices?](docs/icms-pass-through.md) A study of 16 areas failed a check designed to rule out other explanations. The team recorded a forecast for Campo Grande to test the idea in 2027.
+
+[How much of Brazil’s 2022 gasoline tax cut reached the pump?](docs/fuel-tax-pass-through.md) Across 27 states, larger cuts went with larger price drops. The size of the effect depends on how the study accounts for starting prices.
+
 ## Try it in your city
 
 1. **Choose a basket.** List five staples, their quantities, currency, location and public price sources. Keep the product sizes and units consistent.
@@ -35,6 +39,10 @@ The newer v2 model disagrees. It gives no warning for any of the five foods. [Co
 3. **Compare three guesses.** Score your forecast against today's price and the price in the same month last year. Report the error for each food and the whole basket.
 4. **Count misses and false alarms.** If you predict a jump, define the threshold in advance. Publish every outcome.
 
+The whole basket has a forecast too. [See what it should cost in 16 capitals in February 2027](docs/whole-basket.md).
+
 A second question comes from [@victorrennan1](https://github.com/orgs/Tokens4Humanity/discussions/7#discussioncomment-20823804). When less food goes to waste on its way to the store, how much of the saving reaches the shopper? A first measurement in 11 Brazilian cities looks at the last step: [does a cheaper tomato at the wholesale market reach the shopper?](docs/pass-through.md)
+
+Not every idea works. Before adding weather data to a forecast, see [what we tried and why we left it out](docs/experiments/weather/llm-thought-process.md).
 
 [Read the contribution guide](CONTRIBUTING.md) · [Join the cost of living discussion](https://github.com/orgs/Tokens4Humanity/discussions/7) · [Contributors](CONTRIBUTORS.md) · [Apache 2.0 license](LICENSE)
