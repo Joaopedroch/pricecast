@@ -68,10 +68,18 @@ A buyer needs one month of food in the target month. The buyer can pay the shelf
 
 ## Smallest effect
 
-The half-width of each interval is the smallest gain that test can tell from zero. The world figure from development will be written here before the final years are opened.
+The half-width of each interval is the smallest gain that test can tell from zero. In development the 90% interval of the main figure, the world skill of the 10% warning, was 1.6 points wide on each side over 84 months. The final years have about 47 months, so we expect about 2 points. A world gain under 2% would be too small to see.
 
 ## What would change our mind
 
 - If the world interval includes zero, or fewer than a quarter of the countries tested pass, we say that warnings do not work in general and name the places where they do.
 - If the wrong-time forecasts keep more than half of the gain, we say that the method knows places, not moments.
 - If the rule saves no more than the better of never and always buying ahead, we say the forecast has no use for buyers, even where it has skill.
+
+## Changes before the final years
+
+Made on 30 December 2026, after the development scores and before any final-year score.
+
+- **The 25% jump.** Averaging the gain over countries broke down in development. In a few countries such jumps almost never happen, the usual rate's error is close to zero, and one false alarm there outweighs all other countries. For this target only, the method and the guess to beat were chosen by the gain on the average error of all countries. We report both figures. By the first measure, boosted trees lost 23% to the recent rate and only the same-season rate gained anything. By the second they gained 7%.
+- **Unconfirmed currency changes.** Mauritania's November 2026 prices came in the old currency, ten times too high. A change of unit under three months old is now dropped until later months confirm it. This was seen in the coverage check, not in a score.
+- **What was chosen.** Boosted trees with outside drivers for the 10% jump, the middle price and the ranges. Boosted trees with prices only for the 25% jump. The guess to beat is the whole past for 10% and the latest 36 months for 25%. All scores are in [`world-warnings-results/development.json`](world-warnings-results/development.json).
