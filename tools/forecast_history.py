@@ -52,6 +52,7 @@ class File:
     moved_to: str = ""
     moved_from: str = ""
     problem: str = ""
+    exists: bool = False
 
 
 def git(repo, *args):
@@ -244,6 +245,7 @@ def history(repo=".", folder="forecasts", ref="HEAD"):
             current[path.relative_to(root).as_posix()] = path.read_bytes()
     for path, data in current.items():
         file = files.setdefault(path, File(path))
+        file.exists = True
         rows, file.problem = parse(data)
         add(file, rows)
         compare(file, rows, f"the file cannot be read: {file.problem}" if file.problem else "")

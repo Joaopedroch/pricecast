@@ -145,6 +145,15 @@ def edit_in_merge(repo):
     repo.commit("2027-03-20", "Merge")
 
 
+def drop_in_merge(repo):
+    """Merge a branch with a new forecast but throw its files away."""
+    repo.git("checkout", "-q", "-b", "side")
+    repo.write("late-2027-02.csv", FILE)
+    repo.commit("2026-12-29")
+    repo.git("checkout", "-q", "main")
+    repo.git("merge", "-q", "--no-ff", "-s", "ours", "side", "-m", "Merge")
+
+
 def edit_without_commit(repo):
     repo.edit(TARGET, "11.00", "12.50")
 
@@ -243,6 +252,7 @@ CHEATS = [
     ("Add an edited copy, then delete the original", copy_then_delete, "changed"),
     ("Replace the file with a rewritten one", rename_and_rewrite, "removed"),
     ("Hide the edit inside a merge", edit_in_merge, "changed"),
+    ("Merge a forecast but drop its file", drop_in_merge, "removed"),
     ("Edit without a commit", edit_without_commit, "changed"),
     ("Break the file so it cannot be read", break_file, "removed"),
     ("Move the file out of the folder", move_out, "removed"),
@@ -356,8 +366,10 @@ def v2_forecasts(path):
     """Yield the past forecasts saved by `dieese_forecast.py backtest --out`."""
     groups = {}
     for _, row in score.read(path, ["made", "target", "product", "forecast", "prob", "q10", "q90"]):
+        watch = board.dieese_forecast.WATCH_THRESHOLD
+        warning = row["prob"] and ("yes" if float(row["prob"]) >= watch else "no")
         cells = {"product": row["product"], "price": row["forecast"], "prob_jump_10pct": row["prob"],
-                 "q10": row["q10"], "q90": row["q90"]}
+                 "q10": row["q10"], "q90": row["q90"], "warning": warning}
         groups.setdefault((row["made"], row["target"]), []).append(cells)
     for (made, target), rows in groups.items():
         yield made, target, "v2", rows
@@ -370,7 +382,7 @@ def fixed(value):
 
 def write_replay(repo, forecasts):
     """Commit every past forecast on the 15th of the month after its last price."""
-    names = ["made", "month", "product", "price", "prob_jump_10pct", "q10", "q90", "label"]
+    names = ["made", "month", "product", "price", "prob_jump_10pct", "q10", "q90", "warning", "label"]
     by_day = {}
     for city, month, target, rule, rows in forecasts:
         by_day.setdefault(f"{board.shift(month, 1)}-15", []).append((city, target, rule, rows))
@@ -379,7 +391,7 @@ def write_replay(repo, forecasts):
             lines = [names]
             for row in rows:
                 values = [fixed(row[name]) for name in names[3:7]]
-                lines.append([day, target, row["product"], *values, "backdated replay"])
+                lines.append([day, target, row["product"], *values, row.get("warning", ""), "backdated replay"])
             repo.write(f"{city}-{target}-{rule}.csv", page.csv_text(lines))
         repo.commit(day, f"Backdated replay for {day}")
 
@@ -412,7 +424,7 @@ def replay(cities, backtests, prices_folder, today):
         "They were written today, dated in the past and scored with the code of the real scoreboard, "
         "to test it. The simple rule expects half of the last monthly change again. "
         "The copy repeats today's price and the range of the past, so it must tie. "
-        "One edit and six deletions were made on purpose. Links to the files do not work here."
+        "One edit and six deletions were made on purpose."
     )
     with tempfile.TemporaryDirectory() as folder:
         repo = Repo(folder)
@@ -429,7 +441,7 @@ def replay(cities, backtests, prices_folder, today):
 # --- Error rates of the verdicts ----------------------------------------------
 
 
-def power(runs=300, foods=5, seed=1):
+def power(runs=400, foods=5, seed=2):
     """Share of simulated records called too narrow, too wide or better by mistake.
 
     Three-month changes overlap, and half of each monthly shock is shared by all foods.

@@ -79,6 +79,9 @@ class History(Folder):
         text, _, after, _ = self.build(repo, prices)
         self.assertEqual([e.f for e in after], [e.f for e in before])
         self.assertIn("price was 11.00, now 12.50", text)
+        self.assertIn(f"](../forecasts/{replay.TARGET})", text)
+        repo.path(replay.TARGET).unlink()
+        self.assertNotIn("](../forecasts", self.build(repo, prices)[0])
 
     def test_part_of_a_history_is_refused(self):
         repo = self.repo({replay.TARGET: replay.FILE})
@@ -166,6 +169,12 @@ class Scores(Folder):
         self.assertGreater(result.high - result.low, 0.2)
         self.assertEqual(result, board.average(pairs))
         self.assertIsNone(board.average([]))
+
+    def test_few_blocks_widen_the_interval(self):
+        # Student's t for 97.5% is 3.182 with 3 degrees of freedom and 2.131 with 15.
+        self.assertAlmostEqual(board.widen(24), 3.182 / 1.96 * (4 / 3) ** 0.5, delta=0.03)
+        self.assertAlmostEqual(board.widen(96), 2.131 / 1.96 * (16 / 15) ** 0.5, delta=0.01)
+        self.assertFalse(board.average([(f"2020-{m:02}", m) for m in range(1, 12)]).spread)
 
     def test_no_verdict_before_enough_months(self):
         pairs = [(f"2020-{m:02}", 0) for m in range(1, 13)]

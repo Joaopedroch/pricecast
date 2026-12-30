@@ -426,6 +426,24 @@ class Average:
     count: int
     months: int
 
+    @property
+    def spread(self):
+        """False when there are too few months to say anything about luck."""
+        return self.months >= 2 * BLOCK
+
+
+def widen(months):
+    """How much wider the interval must be with few blocks of months.
+
+    Resampling a handful of blocks gives intervals that are too narrow. This uses
+    Student's t (series in 1/v) with one block per degree of freedom, less one.
+    """
+    blocks = max(months / BLOCK, 2)
+    z, v = 1.959964, blocks - 1
+    t = z + (z**3 + z) / (4 * v) + (5 * z**5 + 16 * z**3 + 3 * z) / (96 * v**2)
+    t += (3 * z**7 + 19 * z**5 + 17 * z**3 - 15 * z) / (384 * v**3)
+    return t / z * math.sqrt(blocks / v)
+
 
 def average(pairs, draws=2000, seed=0):
     """Mean of (month, value) pairs with a 95% interval from blocks of months."""
@@ -449,7 +467,8 @@ def average(pairs, draws=2000, seed=0):
     means.sort()
     whole = sum(b for _, b in sums)
     value = math.fsum(a for a, _ in sums) / whole
-    return Average(value, means[int(0.025 * draws)], means[int(0.975 * draws) - 1], whole, n)
+    low, high = means[int(0.025 * draws)], means[int(0.975 * draws) - 1]
+    return Average(value, value - widen(n) * (value - low), value + widen(n) * (high - value), whole, n)
 
 
 def coverage_verdict(level, result):
@@ -459,7 +478,7 @@ def coverage_verdict(level, result):
         return "too narrow"
     if result.low > level / 100:
         return "too wide"
-    return "in line with the claim"
+    return "fits the claim"
 
 
 def gain_verdict(result):

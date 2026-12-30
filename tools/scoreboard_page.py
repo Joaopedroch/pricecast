@@ -41,6 +41,10 @@ class Range:
     point: float
     actual: float | None = None
 
+    @property
+    def text(self):
+        return f"{percent(self.low, True)[:-1]} to {percent(self.high, True)}"
+
 
 @dataclass
 class Table:
@@ -102,8 +106,9 @@ def describe(row):
     )
 
 
-def file_link(path):
-    return Link(path, FOLDER + path)
+def linker(files, replay):
+    """Link only to files a reader can open, so no page has a dead link."""
+    return lambda path: Link(path, FOLDER + path) if files[path].exists and not replay else path
 
 
 # --- Layout -----------------------------------------------------------------
@@ -111,6 +116,7 @@ def file_link(path):
 
 def compose(files, summaries, other, problems, today, guesses, gain_verdict, replay="", recent=RECENT):
     """Return the blocks of the page."""
+    file_link = linker(files, replay)
     entries = [e for s in summaries.values() for e in s["entries"]]
     rows = [row for file in files.values() for row in file.rows.values()]
     count = Counter(e.state for e in entries)
@@ -146,7 +152,7 @@ def compose(files, summaries, other, problems, today, guesses, gain_verdict, rep
     blocks += listing(summaries, "pending", "Waiting for a price", None)
     if count["scored"]:
         blocks += listing(summaries, "scored", "Forecast by forecast", recent)
-    blocks += tampering(files, bad, bool(replay))
+    blocks += tampering(files, bad, file_link, bool(replay))
     out = [e for e in entries if e.state == "not counted"]
     if out or other:
         blocks.append(Text("heading", ["Not counted"]))
@@ -197,7 +203,7 @@ def results(summaries, guesses, gain_verdict):
     verdicts = []
     for name, s in summaries.items():
         for guess, (_, _, _, gain) in s["guesses"].items():
-            span = f"{gain.low:+.2f} to {gain.high:+.2f}" if gain.months > 1 else "n/a"
+            span = f"{gain.low:+.2f} to {gain.high:+.2f}" if gain.spread else "n/a"
             verdicts.append([f"{name} against {guesses[guess].lower()}", f"{gain.value:+.2f}", span, gain_verdict(gain)])
     blocks.append(Text("paragraph", ["How many points the forecast gained, and whether luck could explain it:"]))
     blocks.append(Table(["Comparison", "Gain", "95% range", "Verdict"], verdicts, (1, 2)))
@@ -219,31 +225,39 @@ def skill_text(penalty):
 
 
 def ranges(summaries):
-    table = []
+    cover, cost = [], []
     for name, s in summaries.items():
         for level, inside, verdict, penalty in s["ranges"]:
-            span = f"{100 * inside.low:.0f}% to {100 * inside.high:.0f}%" if inside.months > 1 else "n/a"
-            table.append([name, f"{level}%", percent(100 * inside.value), span, verdict, *skill_text(penalty)])
-    if not table:
+            span = f"{max(100 * inside.low, 0):.0f}% to {min(100 * inside.high, 100):.0f}%" if inside.spread else "n/a"
+            cover.append([f"{name}, {level}% range", percent(100 * inside.value), span, verdict])
+            cost.append([f"{name}, {level}% range", *skill_text(penalty)])
+    if not cover:
         return []
     return [
         Text("heading", ["Are the ranges honest?"]),
+        Text("paragraph", ["An 80% range should hold the real price 8 times in 10."]),
+        Table(["Model", "Covered", "95% range", "Verdict"], cover, (1, 2)),
         Text("paragraph", [
-            "An 80% range should hold the real price 8 times in 10. The penalty is the width of the range "
-            "plus a fine for each miss, in percent of the price. A good range is narrow and rarely wrong. "
-            "Skill compares it with a range made only from past price changes: 0% is a tie."
+            "The interval score is the width of the range plus a fine for each miss, in percent of the price. "
+            "Lower is better: a good range is narrow and rarely wrong. History is the score of a range "
+            "made only from past price changes. A skill of 0% is a tie with it."
         ]),
-        Table(["Model", "Claim", "Covered", "95% range", "Verdict", "Penalty", "History", "Skill"], table, (1, 2, 3, 5, 6, 7)),
+        Table(["Model", "Interval score", "History", "Skill"], cost, (1, 2, 3)),
     ]
 
 
 def chances(summaries):
-    table, bins = [], []
+    table, details = [], []
     for name, s in summaries.items():
         for jump, n, penalty, groups in s["chances"]:
-            table.append([name, f"{jump}% rise", f"{n:,}", *skill_text(penalty)])
-            for low, high, size, said, happened in groups:
-                bins.append([name, f"{low}% to {high}%", f"{size:,}", percent(100 * said), percent(100 * happened / size)])
+            label = f"{name}, rise of {jump}%"
+            table.append([label, f"{n:,}", *skill_text(penalty)])
+            details.append(Details(label, [Table(
+                ["Chance given", "Forecasts", "Average", "Happened"],
+                [[f"{low}% to {high}%", f"{size:,}", percent(100 * said), percent(100 * happened / size)]
+                 for low, high, size, said, happened in groups],
+                (1, 2, 3),
+            )]))
     if not table:
         return []
     return [
@@ -253,9 +267,9 @@ def chances(summaries):
             "Lower is better: 0 is perfect, and saying 50% every time gives 0.25. "
             "History is the score of always giving the share of past jumps."
         ]),
-        Table(["Model", "Event", "Forecasts", "Brier score", "History", "Skill"], table, (2, 3, 4, 5)),
+        Table(["Model", "Forecasts", "Brier score", "History", "Skill"], table, (1, 2, 3, 4)),
         Text("paragraph", ["When a model says 30%, it should happen about 3 times in 10:"]),
-        Table(["Model", "Chance given", "Forecasts", "Average chance", "Happened"], bins, (2, 3, 4)),
+        *details,
     ]
 
 
@@ -307,23 +321,25 @@ def listing(summaries, state, title, recent):
     return [Text("heading", [title]), Text("paragraph", [text]), *blocks]
 
 
-def tampering(files, bad, short):
+def tampering(files, bad, file_link, short):
     blocks = [Text("heading", ["Has anyone changed a forecast?"])]
     if bad:
         blocks.append(Table(
             ["File", "What happened", "First commit"],
-            [[file_link(row.path) if not row.removed.startswith("the file was deleted") else row.path,
-              describe(row), row.commit[:7]] for row in bad],
+            [[file_link(row.path), describe(row), row.commit[:7]] for row in bad],
         ))
     else:
         blocks.append(Text("paragraph", ["No. Every committed row still has its first values."]))
-    late = [
-        [file.path, ", ".join(row.key), name, f"{day}: " + ("accepted" if ok else "ignored")]
+    late = Counter(
+        (file.path, name, str(day), "used" if ok else "ignored, too late")
         for file in files.values() for row in file.rows.values() for name, (_, day, ok) in row.filled.items()
-    ]
+    )
     if late:
-        blocks.append(Text("small heading", ["Blanks filled in later"]))
-        blocks.append(Table(["File", "Forecast", "Column", "Filled in"], late))
+        blocks.append(Text("small heading", ["Blanks filled in after the first commit"]))
+        blocks.append(Table(
+            ["File", "Column", "Date", "Rows", "Decision"],
+            [[file_link(path), name, day, str(n), decision] for (path, name, day, decision), n in late.items()],
+        ))
     problems = [[file.path, file.problem] for file in files.values() if file.problem]
     if problems:
         blocks.append(Text("small heading", ["Files with errors"]))
@@ -353,7 +369,7 @@ def md(part):
         body = part.text.rstrip()
         return f"**{md(body)}**" + part.text[len(body):]
     if isinstance(part, Range):
-        return f"{percent(part.low, True)} to {percent(part.high, True)}"
+        return part.text
     text = escape(re.sub(r"\s", " ", clean(part)), quote=False)
     return re.sub(r"([\\|\[\]*_`])", r"\\\1", text)
 
@@ -393,8 +409,8 @@ p{margin:.5rem 0 .9rem}a{color:inherit;text-underline-offset:.15em}
 .wide{overflow-x:auto;margin:.6rem 0 1rem}
 table{border-collapse:collapse;width:100%;font-size:.86rem;line-height:1.35}
 th{font-weight:600;color:var(--soft);vertical-align:bottom}
-th,td{text-align:left;padding:.42rem .55rem .42rem 0;border-bottom:1px solid var(--line);vertical-align:top}
-td{overflow-wrap:break-word;min-width:3.2rem}td:first-child{min-width:6rem}
+th,td{text-align:left;padding:.42rem .5rem .42rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+td{overflow-wrap:break-word;min-width:3.2rem}td:first-child{min-width:5rem}.r{white-space:nowrap}
 .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 th.n,.w{white-space:normal}
 details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:.65rem 0;font-weight:600}
@@ -410,7 +426,7 @@ def strip(r):
     def x(value):
         return round(4 + 92 * (min(max(value, -20), 30) + 20) / 50, 1)
 
-    title = f"Range {percent(r.low, True)} to {percent(r.high, True)}, forecast {percent(r.point, True)}"
+    title = f"Range {r.text}, forecast {percent(r.point, True)}"
     shapes = [
         f'<line x1="{x(0)}" x2="{x(0)}" y1="0" y2="14" stroke="var(--soft)"/>',
         f'<rect x="{x(r.low)}" y="5" width="{max(round(x(r.high) - x(r.low), 1), 1)}" height="4" rx="2" fill="var(--quiet)"/>',
@@ -421,8 +437,7 @@ def strip(r):
         title += f", result {percent(r.actual, True)}"
         shapes.append(f'<path d="M{a} 2l5 5-5 5-5-5z" fill="none" stroke="var(--ink)" stroke-width="1.5"/>')
     return (
-        f'{percent(r.low, True)} to {percent(r.high, True)}'
-        f'<svg width="100" height="14" viewBox="0 0 100 14" role="img"><title>{escape(title)}</title>{"".join(shapes)}</svg>'
+        f'{r.text}<svg width="100" height="14" viewBox="0 0 100 14" role="img"><title>{escape(title)}</title>{"".join(shapes)}</svg>'
     )
 
 
@@ -447,7 +462,7 @@ def body(blocks):
         elif isinstance(block, Table):
             def cell(tag, i, part):
                 long = " w" if len(str(part)) > 24 and not isinstance(part, Range) else ""
-                return f'<{tag} class="n{long}">{web(part)}</{tag}>' if i in block.numbers else f"<{tag}>{web(part)}</{tag}>"
+                return f'<{tag} class="n{long}">{web(part)}</{tag}>' if i in block.numbers else f"<{tag}{' class=r' if isinstance(part, Range) else ''}>{web(part)}</{tag}>"
 
             if block.folded:
                 lines.append(f"<details><summary>{web(block.folded)}</summary>")
