@@ -39,7 +39,7 @@ We named six traits in the plan. Each is known on the day of the forecast. The t
 | Food inflation above 30% a year | +6.6% | +2.1% | +4.5 (+1.9 to +6.8) | 5 | yes, but unclear |
 | Five or more markets report the food | +3.4% | −2.0% | +5.3 (+2.7 to +8.6) | 17 | **no** |
 
-By the rule in the plan, the last trait does not count. The inflation trait rests on five countries.
+By the rule in the plan, the last trait does not count. The inflation trait rests on five countries. "Local crop" is read from the name of the food: maize, millet, beans or cassava count, but flour, oil, bread, imported rice and rice without a stated origin do not.
 
 We then counted how many of the first three good signs a price has: local crop, large swing, and prices that move. **This cut was chosen after the test, so treat it as a lead.**
 
