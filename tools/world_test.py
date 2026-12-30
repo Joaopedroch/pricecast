@@ -177,6 +177,32 @@ def run(folder, only=None):
 # --- Report -------------------------------------------------------------------
 
 
+def common(data, target, guess, keep, end="", least=5):
+    """The same score for the shared move of a food: all its markets in a country together.
+
+    One market's price can be a bad reading that corrects itself. The middle of five or more
+    markets cannot, so skill that is left here is skill on real moves.
+    """
+    keep = keep & np.isfinite(guess)
+    y = data.y if target == "middle" else (data.y >= JUMPS[target]).astype(float)
+    usual = np.zeros(len(y)) if target == "middle" else data.rows[f"usual_{target}{end}"].astype(float)
+    frame = pd.DataFrame({"c": data.c, "food": data.rows["food"], "end": data.end, "y": y, "guess": guess, "usual": usual})[keep]
+    groups = frame.groupby(["c", "food", "end"])
+    size = groups.size()
+    month = groups.median() if target == "middle" else groups.mean()
+    month = month[size >= least].reset_index()
+    miss = (lambda a: np.abs(a)) if target == "middle" else (lambda a: a**2)
+    month["a"], month["b"] = miss(month["usual"] - month["y"]), miss(month["guess"] - month["y"])
+    flat = month.groupby(["c", "end"])[["a", "b"]].mean().reset_index()
+    shape = len(data.countries), len(data.months)
+    out = []
+    for name in ("a", "b"):
+        table = np.full(shape, np.nan)
+        table[flat["c"], flat["end"]] = flat[name]
+        out.append(table)
+    return out
+
+
 def base_of(picked, target):
     """Which usual rate is the guess to beat, as chosen in development."""
     return "_recent" if picked[target]["against"].endswith("recent") else ""
@@ -318,9 +344,10 @@ def report(folder):
 
     # Tests meant to break the main result.
     checks = {}
-    for key, label in (("final 10 twin", "with outside drivers swapped in or out"), ("final 10 momentum", "momentum"),
+    for key, label in (("final 10 twin", "prices only"), ("final 10 momentum", "momentum"),
                        ("final 10 trend gap", "trend gap (ALPS idea)"), ("final 10 scrambled", "scrambled past")):
         checks[label] = w.world(*tables(data, "10", load(key), keep))
+    checks["gain from outside drivers alone"] = w.world(tables(data, "10", load("final 10 twin"), keep)[1], b)
     checks["same season"] = w.world(*tables(data, "10", data.rows["same_10"].astype(float), keep))
     fold = np.full(len(data.y), np.nan)
     for k in range(FOLDS):
@@ -346,6 +373,8 @@ def report(folder):
     checks["leave one year out"] = years
     moving = keep & (np.nan_to_num(data.rows["still"]) < 0.5)
     checks["without markets where most months show no change"] = w.world(*tables(data, "10", guesses["10"], moving))
+    checks["shared move of five or more markets"] = {
+        t: w.world(*common(data, t, guesses[t], keep, base_of(picked, t))) for t in guesses}
     out["checks"] = checks
 
     happened = (data.y >= JUMPS["10"]).astype(float)
