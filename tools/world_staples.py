@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from world_prices import FOLDER, KEYS, median_rows, steps  # noqa: E402
+from world_prices import FOLDER, median_rows, read, steps  # noqa: E402
 
 SEED = 20261230
 AHEAD = 3
@@ -97,8 +97,11 @@ def seasonal(change, ahead, shift=0):
     return mean, trend, years
 
 
-def country_rows(x, rate, foods, ahead=AHEAD, relative=False, shift=0, live=False):
-    """One row per series and origin month that can be scored, or forecast when `live`."""
+def country_rows(x, rate, foods, ahead=AHEAD, relative=False, shift=0, live=None):
+    """One row per series and origin month that can be scored.
+
+    With `live`, a column number: rows to forecast from that month on, scored or not.
+    """
     index = food_index(x, foods)
     if relative:
         x = x - index
@@ -132,8 +135,10 @@ def country_rows(x, rate, foods, ahead=AHEAD, relative=False, shift=0, live=Fals
     f["own_3_still"] = f["own_3"] * f["still"]
     year_ago = lag(x, 12 - ahead) - x
     ok = np.isfinite(x) & np.isfinite(f["season"])
-    if not live:
+    if live is None:
         ok &= np.isfinite(future) & np.isfinite(year_ago)
+    else:
+        ok[:, :live] = False
     i, t = np.nonzero(ok)
     rows = {name: value[i, t].astype(np.float32) for name, value in f.items()}
     rows.update(i=i, t=t, y=future[i, t], year_ago=year_ago[i, t], food=foods[i], size=size)
@@ -462,7 +467,8 @@ def test(data, choice, countries, train_countries, cross=False):
     for name, chosen in pick.items():
         t = monthly(rows, loss, chosen)
         ok = (np.isfinite(t["today"]).sum(axis=1) >= 12)
-        checks[name] = {**world(t["today"][ok], t[method][ok]), "countries": int(ok.sum())}
+        if ok.sum() >= 3:
+            checks[name] = {**world(t["today"][ok], t[method][ok]), "countries": int(ok.sum())}
     checks["6-month blocks"] = world(today, mine, length=6)
     each = gain(today, mine)
     alone = [np.nanmean(np.delete(each, k)) for k in range(len(each))]
@@ -500,6 +506,64 @@ def test(data, choice, countries, train_countries, cross=False):
     return out, by_country
 
 
+def label(row):
+    return (f"{row.iso3} | {row.market} | {row.commodity} | {row.unit} | {row.currency}"
+            f" | {row.pricetype} | {row.market_id}-{row.commodity_id}")
+
+
+def forecast(data, choice, countries, targets, oldest, markets=5):
+    """Forecast each target month from the latest price of each series.
+
+    The model learns from all countries. At most `markets` markets per food and country are
+    kept: those with the most monthly prices. Returns (forecasts, prices they start from).
+    """
+    series, months, x, _, _ = data
+    ahead_of = pd.period_range(months[0], targets[-1], freq="M").astype(str).tolist()
+    seen = np.isfinite(x)
+    latest = np.where(seen.any(axis=1), x.shape[1] - 1 - np.argmax(seen[:, ::-1], axis=1), -1)
+    first = months.index(oldest)
+    size = pd.Series(seen.sum(axis=1), index=series.index)
+    fresh = series[(latest >= first) & series["iso3"].isin(countries)]
+    rank = size[fresh.index].groupby([fresh["iso3"], fresh["commodity_id"]]).rank(ascending=False, method="first")
+    chosen = set(fresh.index[rank <= markets])
+    forecasts, known = [], {}
+    names = {i: label(series.loc[i]) for i in chosen}
+    for ahead in range(1, ahead_of.index(targets[-1]) - first + 1):
+        train = collect(data, countries, ahead=ahead)
+        rows = collect(data, countries, ahead=ahead, live=first)
+        keep = np.array([i in chosen and latest[i] == t and t + ahead < len(ahead_of) and
+                         ahead_of[t + ahead] in targets for i, t in zip(rows["i"], rows["t"])], bool)
+        rows = only(rows, keep)
+        if choice["method"] == "pooled":
+            use = train["t"] >= months.index(TRAIN)
+            train = only(train, use)
+            beta = fit(matrix(train), train["y"], weights(train["c"], train["t"], train["food"]), choice["absolute"])
+            change = predict(beta, matrix(rows))
+        else:
+            change = season_guess(rows, choice["season_trend"], choice["season_k"])
+        for i, t, move in zip(rows["i"], rows["t"], change):
+            month, today = ahead_of[t + ahead], float(np.exp(x[i, t]))
+            forecasts.append((month, names[i], today * float(np.exp(move)), float(np.exp(move)) >= 1.1))
+            known[names[i], months[t]] = today
+            year_ago = t + ahead - 12
+            if np.isfinite(x[i, year_ago]):
+                known[names[i], months[year_ago]] = float(np.exp(x[i, year_ago]))
+    return sorted(forecasts, key=lambda r: (r[1], r[0])), sorted((n, m, p) for (n, m), p in known.items())
+
+
+def outcomes(rows, products, base, targets, published):
+    """Known prices plus the target months found in newer price files, dated `published`."""
+    rows = rows[rows["month"].isin(targets)]
+    rows = rows.assign(product=[label(r) for r in rows.itertuples()])
+    rows = rows[rows["product"].isin(products)].sort_values(["product", "month"])
+    new = pd.DataFrame({"product": rows["product"], "month": rows["month"],
+                        "published": published, "price": rows["price"].astype(str)})
+    return pd.concat([base, new], ignore_index=True)
+
+
+FORECAST = Path("forecasts/world-2027/forecasts.csv")
+KNOWN = Path("forecasts/world-2027/known-prices.csv")
+TARGETS = ["2027-01", "2027-02", "2027-03"]
 CHOICE, RESULT = Path("docs/world-staples-method.json"), Path("docs/world-staples-results.json")
 TABLE = Path("docs/world-staples-countries.csv")
 
@@ -515,9 +579,19 @@ def save(path, value):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("command", choices=["split", "develop", "test"])
+    parser.add_argument("command", choices=["split", "develop", "test", "forecast", "known"])
     parser.add_argument("--folder", type=Path, default=FOLDER)
+    parser.add_argument("--day", help="date to write in the file, such as 2026-12-30")
+    parser.add_argument("--output", type=Path, default=Path("prices/world-2027.csv"))
     args = parser.parse_args(argv)
+    if args.command in ("forecast", "known") and not re.fullmatch(r"\d{4}-\d\d-\d\d", args.day or ""):
+        parser.error("give the date with --day, such as 2026-12-30")
+    if args.command == "known":
+        base = pd.read_csv(KNOWN, dtype=str, keep_default_na=False)
+        table = outcomes(read(args.folder), set(base["product"]), base, TARGETS, args.day)
+        table.to_csv(args.output, index=False, lineterminator="\n")
+        print(f"{args.output}: {len(table) - len(base)} new prices for {', '.join(TARGETS)}")
+        return
     data = pd.read_pickle(args.folder / "panel.pkl")
     first, second = split(qualify(data))
     if args.command == "split":
@@ -533,6 +607,20 @@ def main(argv=None):
         save(RESULT, result)
         by_country.round(2).to_csv(TABLE, index=False, lineterminator="\n")
         print(RESULT.read_text())
+    else:
+        choice = json.loads(CHOICE.read_text())
+        rows, known = forecast(data, choice, sorted(first + second), TARGETS, "2026-09")
+        FORECAST.parent.mkdir(parents=True, exist_ok=True)
+        table = pd.DataFrame(rows, columns=["month", "product", "price", "warning"])
+        table.insert(0, "made", args.day)
+        table["price"] = [f"{p:.5g}" if p < 99999 else f"{p:.0f}" for p in table["price"]]
+        table["warning"] = np.where(table["warning"], "yes", "no")
+        table.to_csv(FORECAST, index=False, lineterminator="\n")
+        table = pd.DataFrame(known, columns=["product", "month", "price"])
+        table.insert(2, "published", args.day)
+        table["price"] = [f"{p:.6g}" if p < 999999 else f"{p:.0f}" for p in table["price"]]
+        table.to_csv(KNOWN, index=False, lineterminator="\n")
+        print(f"{len(rows)} forecasts for {len({r[1] for r in rows})} series")
 
 
 if __name__ == "__main__":
