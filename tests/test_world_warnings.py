@@ -145,6 +145,24 @@ class Files(unittest.TestCase):
         self.assertLess(wp.project(0, 0)[0], wp.project(10, 0)[0])
         self.assertLess(wp.project(0, 10)[1], wp.project(0, 0)[1])
 
+    def test_forecasts_on_record_make_sense(self):
+        """Every committed file: ordered ranges, possible chances, and plain guesses where nothing passed."""
+        folder = Path(__file__).resolve().parents[1] / "forecasts"
+        files = sorted(folder.glob("world-20??-??/*.csv"))
+        self.assertTrue(files)
+        for path in files:
+            with self.subTest(path.name):
+                rows = pd.read_csv(path)
+                self.assertFalse(rows["product"].duplicated().any())
+                ranges = rows[["q05", "q25", "q50", "q75", "q95"]].to_numpy()
+                self.assertTrue((np.diff(ranges, axis=1) >= 0).all())
+                self.assertTrue((rows["prob_jump_25pct"] <= rows["prob_jump_10pct"] + 1e-9).all())
+                self.assertTrue(rows["prob_jump_10pct"].between(0, 1).all())
+                plain = rows[rows["chance_from"] == "usual rate"]
+                self.assertTrue(np.allclose(plain["prob_jump_10pct"], plain["usual_10pct"]))
+                still = rows[rows["price_from"] == "no change"]
+                self.assertTrue(np.allclose(still["price"], still["latest_price"], rtol=1e-3))
+
 
 if __name__ == "__main__":
     unittest.main()
