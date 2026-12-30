@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>February&#x27;s receipt, before the prices exist · PriceCast</title>
+<meta name="description" content="The February 2027 basic basket in 16 Brazilian capitals, printed as a receipt whose digits are only as bold as they are likely.">
+<style>
+:root {
+  color-scheme: light dark;
+  --back: #fff; --ink: #191919; --soft: #666; --line: #e2e2e2;
+  --wall: #06524e; --rail: #033a37; --shelf: #0c6b66; --paper: #fff; --dim: #bcd3cf;
+  --print: #05403d; --print-soft: #3f6b67; --published: #f98420; --published-print: #c44b03; --published-wall: #ffb169;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --slide: .34s cubic-bezier(.2, .8, .2, 1);
+}
+@media (prefers-color-scheme: dark) { :root { --back: #191919; --ink: #efefef; --soft: #a6a6a6; --line: #3a3a3a; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--back); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+a { color: inherit; text-underline-offset: .15em; }
+:focus-visible { outline: 3px solid var(--published); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.top, .notes { max-width: 78rem; margin: 0 auto; padding: 0 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 0 3rem; }
+.top { align-items: end; padding-top: 1.1rem; padding-bottom: 1.1rem; }
+h1 { font-size: clamp(1.6rem, 2.7vw, 2.15rem); line-height: 1.12; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+.top p { margin: 0; text-wrap: pretty; }
+
+.wall { position: relative; background: var(--wall); color: #fff; overflow: hidden; }
+#stage { position: relative; max-width: 78rem; margin: 0 auto; font: 12px/1.3 var(--mono); }
+.rail { position: absolute; left: -50vw; right: -50vw; top: 0; height: 22px; background: var(--rail); }
+#others { position: absolute; left: 0; right: 0; }
+.shelf { position: absolute; top: 0; height: 22px; background: var(--shelf); font-size: 11px; line-height: 23px; text-align: center; white-space: nowrap; transition: left var(--slide), width var(--slide); }
+.tick { position: absolute; left: -50vw; right: -50vw; border-top: 1px solid #ffffff2b; font-size: 11px; line-height: 1; color: #cfe3e0; pointer-events: none; }
+.tick span { position: absolute; left: calc(50vw + 1.25rem); top: -15px; }
+
+.strip { position: absolute; top: 22px; padding: 0; border: 0; background: none; color: var(--print); font: 600 13px/1 var(--mono); cursor: pointer; transition: left var(--slide), width var(--slide); -webkit-tap-highlight-color: transparent; }
+.strip .paper { position: absolute; inset: 0 0 auto; background: var(--dim); transition: background .15s; }
+.strip svg { position: absolute; left: 0; overflow: visible; fill: var(--dim); transition: fill .15s; }
+.strip .city { position: absolute; left: 50%; top: 18px; writing-mode: vertical-rl; transform: translateX(-50%); white-space: nowrap; }
+.strip .nov { position: absolute; left: -3px; right: -3px; height: 3px; margin-top: -1.5px; background: var(--published); box-shadow: 0 0 0 1.5px var(--wall); }
+.strip .dot { position: absolute; right: -5px; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: #fff; border: 2.5px solid var(--print); }
+.strip .dot.feb { left: -5px; background: var(--published); }
+.strip:hover .paper, .strip[aria-checked=true] .paper { background: var(--paper); }
+.strip:hover svg, .strip[aria-checked=true] svg { fill: var(--paper); }
+.strip:focus-visible { z-index: 3; }
+.wide .strip[aria-checked=true] { pointer-events: none; }
+.wide .strip[aria-checked=true] > * { visibility: hidden; }
+
+#receipt { position: absolute; z-index: 1; top: 22px; color: var(--print); transition: left var(--slide); }
+.sheet { position: absolute; inset: 0 0 auto; background: var(--paper); padding: 15px 18px 0; display: flex; flex-direction: column; }
+.head { display: flex; justify-content: space-between; align-items: center; gap: .6rem; }
+.head img { display: block; height: 23px; width: auto; }
+.head select { appearance: none; border: 0; border-radius: 0; margin: -6px -4px; padding: 7px 20px 6px 4px; min-width: 0; color: inherit; font: 700 15px/1.1 var(--mono); text-align: right; text-align-last: right; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2305403d' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 4px center; }
+.head option { color: #191919; background: #fff; }
+.banner { display: flex; justify-content: space-between; margin: 9px 0 0; padding: 5px 7px 4px; background: var(--print); color: #fff; font-weight: 700; }
+#items { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; margin: 4px 0; padding: 0; list-style: none; }
+#items li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; }
+#items b { margin-right: .7ch; white-space: nowrap; }
+#items .each { display: inline-block; white-space: nowrap; }
+#items .each, #items .rest { font-size: 11px; color: var(--print-soft); }
+#items .jump { grid-column: 1 / -1; justify-self: start; margin-top: 3px; padding: 3px 5px 2px; background: var(--print); color: #fff; font-size: 11px; line-height: 1; }
+.number { display: block; overflow: visible; fill: var(--print); }
+.sum { border-top: 2px dotted var(--print); padding-top: 8px; }
+.label { display: flex; justify-content: space-between; margin-bottom: 7px; font-weight: 700; }
+#total { display: flex; justify-content: flex-end; }
+#trust { display: flex; justify-content: flex-end; height: 21px; margin-top: 5px; font-size: 11px; line-height: 1; white-space: nowrap; }
+#trust span { height: 4px; border: solid var(--print); border-width: 0 1px 1px; display: flex; justify-content: center; }
+#trust i { margin-top: 8px; font-style: normal; }
+#trust .firm { font-weight: 700; }
+.published { display: flex; justify-content: space-between; align-items: center; height: 19px; color: var(--published-print); font-weight: 700; }
+.published .number { fill: var(--published-print); }
+#november { margin: 8px 0 6px; }
+#february { margin-bottom: 9px; }
+.published .due { height: 19px; padding: 0 7px; display: flex; align-items: center; border: 1.5px dashed; font-size: 11px; white-space: nowrap; }
+
+#edge { position: absolute; left: 0; right: 0; cursor: ns-resize; touch-action: pan-y; }
+#edge svg { position: absolute; left: 0; top: 0; overflow: visible; fill: var(--paper); }
+#edge .nov { position: absolute; left: -4px; right: -4px; height: 3px; margin-top: -1.5px; background: var(--published); box-shadow: 0 0 0 1.5px var(--wall); }
+#edge .feb { position: absolute; left: -7px; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--published); box-shadow: 0 0 0 2px var(--wall); }
+#knob { position: absolute; right: -22px; width: 44px; height: 44px; margin-top: -22px; touch-action: none; }
+#knob svg { left: 11px; top: 11px; }
+.mark { position: absolute; left: 100%; padding-left: 18px; margin-top: -6px; line-height: 12px; color: #fff; white-space: nowrap; pointer-events: none; }
+.mark.orange { color: var(--published-wall); }
+.mark.main { font-weight: 700; }
+.past { position: absolute; left: 0; top: 100%; width: 100%; margin: 0; padding-top: 11px; line-height: 1.4; color: #fff; }
+
+.notes { padding-top: 1.5rem; padding-bottom: 3rem; }
+.notes h2 { font-size: 1rem; line-height: 1.3; margin: 0 0 .2rem; }
+.notes p { margin: 0 0 1.1rem; }
+details { grid-column: 1 / -1; border-top: 1px solid var(--line); }
+summary { cursor: pointer; padding: .7rem 0; font-weight: 600; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin-bottom: 1.6rem; font-size: .86rem; line-height: 1.35; }
+th { font-weight: 600; color: var(--soft); }
+th, td { text-align: right; padding: .36rem 0 .36rem 1rem; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; padding-left: 0; }
+
+@media (max-width: 999px) {
+  .top, .notes { grid-template-columns: minmax(0, 1fr); gap: .5rem 0; }
+  .notes { gap: 0; }
+  .top { padding-top: 1rem; padding-bottom: 1rem; }
+  .sheet { padding-left: 14px; padding-right: 14px; }
+  .mark { padding-left: 14px; font-size: 11px; }
+  .strip { font-size: 11px; }
+  .strip .city { top: 9px; }
+  .strip .nov { left: -1px; right: -1px; }
+}
+@media (max-width: 599px) {
+  .strip .nov { height: 2px; margin-top: -1px; box-shadow: none; }
+  .strip .dot { width: 6px; height: 6px; margin-top: -3px; right: -2px; border-width: 1px; }
+  .strip .dot.feb { left: -2px; }
+}
+@media (max-width: 359px) {
+  .sheet { padding-left: 10px; padding-right: 10px; }
+  .banner, .published { font-size: 11px; }
+  .published .due { padding: 0 4px; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+<h1>February&#x27;s receipt, before the prices exist</h1>
+<p><b>The bolder a digit, the safer it is.</b> Past the hundreds, almost any digit could come up. 15 of 16 baskets are forecast cheaper than in November. Cities move together, so these are not 15 separate signs, and November's price is still inside every range.</p>
+</header>
+<section class="wall" aria-label="Receipts for 16 Brazilian capitals, February 2027"><div id="stage"></div></section>
+<section class="notes">
+<div>
+<h2>How to read it</h2>
+<p>Each receipt is one adult's basic basket for a month, as priced by <a href="https://www.dieese.org.br/cesta/">DIEESE</a>. The longer the receipt, the dearer the basket. It frays where the forecast stops being sure. Orange is a published price. The white dot is the forecast. In the North and Northeast the basket has no potato and less beef, so a shorter receipt there is not only a lower price.</p>
+<h2>What does not add up</h2>
+<p>The five foods and the total come from <a href="https://github.com/Tokens4Humanity/pricecast/blob/main/docs/brazil-capitals-v2.md">two</a> <a href="https://github.com/Tokens4Humanity/pricecast/blob/main/docs/whole-basket.md">models</a>, so do not subtract one from the other. An <a href="https://github.com/Tokens4Humanity/pricecast/blob/main/docs/sao-paulo-v2.md">earlier model</a> warned that beef, rice and soybean oil would jump 10% in São Paulo. The one printed here does not.</p>
+</div>
+<div>
+<h2>What the dots count</h2>
+<p>The area of a dot is the chance that its digit is right. Only the 80% range is counted, so no digit of a forecast is ever fully solid. In past tests that range held 77.7% of 1,779 baskets. Between the published points the chance is spread evenly, with the forecast in the middle. Both are our assumptions. Without the second, the chance of the hundreds moves by up to 9 points.</p>
+<h2>Where it comes from</h2>
+<p>Made on 29 December 2026 with prices up to November: <a href="https://github.com/Tokens4Humanity/pricecast/blob/main/forecasts/brazil-2027-02-basket.csv">baskets</a>, <a href="https://github.com/Tokens4Humanity/pricecast/tree/main/forecasts/brazil-2027-02">foods in 15 capitals</a>, <a href="https://github.com/Tokens4Humanity/pricecast/blob/main/forecasts/sao-paulo-2027-02-v2.csv">foods in São Paulo</a>. DIEESE should publish February in early March 2027.</p>
+</div>
+<details><summary>All the numbers</summary><div class="scroll">
+<table>
+<thead><tr>
+<th>R$, one adult, one month</th>
+<th>Nov 2026</th>
+<th>Feb 2027 forecast</th>
+<th>80% range</th>
+<th>Chance of a 5% rise</th>
+</tr></thead>
+<tbody>
+<tr><td>São Paulo</td><td>1018.49</td><td>1007.18</td><td>964.60 to 1084.27</td><td>14%</td></tr>
+<tr><td>Rio de Janeiro</td><td>1003.66</td><td>977.20</td><td>930.90 to 1067.72</td><td>17%</td></tr>
+<tr><td>Florianópolis</td><td>998.47</td><td>966.94</td><td>912.18 to 1046.54</td><td>10%</td></tr>
+<tr><td>Porto Alegre</td><td>970.48</td><td>935.88</td><td>892.04 to 1003.72</td><td>6%</td></tr>
+<tr><td>Curitiba</td><td>921.49</td><td>909.57</td><td>868.99 to 976.83</td><td>14%</td></tr>
+<tr><td>Vitória</td><td>917.27</td><td>906.50</td><td>861.61 to 982.93</td><td>16%</td></tr>
+<tr><td>Goiânia</td><td>898.45</td><td>904.91</td><td>859.94 to 979.81</td><td>28%</td></tr>
+<tr><td>Belo Horizonte</td><td>898.12</td><td>878.50</td><td>829.54 to 969.68</td><td>19%</td></tr>
+<tr><td>Brasília</td><td>875.75</td><td>873.68</td><td>822.34 to 969.08</td><td>26%</td></tr>
+<tr><td>Fortaleza</td><td>879.55</td><td>866.81</td><td>816.14 to 929.29</td><td>13%</td></tr>
+<tr><td>Belém</td><td>832.18</td><td>816.49</td><td>783.01 to 862.17</td><td>7%</td></tr>
+<tr><td>Recife</td><td>758.02</td><td>739.83</td><td>705.31 to 801.25</td><td>12%</td></tr>
+<tr><td>Salvador</td><td>745.62</td><td>731.92</td><td>689.37 to 790.58</td><td>13%</td></tr>
+<tr><td>João Pessoa</td><td>736.85</td><td>722.62</td><td>690.82 to 777.26</td><td>13%</td></tr>
+<tr><td>Natal</td><td>718.11</td><td>712.16</td><td>675.80 to 765.56</td><td>17%</td></tr>
+<tr><td>Aracaju</td><td>682.73</td><td>669.60</td><td>634.74 to 724.02</td><td>14%</td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr>
+<th>R$ for one kg or bottle</th>
+<th>Feb 2027 forecast</th>
+<th>80% range</th>
+<th>Chance of a 10% rise</th>
+</tr></thead>
+<tbody>
+<tr><td>São Paulo, beef</td><td>61.38</td><td>58.16 to 65.24</td><td>13%</td></tr>
+<tr><td>São Paulo, coffee</td><td>55.13</td><td>53.33 to 58.44</td><td>0%</td></tr>
+<tr><td>São Paulo, rice</td><td>5.36</td><td>5.06 to 5.78</td><td>17%</td></tr>
+<tr><td>São Paulo, sugar</td><td>4.00</td><td>3.76 to 4.30</td><td>16%</td></tr>
+<tr><td>São Paulo, soybean oil</td><td>8.51</td><td>8.08 to 9.15</td><td>19%</td></tr>
+<tr><td>Rio de Janeiro, beef</td><td>58.13</td><td>54.53 to 62.06</td><td>7%</td></tr>
+<tr><td>Rio de Janeiro, coffee</td><td>52.88</td><td>50.44 to 56.47</td><td>1%</td></tr>
+<tr><td>Rio de Janeiro, rice</td><td>6.32</td><td>5.97 to 6.80</td><td>19%</td></tr>
+<tr><td>Rio de Janeiro, sugar</td><td>4.10</td><td>3.80 to 4.38</td><td>14%</td></tr>
+<tr><td>Rio de Janeiro, soybean oil</td><td>8.55</td><td>7.96 to 9.29</td><td>15%</td></tr>
+<tr><td>Florianópolis, beef</td><td>61.14</td><td>57.15 to 65.82</td><td>14%</td></tr>
+<tr><td>Florianópolis, coffee</td><td>52.88</td><td>49.69 to 55.59</td><td>1%</td></tr>
+<tr><td>Florianópolis, rice</td><td>6.33</td><td>5.87 to 7.02</td><td>49%</td></tr>
+<tr><td>Florianópolis, sugar</td><td>4.57</td><td>4.25 to 5.01</td><td>23%</td></tr>
+<tr><td>Florianópolis, soybean oil</td><td>8.69</td><td>8.09 to 9.51</td><td>29%</td></tr>
+<tr><td>Porto Alegre, beef</td><td>59.00</td><td>56.09 to 61.79</td><td>9%</td></tr>
+<tr><td>Porto Alegre, coffee</td><td>54.08</td><td>51.59 to 55.74</td><td>0%</td></tr>
+<tr><td>Porto Alegre, rice</td><td>5.43</td><td>5.11 to 5.82</td><td>31%</td></tr>
+<tr><td>Porto Alegre, sugar</td><td>4.44</td><td>4.19 to 4.68</td><td>10%</td></tr>
+<tr><td>Porto Alegre, soybean oil</td><td>8.64</td><td>8.17 to 9.16</td><td>18%</td></tr>
+<tr><td>Curitiba, beef</td><td>59.34</td><td>56.18 to 63.17</td><td>6%</td></tr>
+<tr><td>Curitiba, coffee</td><td>44.92</td><td>43.15 to 46.79</td><td>1%</td></tr>
+<tr><td>Curitiba, rice</td><td>4.84</td><td>4.41 to 5.44</td><td>44%</td></tr>
+<tr><td>Curitiba, sugar</td><td>4.30</td><td>4.01 to 4.68</td><td>17%</td></tr>
+<tr><td>Curitiba, soybean oil</td><td>8.02</td><td>7.55 to 8.66</td><td>17%</td></tr>
+<tr><td>Vitória, beef</td><td>56.96</td><td>53.08 to 60.98</td><td>9%</td></tr>
+<tr><td>Vitória, coffee</td><td>41.32</td><td>39.10 to 44.31</td><td>2%</td></tr>
+<tr><td>Vitória, rice</td><td>4.59</td><td>4.22 to 5.06</td><td>29%</td></tr>
+<tr><td>Vitória, sugar</td><td>3.31</td><td>3.08 to 3.59</td><td>19%</td></tr>
+<tr><td>Vitória, soybean oil</td><td>8.54</td><td>8.02 to 9.36</td><td>16%</td></tr>
+<tr><td>Goiânia, beef</td><td>53.07</td><td>50.28 to 56.91</td><td>12%</td></tr>
+<tr><td>Goiânia, coffee</td><td>62.09</td><td>59.18 to 66.61</td><td>1%</td></tr>
+<tr><td>Goiânia, rice</td><td>5.46</td><td>5.11 to 6.04</td><td>23%</td></tr>
+<tr><td>Goiânia, sugar</td><td>3.71</td><td>3.47 to 4.06</td><td>24%</td></tr>
+<tr><td>Goiânia, soybean oil</td><td>8.19</td><td>7.78 to 8.98</td><td>16%</td></tr>
+<tr><td>Belo Horizonte, beef</td><td>53.48</td><td>50.19 to 57.23</td><td>12%</td></tr>
+<tr><td>Belo Horizonte, coffee</td><td>44.03</td><td>41.97 to 47.33</td><td>2%</td></tr>
+<tr><td>Belo Horizonte, rice</td><td>5.37</td><td>4.99 to 5.92</td><td>21%</td></tr>
+<tr><td>Belo Horizonte, sugar</td><td>3.31</td><td>3.10 to 3.57</td><td>13%</td></tr>
+<tr><td>Belo Horizonte, soybean oil</td><td>8.01</td><td>7.42 to 8.63</td><td>17%</td></tr>
+<tr><td>Brasília, beef</td><td>52.40</td><td>48.83 to 56.60</td><td>15%</td></tr>
+<tr><td>Brasília, coffee</td><td>45.35</td><td>42.79 to 48.83</td><td>1%</td></tr>
+<tr><td>Brasília, rice</td><td>5.63</td><td>5.25 to 6.26</td><td>23%</td></tr>
+<tr><td>Brasília, sugar</td><td>3.43</td><td>3.20 to 3.75</td><td>16%</td></tr>
+<tr><td>Brasília, soybean oil</td><td>8.05</td><td>7.57 to 8.72</td><td>19%</td></tr>
+<tr><td>Fortaleza, beef</td><td>61.74</td><td>58.05 to 64.86</td><td>10%</td></tr>
+<tr><td>Fortaleza, coffee</td><td>60.09</td><td>57.57 to 62.39</td><td>1%</td></tr>
+<tr><td>Fortaleza, rice</td><td>6.33</td><td>5.86 to 6.76</td><td>36%</td></tr>
+<tr><td>Fortaleza, sugar</td><td>3.88</td><td>3.66 to 4.11</td><td>12%</td></tr>
+<tr><td>Fortaleza, soybean oil</td><td>9.63</td><td>9.17 to 10.26</td><td>15%</td></tr>
+<tr><td>Belém, beef</td><td>51.96</td><td>49.54 to 55.11</td><td>10%</td></tr>
+<tr><td>Belém, coffee</td><td>56.13</td><td>54.15 to 59.25</td><td>1%</td></tr>
+<tr><td>Belém, rice</td><td>5.74</td><td>5.39 to 6.48</td><td>41%</td></tr>
+<tr><td>Belém, sugar</td><td>4.19</td><td>3.92 to 4.64</td><td>47%</td></tr>
+<tr><td>Belém, soybean oil</td><td>9.64</td><td>9.12 to 10.47</td><td>22%</td></tr>
+<tr><td>Recife, beef</td><td>50.96</td><td>48.36 to 54.28</td><td>11%</td></tr>
+<tr><td>Recife, coffee</td><td>59.44</td><td>57.07 to 62.71</td><td>1%</td></tr>
+<tr><td>Recife, rice</td><td>6.78</td><td>6.33 to 7.33</td><td>31%</td></tr>
+<tr><td>Recife, sugar</td><td>4.13</td><td>3.91 to 4.39</td><td>10%</td></tr>
+<tr><td>Recife, soybean oil</td><td>10.10</td><td>9.59 to 10.87</td><td>16%</td></tr>
+<tr><td>Salvador, beef</td><td>50.57</td><td>47.86 to 54.73</td><td>10%</td></tr>
+<tr><td>Salvador, coffee</td><td>59.66</td><td>57.43 to 62.58</td><td>1%</td></tr>
+<tr><td>Salvador, rice</td><td>6.18</td><td>5.78 to 6.77</td><td>27%</td></tr>
+<tr><td>Salvador, sugar</td><td>3.81</td><td>3.56 to 4.14</td><td>20%</td></tr>
+<tr><td>Salvador, soybean oil</td><td>9.16</td><td>8.71 to 9.93</td><td>16%</td></tr>
+<tr><td>João Pessoa, beef</td><td>52.58</td><td>49.91 to 56.21</td><td>8%</td></tr>
+<tr><td>João Pessoa, coffee</td><td>52.85</td><td>51.06 to 55.42</td><td>1%</td></tr>
+<tr><td>João Pessoa, rice</td><td>5.55</td><td>5.21 to 6.00</td><td>36%</td></tr>
+<tr><td>João Pessoa, sugar</td><td>3.79</td><td>3.56 to 4.08</td><td>18%</td></tr>
+<tr><td>João Pessoa, soybean oil</td><td>10.00</td><td>9.57 to 10.69</td><td>14%</td></tr>
+<tr><td>Natal, beef</td><td>51.97</td><td>48.89 to 55.53</td><td>12%</td></tr>
+<tr><td>Natal, coffee</td><td>60.90</td><td>57.59 to 63.35</td><td>0%</td></tr>
+<tr><td>Natal, rice</td><td>5.59</td><td>5.22 to 6.06</td><td>30%</td></tr>
+<tr><td>Natal, sugar</td><td>3.94</td><td>3.68 to 4.22</td><td>19%</td></tr>
+<tr><td>Natal, soybean oil</td><td>9.55</td><td>9.02 to 10.22</td><td>17%</td></tr>
+<tr><td>Aracaju, beef</td><td>50.72</td><td>47.40 to 54.45</td><td>10%</td></tr>
+<tr><td>Aracaju, coffee</td><td>56.78</td><td>54.29 to 59.45</td><td>0%</td></tr>
+<tr><td>Aracaju, rice</td><td>6.00</td><td>5.51 to 6.58</td><td>24%</td></tr>
+<tr><td>Aracaju, sugar</td><td>3.57</td><td>3.37 to 3.81</td><td>10%</td></tr>
+<tr><td>Aracaju, soybean oil</td><td>9.02</td><td>8.39 to 9.72</td><td>15%</td></tr>
+</tbody>
+</table>
+</div></details>
+</section>
+<script>
+const DATA = {"cities":[{"id":"sao-paulo","name":"São Paulo","held":"78.2","north":false,"november":1018.49,"february":null,"low":964.6,"high":1084.27,"price":"1007.18","chances":[0.4674,0.4674,0.0836,0.0812,0.0802,0.0799],"points":[[964.6,0.1],[1007.18,0.5],[1069.4145,0.856],[1084.27,0.9]],"others":8,"foods":[{"name":"Beef","each":"6 kg × 58.16-65.24","price":"368.28","chances":[0.8,0.2028,0.0715,0.0811,0.08],"points":[[348.96,0.1],[365.64,0.5],[391.44,0.9]],"warning":""},{"name":"Coffee","each":"0.6 kg × 53.33-58.44","price":"33.08","chances":[0.8,0.233,0.103,0.0777],"points":[[31.998,0.1],[33.168,0.5],[35.064,0.9]],"warning":""},{"name":"Rice","each":"3 kg × 5.06-5.78","price":"16.08","chances":[0.8,0.3176,0.0695,0.0817],"points":[[15.18,0.1],[16.05,0.5],[17.34,0.9]],"warning":""},{"name":"Sugar","each":"3 kg × 3.76-4.30","price":"12.00","chances":[0.8,0.375,0.0417,0.0799],"points":[[11.28,0.1],[11.94,0.5],[12.9,0.9]],"warning":""},{"name":"Soybean oil","each":"1 bottle × 8.08-9.15","price":"8.51","chances":[0.7118,0.0588,0.0822],"points":[[8.08,0.1],[8.47,0.5],[9.15,0.9]],"warning":""}]},{"id":"rio-de-janeiro","name":"Rio de Janeiro","held":"75.0","north":false,"november":1003.66,"february":null,"low":930.9,"high":1067.72,"price":"977.20","chances":[0.4991,0.0744,0.0785,0.08,0.08],"points":[[930.9,0.1],[977.2,0.5],[1053.843,0.833],[1067.72,0.9]],"others":8,"foods":[{"name":"Beef","each":"6 kg × 54.53-62.06","price":"348.78","chances":[0.8,0.1833,0.0892,0.0794,0.08],"points":[[327.18,0.1],[344.58,0.5],[372.36,0.9]],"warning":""},{"name":"Coffee","each":"0.6 kg × 50.44-56.47","price":"31.73","chances":[0.8,0.2451,0.0901,0.0792],"points":[[30.264,0.1],[31.83,0.5],[33.882,0.9]],"warning":""},{"name":"Rice","each":"3 kg × 5.97-6.80","price":"18.96","chances":[0.7012,0.4129,0.0908,0.0809],"points":[[17.91,0.1],[18.78,0.5],[20.4,0.9]],"warning":""},{"name":"Sugar","each":"3 kg × 3.80-4.38","price":"12.30","chances":[0.8,0.4118,0.0392,0.0837],"points":[[11.4,0.1],[12.12,0.5],[13.14,0.9]],"warning":""},{"name":"Soybean oil","each":"1 bottle × 7.96-9.29","price":"8.55","chances":[0.6193,0.0579,0.0772],"points":[[7.96,0.1],[8.53,0.5],[9.29,0.9]],"warning":""}]},{"id":"florianopolis","name":"Florianópolis","held":"80.7","north":false,"november":998.47,"february":null,"low":912.18,"high":1046.54,"price":"966.94","chances":[0.5661,0.0661,0.0816,0.0797,0.08],"points":[[912.18,0.1],[966.94,0.5],[1046.54,0.9]],"others":8,"foods":[{"name":"Beef","each":"6.6 kg × 57.15-65.82","price":"403.52","chances":[0.4362,0.1324,0.0817,0.0797,0.08],"points":[[377.19,0.1],[402.27,0.5],[434.412,0.9]],"warning":""},{"name":"Coffee","each":"0.6 kg × 49.69-55.59","price":"31.73","chances":[0.7536,0.2244,0.0662,0.0812],"points":[[29.814,0.1],[31.416,0.5],[33.354,0.9]],"warning":""},{"name":"Rice","each":"3 kg × 5.87-7.02","price":"18.99","chances":[0.609,0.302,0.0866,0.0787],"points":[[17.61,0.1],[18.84,0.5],[21.06,0.9]],"warning":"49%"},{"name":"Sugar","each":"3 kg × 4.25-5.01","price":"13.71","chances":[0.8,0.3929,0.0797,0.0811],"points":[[12.75,0.1],[13.62,0.5],[15.03,0.9]],"warning":""},{"name":"Soybean oil","each":"1.2 bottles × 8.09-9.51","price":"10.43","chances":[0.623,0.4652,0.0429,0.0807],"points":[[9.708,0.1],[10.368,0.5],[11.412,0.9]],"warning":"29%"}]},{"id":"porto-alegre","name":"Porto Alegre","held":"76.0","north":false,"november":970.48,"february":null,"low":892.04,"high":1003.72,"price":"935.88","chances":[0.7054,0.0779,0.0806,0.0796,0.08],"points":[[892.04,0.1],[935.88,0.5],[1003.72,0.9]],"others":8,"foods":[{"name":"Beef","each":"6.6 kg × 56.09-61.79","price":"389.40","chances":[0.6252,0.2028,0.0631,0.0808,0.0802],"points":[[370.194,0.1],[389.928,0.5],[407.814,0.9]],"warning":""},{"name":"Coffee","each":"0.6 kg × 51.59-55.74","price":"32.45","chances":[0.8,0.3299,0.0793,0.0788],"points":[[30.954,0.1],[32.262,0.5],[33.444,0.9]],"warning":""},{"name":"Rice","each":"3 kg × 5.11-5.82","price":"16.29","chances":[0.8,0.3297,0.0606,0.0789],"points":[[15.33,0.1],[16.14,0.5],[17.46,0.9]],"warning":"31%"},{"name":"Sugar","each":"3 kg × 4.19-4.68","price":"13.32","chances":[0.8,0.4643,0.043,0.08],"points":[[12.57,0.1],[13.11,0.5],[14.04,0.9]],"warning":""},{"name":"Soybean oil","each":"1.2 bottles × 8.17-9.16","price":"10.37","chances":[0.6444,0.6444,0.0602,0.0806],"points":[[9.804,0.1],[10.308,0.5],[10.992,0.9]],"warning":""}]},{"id":"curitiba","name":"Curitiba","held":"78.3","north":false,"november":921.49,"february":null,"low":868.99,"high":976.83,"price":"909.57","chances":[0.4943,0.097,0.083,0.0801,0.0799],"points":[[868.99,0.1],[909.57,0.5],[967.5645,0.865],[976.83,0.9]],"others":8,"foods":[{"name":"Beef","each":"6.6 kg × 56.18-63.17","price":"391.64","chances":[0.5468,0.1507,0.0861,0.0796,0.0799],"points":[[370.788,0.1],[390.192,0.5],[416.922,0.9]],"warning":""},{"name":"Coffee","each":"0.6 kg × 43.15-46.79","price":"26.95","chances":[0.8,0.3436,0.1079,0.0807],"points":[[25.89,0.1],[27.054,0.5],[28.074,0.9]],"warning":""},{"name":"Rice","each":"3 kg × 4.41-5.44","price":"14.52","chances":[0.8,0.2591,0.0761,0.0776],"points":[[13.23,0.1],[14.37,0.5],[16.32,0.9]],"warning":"44%"},{"name":"Sugar","each":"3 kg × 4.01-4.68","price":"12.90","chances":[0.8,0.4351,0.0702,0.0789],"points":[[12.03,0.1],[12.9,0.5],[14.04,0.9]],"warning":""},{"name":"Soybean oil","each":"1.2 bottles × 7.55-8.66","price":"9.62","chances":[0.5822,0.0626,0.0781],"points":[[9.06,0.1],[9.672,0.5],[10.392,0.9]],"warning":""}]},{"id":"vitoria","name":"Vitória","held":"79.3","north":false,"november":917.27,"february":null,"low":861.61,"high":982.93,"price":"906.50","chances":[0.4579,0.0791,0.0792,0.0795,0.08],"points":[[861.61,0.1],[906.5,0.5],[963.1335,0.842],[982.93,0.9]],"others":8,"foods":[{"name":"Beef","each":"6 kg × 53.08-60.98","price":"341.76","chances":[0.8,0.1653,0.0844,0.081,0.08],"points":[[318.48,0.1],[341.46,0.5],[365.88,0.9]],"warning":""},{"name":"Coffee","each":"0.6 kg × 39.10-44.31","price":"24.79","chances":[0.8,0.2909,0.075,0.0797],"points":[[23.46,0.1],[24.642,0.5],[26.586,0.9]],"warning":""},{"name":"Rice","each":"3 kg × 4.22-5.06","price":"13.77","chances":[0.8,0.3463,0.0963,0.0824],"points":[[12.66,0.1],[13.74,0.5],[15.18,0.9]],"warning":"29%"},{"name":"Sugar","each":"3 kg × 3.08-3.59","price":"9.93","chances":[0.4333,0.0507,0.0776],"points":[[9.24,0.1],[9.93,0.5],[10.77,0.9]],"warning":""},{"name":"Soybean oil","each":"1 bottle × 8.02-9.36","price":"8.54","chances":[0.6265,0.0573,0.0826],"points":[[8.02,0.1],[8.53,0.5],[9.36,0.9]],"warning":""}]},{"id":"goiania","name":"Goiânia","held":"77.0","north":false,"november":898.45,"february":null,"low":859.94,"high":979.81,"price":"904.91","chances":[0.4437,0.0723,0.0812,0.0798,0.0799],"points":[[859.94,0.1],[904.91,0.5],[943.3725,0.716],[979.81,0.9]],"others":8,"foods":[{"name":"Beef","each":"6 kg × 50.28-56.91","price":"318.42","chances":[0.8,0.2316,0.0753,0.0791,0.0801],"points":[[301.68,0.1],[317.34,0.5],[341.46,0.9]],"warning":""},{"name":"Coffee","each":"0.6 kg × 59.18-66.61","price":"37.25","chances":[0.8,0.1442,0.0671,0.0807],"points":[[35.508,0.1],[37.056,0.5],[39.966,0.9]],"warning":""},{"name":"Rice","each":"3 kg × 5.11-6.04","price":"16.38","chances":[0.8,0.2841,0.081,0.0799],"points":[[15.33,0.1],[16.35,0.5],[18.12,0.9]],"warning":""},{"name":"Sugar","each":"3 kg × 3.47-4.06","price":"11.13","chances":[0.8,0.3333,0.06,0.0821],"points":[[10.41,0.1],[10.98,0.5],[12.18,0.9]],"warning":""},{"name":"Soybean oil","each":"1 bottle × 7.78-8.98","price":"8.19","chances":[0.5905,0.0952,0.0835],"points":[[7.78,0.1],[8.2,0.5],[8.98,0.9]],"warning":""}]},{"id":"belo-horizonte","name":"Belo Horizonte","held":"79.8","north":false,"november":898.12,"february":null,"low":829.54,"high":969.68,"price":"878.50","chances":[0.504,0.0767,0.0781,0.08,0.08],"points":[[829.54,0.1],[878.5,0.5],[943.026,0.812],[969.68,0.9]],"others":8,"foods":[{"name":"Beef","each":"6 kg × 50.19-57.23","price":"320.88","chances":[0.8,0.1456,0.0708,0.08,0.08],"points":[[301.14,0.1],[315.9,0.5],[343.38,0.9]],"warning":""},{"name":"Coffee","each":"0.6 kg × 41.97-47.33","price":"26.42","chances":[0.8,0.258,0.0807,0.0801],"points":[[25.182,0.1],[26.532,0.5],[28.398,0.9]],"warning":""},{"name":"Rice","each":"3 kg × 4.99-5.92","price":"16.11","chances":[0.8,0.2329,0.0841,0.081],"points":[[14.97,0.1],[16.02,0.5],[17.76,0.9]],"warning":""},{"name":"Sugar","each":"3 kg × 3.10-3.57","price":"9.93","chances":[0.4359,0.0549,0.0791],"points":[[9.3,0.1],[9.93,0.5],[10.71,0.9]],"warning":""},{"name":"Soybean oil","each":"1 bottle × 7.42-8.63","price":"8.01","chances":[0.3877,0.0615,0.0788],"points":[[7.42,0.1],[7.98,0.5],[8.63,0.9]],"warning":""}]},{"id":"brasilia","name":"Brasília","held":"71.6","north":false,"november":875.75,"february":null,"low":822.34,"high":969.08,"price":"873.68","chances":[0.5389,0.062,0.083,0.0802,0.08],"points":[[822.34,0.1],[873.68,0.5],[919.5375,0.742],[969.08,0.9]],"others":8,"foods":[{"name":"Beef","each":"6 kg × 48.83-56.60","price":"314.40","chances":[0.6485,0.1536,0.0859,0.0809,0.08],"points":[[292.98,0.1],[311.52,0.5],[339.6,0.9]],"warning":""},{"name":"Coffee","each":"0.6 kg × 42.79-48.83","price":"27.21","chances":[0.8,0.1997,0.0826,0.0797],"points":[[25.674,0.1],[27.156,0.5],[29.298,0.9]],"warning":""},{"name":"Rice","each":"3 kg × 5.25-6.26","price":"16.89","chances":[0.8,0.3423,0.083,0.0797],"points":[[15.75,0.1],[16.83,0.5],[18.78,0.9]],"warning":""},{"name":"Sugar","each":"3 kg × 3.20-3.75","price":"10.29","chances":[0.5681,0.4639,0.0772,0.0764],"points":[[9.6,0.1],[10.29,0.5],[11.25,0.9]],"warning":""},{"name":"Soybean oil","each":"1 bottle × 7.57-8.72","price":"8.05","chances":[0.4091,0.0598,0.0758],"points":[[7.57,0.1],[8.01,0.5],[8.72,0.9]],"warning":""}]},{"id":"fortaleza","name":"Fortaleza","held":"76.6","north":true,"november":879.55,"february":null,"low":816.14,"high":929.29,"price":"866.81","chances":[0.6189,0.0748,0.0835,0.0798,0.08],"points":[[816.14,0.1],[866.81,0.5],[923.5275,0.874],[929.29,0.9]],"others":7,"foods":[{"name":"Beef","each":"4.5 kg × 58.05-64.86","price":"277.83","chances":[0.8,0.2641,0.0769,0.08,0.0801],"points":[[261.225,0.1],[275.535,0.5],[291.87,0.9]],"warning":""},{"name":"Coffee","each":"0.3 kg × 57.57-62.39","price":"18.03","chances":[0.8,0.4158,0.0566,0.0776],"points":[[17.271,0.1],[18.03,0.5],[18.717,0.9]],"warning":""},{"name":"Rice","each":"3.6 kg × 5.86-6.76","price":"22.79","chances":[0.8,0.2484,0.072,0.0801],"points":[[21.096,0.1],[22.428,0.5],[24.336,0.9]],"warning":"36%"},{"name":"Sugar","each":"3 kg × 3.66-4.11","price":"11.64","chances":[0.8,0.6222,0.0494,0.0765],"points":[[10.98,0.1],[11.52,0.5],[12.33,0.9]],"warning":""},{"name":"Soybean oil","each":"1 bottle × 9.17-10.26","price":"9.63","chances":[0.6448,0.0597,0.0799],"points":[[9.17,0.1],[9.59,0.5],[10.26,0.9]],"warning":""}]},{"id":"belem","name":"Belém","held":"74.3","north":true,"november":832.18,"february":null,"low":783.01,"high":862.17,"price":"816.49","chances":[0.597,0.1083,0.0812,0.08,0.0799],"points":[[783.01,0.1],[816.49,0.5],[862.17,0.9]],"others":7,"foods":[{"name":"Beef","each":"4.5 kg × 49.54-55.11","price":"233.82","chances":[0.8,0.2999,0.0933,0.0788,0.0797],"points":[[222.93,0.1],[232.605,0.5],[247.995,0.9]],"warning":""},{"name":"Coffee","each":"0.3 kg × 54.15-59.25","price":"16.84","chances":[0.8,0.4761,0.0468,0.0802],"points":[[16.245,0.1],[16.818,0.5],[17.775,0.9]],"warning":""},{"name":"Rice","each":"3.6 kg × 5.39-6.48","price":"20.66","chances":[0.6052,0.2603,0.0821,0.0792],"points":[[19.404,0.1],[20.628,0.5],[23.328,0.9]],"warning":"41%"},{"name":"Sugar","each":"3 kg × 3.92-4.64","price":"12.57","chances":[0.8,0.4103,0.0669,0.0816],"points":[[11.76,0.1],[12.54,0.5],[13.92,0.9]],"warning":"47%"},{"name":"Soybean oil","each":"1 bottle × 9.12-10.47","price":"9.64","chances":[0.565,0.0659,0.0836],"points":[[9.12,0.1],[9.67,0.5],[10.47,0.9]],"warning":""}]},{"id":"recife","name":"Recife","held":"77.6","north":true,"november":758.02,"february":null,"low":705.31,"high":801.25,"price":"739.83","chances":[0.7962,0.1151,0.0828,0.0801,0.08],"points":[[705.31,0.1],[739.83,0.5],[795.921,0.884],[801.25,0.9]],"others":7,"foods":[{"name":"Beef","each":"4.5 kg × 48.36-54.28","price":"229.32","chances":[0.8,0.3455,0.0875,0.0781,0.0802],"points":[[217.62,0.1],[228.825,0.5],[244.26,0.9]],"warning":""},{"name":"Coffee","each":"0.3 kg × 57.07-62.71","price":"17.83","chances":[0.8,0.4885,0.0433,0.0815],"points":[[17.121,0.1],[17.769,0.5],[18.813,0.9]],"warning":""},{"name":"Rice","each":"3.6 kg × 6.33-7.33","price":"24.41","chances":[0.8,0.2019,0.0649,0.08],"points":[[22.788,0.1],[24.192,0.5],[26.388,0.9]],"warning":"31%"},{"name":"Sugar","each":"3 kg × 3.91-4.39","price":"12.39","chances":[0.8,0.5244,0.0444,0.077],"points":[[11.73,0.1],[12.27,0.5],[13.17,0.9]],"warning":""},{"name":"Soybean oil","each":"1 bottle × 9.59-10.87","price":"10.10","chances":[0.4583,0.4583,0.05,0.0817],"points":[[9.59,0.1],[10.07,0.5],[10.87,0.9]],"warning":""}]},{"id":"salvador","name":"Salvador","held":"82.4","north":true,"november":745.62,"february":null,"low":689.37,"high":790.58,"price":"731.92","chances":[0.7001,0.0773,0.0835,0.0797,0.08],"points":[[689.37,0.1],[731.92,0.5],[782.901,0.874],[790.58,0.9]],"others":7,"foods":[{"name":"Beef","each":"4.5 kg × 47.86-54.73","price":"227.56","chances":[0.8,0.2966,0.085,0.0805,0.0799],"points":[[215.37,0.1],[228.06,0.5],[246.285,0.9]],"warning":""},{"name":"Coffee","each":"0.3 kg × 57.43-62.58","price":"17.90","chances":[0.8,0.4744,0.0421,0.0783],"points":[[17.229,0.1],[17.823,0.5],[18.774,0.9]],"warning":""},{"name":"Rice","each":"3.6 kg × 5.78-6.77","price":"22.25","chances":[0.8,0.2063,0.0852,0.0806],"points":[[20.808,0.1],[22.212,0.5],[24.372,0.9]],"warning":"27%"},{"name":"Sugar","each":"3 kg × 3.56-4.14","price":"11.43","chances":[0.8,0.4455,0.0432,0.0777],"points":[[10.68,0.1],[11.31,0.5],[12.42,0.9]],"warning":""},{"name":"Soybean oil","each":"1 bottle × 8.71-9.93","price":"9.16","chances":[0.5532,0.0788,0.0799],"points":[[8.71,0.1],[9.18,0.5],[9.93,0.9]],"warning":""}]},{"id":"joao-pessoa","name":"João Pessoa","held":"75.8","north":true,"november":736.85,"february":null,"low":690.82,"high":777.26,"price":"722.62","chances":[0.6845,0.087,0.0849,0.0794,0.08],"points":[[690.82,0.1],[722.62,0.5],[773.6925,0.874],[777.26,0.9]],"others":7,"foods":[{"name":"Beef","each":"4.5 kg × 49.91-56.21","price":"236.61","chances":[0.8,0.3034,0.0831,0.0825,0.0802],"points":[[224.595,0.1],[234.945,0.5],[252.945,0.9]],"warning":""},{"name":"Coffee","each":"0.3 kg × 51.06-55.42","price":"15.86","chances":[0.8,0.4727,0.0653,0.0789],"points":[[15.318,0.1],[15.861,0.5],[16.626,0.9]],"warning":""},{"name":"Rice","each":"3.6 kg × 5.21-6.00","price":"19.98","chances":[0.4514,0.3546,0.0833,0.0811],"points":[[18.756,0.1],[19.764,0.5],[21.6,0.9]],"warning":"36%"},{"name":"Sugar","each":"3 kg × 3.56-4.08","price":"11.37","chances":[0.8,0.4785,0.0404,0.0755],"points":[[10.68,0.1],[11.25,0.5],[12.24,0.9]],"warning":""},{"name":"Soybean oil","each":"1 bottle × 9.57-10.69","price":"10.00","chances":[0.3781,0.3781,0.0548,0.0794],"points":[[9.57,0.1],[9.96,0.5],[10.69,0.9]],"warning":""}]},{"id":"natal","name":"Natal","held":"78.7","north":true,"november":718.11,"february":null,"low":675.8,"high":765.56,"price":"712.16","chances":[0.5338,0.0861,0.0791,0.0802,0.0799],"points":[[675.8,0.1],[712.16,0.5],[754.0155,0.833],[765.56,0.9]],"others":7,"foods":[{"name":"Beef","each":"4.5 kg × 48.89-55.53","price":"233.86","chances":[0.8,0.2492,0.078,0.0797,0.08],"points":[[220.005,0.1],[232.245,0.5],[249.885,0.9]],"warning":""},{"name":"Coffee","each":"0.3 kg × 57.59-63.35","price":"18.27","chances":[0.8,0.4865,0.0595,0.0801],"points":[[17.277,0.1],[18.207,0.5],[19.005,0.9]],"warning":""},{"name":"Rice","each":"3.6 kg × 5.22-6.06","price":"20.12","chances":[0.388,0.2137,0.0775,0.0801],"points":[[18.792,0.1],[19.944,0.5],[21.816,0.9]],"warning":"30%"},{"name":"Sugar","each":"3 kg × 3.68-4.22","price":"11.82","chances":[0.8,0.525,0.0417,0.078],"points":[[11.04,0.1],[11.7,0.5],[12.66,0.9]],"warning":""},{"name":"Soybean oil","each":"1 bottle × 9.02-10.22","price":"9.55","chances":[0.6811,0.0541,0.0813],"points":[[9.02,0.1],[9.48,0.5],[10.22,0.9]],"warning":""}]},{"id":"aracaju","name":"Aracaju","held":"81.0","north":true,"november":682.73,"february":null,"low":634.74,"high":724.02,"price":"669.60","chances":[0.6315,0.1132,0.0804,0.0795,0.08],"points":[[634.74,0.1],[669.6,0.5],[716.8665,0.86],[724.02,0.9]],"others":7,"foods":[{"name":"Beef","each":"4.5 kg × 47.40-54.45","price":"228.24","chances":[0.8,0.2599,0.0758,0.0782,0.0799],"points":[[213.3,0.1],[228.51,0.5],[245.025,0.9]],"warning":""},{"name":"Coffee","each":"0.3 kg × 54.29-59.45","price":"17.03","chances":[0.8,0.4664,0.0468,0.0796],"points":[[16.287,0.1],[17.142,0.5],[17.835,0.9]],"warning":""},{"name":"Rice","each":"3.6 kg × 5.51-6.58","price":"21.60","chances":[0.7595,0.2101,0.0763,0.0789],"points":[[19.836,0.1],[21.456,0.5],[23.688,0.9]],"warning":""},{"name":"Sugar","each":"3 kg × 3.37-3.81","price":"10.71","chances":[0.8,0.5795,0.0513,0.0855],"points":[[10.11,0.1],[10.65,0.5],[11.43,0.9]],"warning":""},{"name":"Soybean oil","each":"1 bottle × 8.39-9.72","price":"9.02","chances":[0.3945,0.0548,0.0784],"points":[[8.39,0.1],[8.99,0.5],[9.72,0.9]],"warning":""}]}],"held":"77.7","published":false};
+const LOGO = "data:image/png;base64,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";
+const $ = id => document.getElementById(id);
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const whole = v => Math.round(v).toString(), money = v => "R$ " + v.toFixed(2);
+
+/* ---- Dot digits ---- */
+
+/* The small ones are the 5 x 7 matrix of a receipt printer, one row per pair of hex digits. */
+const SMALL = ["0E11131519110E", "040C040404040E", "0E11010204081F", "1F02040201110E", "02060A121F0202",
+  "1F101E0101110E", "0608101E11110E", "1F010204080808", "0E11110E11110E", "0E11110F01020C"]
+  .map(hex => hex.match(/../g).map(row => [4, 3, 2, 1, 0].map(bit => parseInt(row, 16) >> bit & 1)));
+
+/* The large ones are strokes in a box 1 wide and 1.6 high, sampled on a grid of dots. */
+const arc = (x, y, rx, ry, from, to) => Array.from({length: 25}, (_, i) => {
+  const t = (from + (to - from) * i / 24) * Math.PI / 180;
+  return [x + rx * Math.cos(t), y + ry * Math.sin(t)];
+});
+const tail = [[0, 1.1], [.05, .74], [.2, .42], [.45, .16], [.78, 0]];
+const STROKES = [
+  [[...arc(.5, .5, .5, .5, 180, 360), ...arc(.5, 1.1, .5, .5, 0, 180), [0, .5]]],
+  [[[.16, .34], [.56, 0], [.56, 1.6]], [[.14, 1.6], [.98, 1.6]]],
+  [[...arc(.5, .47, .48, .47, 195, 390), [0, 1.6], [1, 1.6]]],
+  [arc(.47, .4, .43, .4, 205, 450), arc(.47, 1.17, .5, .43, 270, 510)],
+  [[[.76, 1.6], [.76, 0], [0, 1.14], [1, 1.14]]],
+  [[[.92, 0], [.13, 0], [.06, .74], ...arc(.47, 1.1, .5, .5, 232, 508)]],
+  [arc(.5, 1.1, .5, .5, 0, 360), tail],
+  [[[0, 0], [1, 0], [.36, 1.6]]],
+  [arc(.5, .39, .43, .39, 0, 360), arc(.5, 1.17, .5, .43, 0, 360)],
+  [arc(.5, .5, .5, .5, 0, 360), tail.map(([x, y]) => [1 - x, 1.6 - y])],
+];
+const distance = (x, y, line) => {
+  let best = 9;
+  for (let i = 1; i < line.length; i++) {
+    const [a, b] = line[i - 1], dx = line[i][0] - a, dy = line[i][1] - b;
+    const t = Math.max(0, Math.min(1, ((x - a) * dx + (y - b) * dy) / (dx * dx + dy * dy || 1)));
+    best = Math.min(best, Math.hypot(x - a - t * dx, y - b - t * dy));
+  }
+  return best;
+};
+const sample = (cols, rows, pen) => STROKES.map(lines => Array.from({length: rows}, (_, r) => Array.from({length: cols}, (_, c) => {
+  const x = (1 + 2 * pen) * (c + .5) / cols - pen, y = (1.6 + 2 * pen) * (r + .5) / rows - pen;
+  return lines.some(line => distance(x, y, line) <= pen) ? 1 : 0;
+})));
+const LARGE = sample(11, 16, .155), CENTS = sample(8, 11, .15);
+
+/* Radius and diameter are rounded together, or the two halves would not meet as a circle. */
+const circle = (x, y, radius) => {
+  const r = radius.toFixed(2), across = (2 * r).toFixed(2);
+  return `M${(x - r).toFixed(2)},${y.toFixed(2)}a${r},${r} 0 1,0 ${across},0a${r},${r} 0 1,0 -${across},0`;
+};
+
+/* Print a price. `places` has one {digit, chances} per place, and `chances` holds the chance of each
+   digit printed there. The area of a dot is the chance of the likeliest digit that uses it. */
+function number(places, pitch, large) {
+  const high = large ? 16 : 7, gap = large ? 2 : 1, ones = places.length - 3, size = p => pitch * .54 * Math.sqrt(p);
+  let x = 0, paths = "";
+  places.forEach(({digit, chances}, k) => {
+    const set = large ? (k > ones ? CENTS : LARGE) : SMALL, rows = set[0].length, cols = set[0][0].length;
+    let d = "";
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const p = Math.max(...chances.map((chance, n) => set[n][r][c] * chance));
+      if (p) d += circle((x + c + .5) * pitch, (high - rows + r + .5) * pitch, size(p));
+    }
+    x += cols + gap;
+    if (k === ones) {
+      for (let a = 0; a < gap; a++) for (let b = 0; b < gap; b++) d += circle((x + a + .5) * pitch, (high - .5 - b) * pitch, size(Math.max(...chances)));
+      x += 2 * gap;
+    }
+    paths += `<path data-digit="${digit}" d="${d}"/>`;
+  });
+  const width = ((x - gap) * pitch).toFixed(1), height = (high * pitch).toFixed(1);
+  return `<svg class="number" width="${width}" height="${height}" aria-hidden="true">${paths}</svg>`;
+}
+const digits = price => price.replace(".", "").split("").map(Number);
+const only = (digit, chance) => Array.from({length: 10}, (_, n) => n === digit ? chance : 0);
+const forecast = amount => digits(amount.price).map((digit, k) => ({digit, chances: only(digit, amount.chances[k])}));
+const solid = value => digits(value.toFixed(2)).map(digit => ({digit, chances: only(digit, 1)}));
+
+/* ---- Chances ---- */
+
+/* `points` are [price, chance that the real price is below it]. */
+const between = (points, from, to, value) => {
+  let i = 1;
+  while (i < points.length - 1 && points[i][from] < value) i++;
+  const a = points[i - 1], b = points[i], t = (value - a[from]) / (b[from] - a[from]);
+  return a[to] + (b[to] - a[to]) * Math.max(0, Math.min(1, t));
+};
+const below = (points, price) => between(points, 0, 1, price);
+const priceAt = (points, chance) => between(points, 1, 0, chance);
+
+/* The frayed end. A paper dot is as big as the chance that the receipt is still going at that price. */
+function fray(city, width, scale, pitch) {
+  const height = (city.high - city.low) * scale, rows = Math.max(2, Math.round(height / (pitch / 2))), cols = Math.round(width / pitch), step = width / cols;
+  let d = "";
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const y = (r + .5) * height / rows, going = 1 - below(city.points, city.low + y / scale);
+    d += circle((c + (r % 2 ? .75 : .25)) * step, y, step * .447 * Math.sqrt(going));
+  }
+  return d;
+}
+
+/* ---- Page ---- */
+
+const stage = $("stage"), RAIL = 22, cities = DATA.cities;
+const named = () => cities.find(c => c.id === location.hash.slice(1));
+let open = named() || cities[0], L, printing = 0;
+
+const longest = Math.max(...cities.map(c => Math.max(c.high, c.february || 0)));
+const spoken = c => `${c.name}: forecast R$ ${c.price}, likely ${money(c.low)} to ${c.high.toFixed(2)}. November 2026: ${money(c.november)}.`
+  + (c.february ? ` Published for February 2027: ${money(c.february)}.` : "");
+
+/* Every receipt hangs from its rail at R$ 0 and is `scale` pixels long for each real. */
+function layout() {
+  const W = stage.clientWidth, count = cities.length;
+  if (W >= 1000) {
+    const axis = 82, paper = 372, gutter = 150, gap = W < 1150 ? 6 : 8;
+    const room = innerHeight - stage.getBoundingClientRect().top - scrollY - RAIL - 60, scale = Math.max(.6, Math.min(.7, room / longest));
+    return {wide: true, scale, small: scale, paper, gap, gutter, left: axis, strip: (W - 20 - axis - paper - gutter) / (count - 1) - gap, large: 4.4, fine: 2.6};
+  }
+  const tiny = W < 360, phone = W < 600, gap = 3, gutter = 76, x = tiny ? 8 : 12, paper = Math.min(372, W - x - gutter);
+  return {wide: false, tiny, scale: tiny ? .74 : phone ? .62 : .66, small: phone ? .15 : .22, paper, gap, gutter, left: gap / 2, x: phone ? x : (W - paper) / 2,
+    strip: W / count - gap, room: tiny ? 108 : 92, large: (paper - (tiny ? 20 : 28)) / 74, fine: tiny ? 2.2 : 2.5};
+}
+
+function build() {
+  L = layout();
+  stage.classList.toggle("wide", L.wide);
+  const ticks = L.wide ? [250, 500, 750, 1000].map(v => `<div class="tick" style="top:${RAIL + v * L.scale}px"><span>R$ ${v}</span></div>`).join("") : "";
+  stage.innerHTML = `<div class="rail"></div>${ticks}
+<article id="receipt" aria-label="Receipt"><div class="sheet" id="sheet">
+<div class="head"><img src="${LOGO}" alt="PriceCast"><label class="sr" for="capital">Capital</label><select id="capital">${cities.map(c => `<option value="${c.id}">${c.name}</option>`).join("")}</select></div>
+<p class="banner"><span>FORECAST, NOT A PRICE</span><span>FEB 2027</span></p>
+<ul id="items"></ul>
+<div class="sum"><div class="label"><span id="name"></span><span>R$</span></div><div id="total"></div><div id="trust" aria-hidden="true"></div><span class="sr" id="spoken"></span></div>
+<div class="published" id="november"></div><div class="published" id="february"></div></div>
+<div id="edge" role="slider" tabindex="0" aria-label="Try a total inside the likely range" aria-orientation="vertical"><svg aria-hidden="true"><path id="fray"/><path id="torn"/></svg><span class="nov"></span><span class="feb"></span><span id="knob"><svg width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="#fff" stroke="#05403d" stroke-width="3"/><path d="M11 4.6l3.4 4.4H7.6zM11 17.4l3.4-4.4H7.6z" fill="#05403d"/></svg></span><span id="marks"></span></div>
+<p class="past" id="past"></p></article>
+<div id="others" role="radiogroup" aria-label="All capitals, longest receipt first"><div class="rail"></div><div class="shelf" id="shelf">NO POTATO, LESS BEEF</div>${cities.map(strip).join("")}</div>
+<p class="sr" id="live" aria-live="polite"></p>`;
+  $("edge").addEventListener("pointerdown", grab);
+  $("edge").addEventListener("keydown", nudge);
+  $("edge").addEventListener("blur", () => tear(null));
+  $("capital").addEventListener("change", e => choose(cities.find(c => c.id === e.target.value)));
+}
+function strip(c) {
+  const s = L.small, dot = (value, kind) => `<span class="dot ${kind}" style="top:${value * s}px"></span>`;
+  return `<button class="strip" role="radio" data-id="${c.id}" aria-label="${spoken(c)}" style="height:${c.high * s}px"><span class="paper" style="height:${c.low * s + .5}px"></span>`
+    + `<svg width="${L.strip}" height="${(c.high - c.low) * s}" style="top:${c.low * s}px"><path d="${fray(c, L.strip, s, Math.min(5.5, L.strip / 5))}"/></svg>`
+    + `<span class="nov" style="top:${c.november * s}px"></span>${dot(+c.price, "")}${c.february ? dot(c.february, "feb") : ""}<span class="city">${c.name}</span></button>`;
+}
+
+/* Put the strips side by side and leave room for the open receipt between them. */
+function place() {
+  let x = L.left;
+  const at = {};
+  stage.querySelectorAll(".strip").forEach((button, i) => {
+    const on = cities[i] === open, width = on && L.wide ? L.paper : L.strip;
+    button.setAttribute("aria-checked", on);
+    button.tabIndex = on ? 0 : -1;
+    Object.assign(button.style, {left: x + "px", width: width + "px"});
+    at[cities[i].id] = [x, x + width];
+    x += width + (on && L.wide ? L.gutter : L.gap);
+  });
+  Object.assign($("receipt").style, {left: (L.wide ? at[open.id][0] : L.x) + "px", width: L.paper + "px", height: open.high * L.scale + "px"});
+  const down = L.wide ? 0 : RAIL + Math.max(open.high, open.february || 0) * L.scale + L.room;
+  $("others").style.top = down + "px";
+  stage.style.height = down + RAIL + longest * L.small + (L.wide ? 84 : 26) + "px";
+  const north = cities.filter(c => c.north).map(c => at[c.id]), from = Math.min(...north.map(n => n[0])), to = Math.max(...north.map(n => n[1]));
+  Object.assign($("shelf").style, {left: from + "px", width: to - from + "px"});
+}
+
+const published = (month, value, gap) => `<span>PUBLISHED, ${month}</span>` + (value ? number(solid(value), L.fine) + `<span class="sr">${money(value)}</span>` : `<span class="due">${gap}</span>`);
+function show(animated) {
+  const c = open, s = L.scale, run = ++printing;
+  $("capital").value = c.id;
+  $("sheet").style.height = c.low * s + .5 + "px";
+  $("items").innerHTML = c.foods.map(f => `<li><span><b>${f.name.toUpperCase()}</b><span class="each">${f.each}</span></span><span class="amount"></span><span class="sr">R$ ${f.points[0][0].toFixed(2)} to ${f.points.at(-1)[0].toFixed(2)}</span>${f.warning ? `<span class="jump">${f.warning} CHANCE OF A 10% JUMP</span>` : ""}</li>`).join("")
+    + `<li class="rest">+ ${c.others} FOODS, FORECAST ONLY IN THE TOTAL</li>`;
+  $("november").innerHTML = published("NOV 2026", c.november);
+  $("february").innerHTML = published("FEB 2027", c.february, DATA.published ? "NOT PUBLISHED" : "DUE IN MARCH");
+  const hundreds = c.price.slice(0, -5), trust = Math.round(10 * c.chances[0]);
+  $("spoken").textContent = `${spoken(c)} The hundreds, ${hundreds}, are right about ${trust} times in 10. Past the hundreds, almost any digit could come up.`;
+  $("trust").innerHTML = `<span class="firm" style="width:${(13 * hundreds.length - 2) * L.large}px"><i>${L.tiny ? "" : "RIGHT "}${trust} IN 10</i></span><span style="width:${48 * L.large}px;margin-left:${2 * L.large}px"><i>COULD BE ANYTHING</i></span>`;
+  $("past").textContent = `The likely range should hold 8 times in 10. In past tests it held ${DATA.held}% of baskets and ${c.held}% of this city's foods.`;
+  Object.assign($("edge").style, {top: c.low * s + "px", height: (c.high - c.low) * s + "px"});
+  $("edge").setAttribute("aria-valuemin", c.low);
+  $("edge").setAttribute("aria-valuemax", c.high);
+  $("fray").setAttribute("d", fray(c, L.paper, s, 7));
+  $("edge").querySelector(".nov").style.top = (c.november - c.low) * s + "px";
+  Object.assign($("edge").querySelector(".feb").style, {display: c.february ? "" : "none", top: (c.february - c.low) * s + "px"});
+  tear(null);
+  if (animated && !calm.matches) strike(run);
+}
+function paint(foods, total) {
+  document.querySelectorAll(".amount").forEach((box, i) => box.innerHTML = number(foods[i], L.fine));
+  $("total").innerHTML = number(total, L.large, true);
+}
+
+/* The printer strikes one possible price over another and the forecast stays. A digit with a fair
+   chance is only printed as itself: a 9 and a 10 over each other would read as 19. */
+function strike(run) {
+  const amounts = [...open.foods, open], turns = 26, order = Array.from({length: turns}, (_, i) => (i * 11 + 13) % turns);
+  const counts = amounts.map(a => a.chances.map(() => Array(10).fill(0))), start = performance.now();
+  let done = 0;
+  const hit = (a, i) => {
+    const own = digits(a.price), seen = digits(priceAt(a.points, .1 + .8 * (order[(done + i * 5) % turns] + .5) / turns).toFixed(2));
+    own.forEach((digit, k) => {
+      const struck = seen[k + seen.length - own.length];
+      if (struck !== undefined && (struck === digit || a.chances[k] < .3)) counts[i][k][struck]++;
+    });
+  };
+  (function frame(now) {
+    if (run !== printing) return;
+    const time = now - start, fed = Math.min(1, time / 620), due = Math.max(1, Math.min(turns, Math.floor((time - 240) / 70)));
+    const blur = 1 - Math.max(0, Math.min(1, (time - 240 - 70 * turns) / 300));
+    $("receipt").style.clipPath = fed < 1 ? `inset(0 -${L.gutter}px ${(100 * (1 - fed)).toFixed(1)}% -10px)` : "";
+    if (due > done || blur < 1) {
+      for (; done < due; done++) amounts.forEach(hit);
+      const drawn = amounts.map((a, i) => digits(a.price).map((digit, k) => ({digit, chances: counts[i][k].map((n, other) => {
+        const inked = .8 * n / done;
+        return other === digit ? a.chances[k] + (inked - a.chances[k]) * blur : inked * blur;
+      })})));
+      paint(drawn.slice(0, -1), drawn.at(-1));
+    }
+    if (blur) requestAnimationFrame(frame);
+    else tear(null);
+  })(start);
+}
+
+/* Show one possible total, or the forecast again when `value` is null. */
+let held = null;
+function tear(value) {
+  const c = open, s = L.scale, y = v => (v - c.low) * s, now = value ?? +c.price, edge = $("edge");
+  held = value;
+  if (value === null) paint(c.foods.map(forecast), forecast(c));
+  else $("total").innerHTML = number(solid(value), L.large, true);
+  $("name").textContent = value === null ? "ONE ADULT, ONE MONTH" : "ONE POSSIBLE TOTAL";
+  $("trust").style.visibility = value === null ? "" : "hidden";
+  $("fray").style.opacity = value === null ? 1 : .22;
+  $("torn").setAttribute("d", value === null ? "" : teeth(y(value)));
+  $("knob").style.top = y(now) + "px";
+  const gap = now - c.november, more = `${gap >= 0 ? "+" : "-"}${whole(Math.abs(gap))}`;
+  const marks = [
+    {at: 0, text: `${L.wide ? "likely over" : "from"} ${whole(c.low)}`},
+    {at: y(c.high), text: `${L.wide ? "likely under" : "to"} ${whole(c.high)}`},
+    {at: y(c.november), text: `${whole(c.november)} Nov`, kind: "orange"},
+    {at: y(now), text: `${whole(now)} ${value !== null ? more : L.wide ? "forecast" : "est."}`, kind: "main"},
+  ];
+  if (c.february) marks.push({at: y(c.february), text: `${whole(c.february)} Feb`, kind: "orange main"});
+  $("marks").innerHTML = apart(marks, 15).map(m => `<span class="mark ${m.kind || ""}" style="top:${m.at.toFixed(1)}px">${m.text}</span>`).join("");
+  edge.setAttribute("aria-valuenow", now.toFixed(2));
+  edge.setAttribute("aria-valuetext", value === null ? spoken(c) : `If the basket costs ${money(value)}, that is ${money(Math.abs(gap))} ${gap >= 0 ? "more" : "less"} than in November`);
+}
+/* Move labels off each other, both by the same amount. */
+function apart(marks, room) {
+  marks.sort((a, b) => a.at - b.at);
+  for (let turn = 0; turn < 60; turn++) for (let i = 1; i < marks.length; i++) {
+    const short = room - (marks[i].at - marks[i - 1].at);
+    if (short > 0) { marks[i - 1].at -= short / 2; marks[i].at += short / 2; }
+  }
+  return marks;
+}
+function teeth(y) {
+  const count = Math.round(L.paper / 9), step = L.paper / count;
+  let d = `M0,-1H${L.paper}V${y}`;
+  for (let i = count; i > 0; i--) d += `L${(i - .5) * step},${y + 5}L${(i - 1) * step},${y}`;
+  return d + "Z";
+}
+
+const within = value => Math.max(open.low, Math.min(open.high, value));
+function stop() { printing++; $("receipt").style.clipPath = ""; }
+function grab(event) {
+  const edge = $("edge");
+  if (event.pointerType === "touch" && !event.target.closest("#knob")) return;  // A thumb here is scrolling.
+  const move = e => tear(within(open.low + (e.clientY - edge.getBoundingClientRect().top) / L.scale));
+  const drop = () => {
+    edge.removeEventListener("pointermove", move);
+    for (const end of ["pointerup", "pointercancel"]) edge.removeEventListener(end, drop);
+    tear(null);
+  };
+  stop();
+  edge.setPointerCapture(event.pointerId);
+  edge.addEventListener("pointermove", move);
+  for (const end of ["pointerup", "pointercancel"]) edge.addEventListener(end, drop);
+  move(event);
+}
+function nudge(event) {
+  const now = held ?? +open.price, step = {ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1, PageUp: -10, PageDown: 10}[event.key];
+  const to = step ? now + step : {Home: open.low, End: open.high, Escape: null}[event.key];
+  if (to === undefined) return;
+  event.preventDefault();
+  stop();
+  tear(to === null ? null : within(to));
+}
+
+let writeHash;
+function choose(c, focus) {
+  if (!c || c === open) return;
+  open = c;
+  place();
+  show(true);
+  $("live").textContent = spoken(c);
+  if (focus) stage.querySelector(".strip[tabindex='0']").focus({preventScroll: L.wide});
+  clearTimeout(writeHash);  // Safari refuses more than 100 address changes in 30 seconds.
+  writeHash = setTimeout(() => history.replaceState(null, "", "#" + c.id), 250);
+}
+stage.addEventListener("click", event => {
+  const button = event.target.closest(".strip");
+  if (!button) return;
+  choose(cities.find(c => c.id === button.dataset.id));
+  if (!L.wide) $("receipt").scrollIntoView({behavior: calm.matches ? "auto" : "smooth"});
+});
+stage.addEventListener("keydown", event => {
+  if (!event.target.closest(".strip")) return;
+  const step = {ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1}[event.key], count = cities.length;
+  const to = step ? (cities.indexOf(open) + step + count) % count : {Home: 0, End: count - 1}[event.key];
+  if (to === undefined) return;
+  event.preventDefault();
+  choose(cities[to], true);
+});
+addEventListener("hashchange", () => choose(named()));
+
+function draw(animated) { build(); place(); show(animated); }
+let width = stage.clientWidth;
+addEventListener("resize", () => { if (stage.clientWidth !== width) { width = stage.clientWidth; draw(false); } });
+draw(true);
+</script>
+</body>
+</html>

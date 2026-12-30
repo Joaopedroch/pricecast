@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · PriceCast</title>
+<meta name="description" content="The February 2027 basic basket in 16 Brazilian capitals, printed as a receipt whose digits are only as bold as they are likely.">
+<style>
+:root {
+  color-scheme: light dark;
+  --back: #fff; --ink: #191919; --soft: #666; --line: #e2e2e2;
+  --wall: #06524e; --rail: #033a37; --shelf: #0c6b66; --paper: #fff; --dim: #bcd3cf;
+  --print: #05403d; --print-soft: #3f6b67; --published: #f98420; --published-print: #c44b03; --published-wall: #ffb169;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --slide: .34s cubic-bezier(.2, .8, .2, 1);
+}
+@media (prefers-color-scheme: dark) { :root { --back: #191919; --ink: #efefef; --soft: #a6a6a6; --line: #3a3a3a; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--back); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+a { color: inherit; text-underline-offset: .15em; }
+:focus-visible { outline: 3px solid var(--published); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.top, .notes { max-width: 78rem; margin: 0 auto; padding: 0 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 0 3rem; }
+.top { align-items: end; padding-top: 1.1rem; padding-bottom: 1.1rem; }
+h1 { font-size: clamp(1.6rem, 2.7vw, 2.15rem); line-height: 1.12; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+.top p { margin: 0; text-wrap: pretty; }
+
+.wall { position: relative; background: var(--wall); color: #fff; overflow: hidden; }
+#stage { position: relative; max-width: 78rem; margin: 0 auto; font: 12px/1.3 var(--mono); }
+.rail { position: absolute; left: -50vw; right: -50vw; top: 0; height: 22px; background: var(--rail); }
+#others { position: absolute; left: 0; right: 0; }
+.shelf { position: absolute; top: 0; height: 22px; background: var(--shelf); font-size: 11px; line-height: 23px; text-align: center; white-space: nowrap; transition: left var(--slide), width var(--slide); }
+.tick { position: absolute; left: -50vw; right: -50vw; border-top: 1px solid #ffffff2b; font-size: 11px; line-height: 1; color: #cfe3e0; pointer-events: none; }
+.tick span { position: absolute; left: calc(50vw + 1.25rem); top: -15px; }
+
+.strip { position: absolute; top: 22px; padding: 0; border: 0; background: none; color: var(--print); font: 600 13px/1 var(--mono); cursor: pointer; transition: left var(--slide), width var(--slide); -webkit-tap-highlight-color: transparent; }
+.strip .paper { position: absolute; inset: 0 0 auto; background: var(--dim); transition: background .15s; }
+.strip svg { position: absolute; left: 0; overflow: visible; fill: var(--dim); transition: fill .15s; }
+.strip .city { position: absolute; left: 50%; top: 18px; writing-mode: vertical-rl; transform: translateX(-50%); white-space: nowrap; }
+.strip .nov { position: absolute; left: -3px; right: -3px; height: 3px; margin-top: -1.5px; background: var(--published); box-shadow: 0 0 0 1.5px var(--wall); }
+.strip .dot { position: absolute; right: -5px; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: #fff; border: 2.5px solid var(--print); }
+.strip .dot.feb { left: -5px; background: var(--published); }
+.strip:hover .paper, .strip[aria-checked=true] .paper { background: var(--paper); }
+.strip:hover svg, .strip[aria-checked=true] svg { fill: var(--paper); }
+.strip:focus-visible { z-index: 3; }
+.wide .strip[aria-checked=true] { pointer-events: none; }
+.wide .strip[aria-checked=true] > * { visibility: hidden; }
+
+#receipt { position: absolute; z-index: 1; top: 22px; color: var(--print); transition: left var(--slide); }
+.sheet { position: absolute; inset: 0 0 auto; background: var(--paper); padding: 15px 18px 0; display: flex; flex-direction: column; }
+.head { display: flex; justify-content: space-between; align-items: center; gap: .6rem; }
+.head img { display: block; height: 23px; width: auto; }
+.head select { appearance: none; border: 0; border-radius: 0; margin: -6px -4px; padding: 7px 20px 6px 4px; min-width: 0; color: inherit; font: 700 15px/1.1 var(--mono); text-align: right; text-align-last: right; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2305403d' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 4px center; }
+.head option { color: #191919; background: #fff; }
+.banner { display: flex; justify-content: space-between; margin: 9px 0 0; padding: 5px 7px 4px; background: var(--print); color: #fff; font-weight: 700; }
+#items { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; margin: 4px 0; padding: 0; list-style: none; }
+#items li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; }
+#items b { margin-right: .7ch; white-space: nowrap; }
+#items .each { display: inline-block; white-space: nowrap; }
+#items .each, #items .rest { font-size: 11px; color: var(--print-soft); }
+#items .jump { grid-column: 1 / -1; justify-self: start; margin-top: 3px; padding: 3px 5px 2px; background: var(--print); color: #fff; font-size: 11px; line-height: 1; }
+.number { display: block; overflow: visible; fill: var(--print); }
+.sum { border-top: 2px dotted var(--print); padding-top: 8px; }
+.label { display: flex; justify-content: space-between; margin-bottom: 7px; font-weight: 700; }
+#total { display: flex; justify-content: flex-end; }
+#trust { display: flex; justify-content: flex-end; height: 21px; margin-top: 5px; font-size: 11px; line-height: 1; white-space: nowrap; }
+#trust span { height: 4px; border: solid var(--print); border-width: 0 1px 1px; display: flex; justify-content: center; }
+#trust i { margin-top: 8px; font-style: normal; }
+#trust .firm { font-weight: 700; }
+.published { display: flex; justify-content: space-between; align-items: center; height: 19px; color: var(--published-print); font-weight: 700; }
+.published .number { fill: var(--published-print); }
+#november { margin: 8px 0 6px; }
+#february { margin-bottom: 9px; }
+.published .due { height: 19px; padding: 0 7px; display: flex; align-items: center; border: 1.5px dashed; font-size: 11px; white-space: nowrap; }
+
+#edge { position: absolute; left: 0; right: 0; cursor: ns-resize; touch-action: pan-y; }
+#edge svg { position: absolute; left: 0; top: 0; overflow: visible; fill: var(--paper); }
+#edge .nov { position: absolute; left: -4px; right: -4px; height: 3px; margin-top: -1.5px; background: var(--published); box-shadow: 0 0 0 1.5px var(--wall); }
+#edge .feb { position: absolute; left: -7px; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--published); box-shadow: 0 0 0 2px var(--wall); }
+#knob { position: absolute; right: -22px; width: 44px; height: 44px; margin-top: -22px; touch-action: none; }
+#knob svg { left: 11px; top: 11px; }
+.mark { position: absolute; left: 100%; padding-left: 18px; margin-top: -6px; line-height: 12px; color: #fff; white-space: nowrap; pointer-events: none; }
+.mark.orange { color: var(--published-wall); }
+.mark.main { font-weight: 700; }
+.past { position: absolute; left: 0; top: 100%; width: 100%; margin: 0; padding-top: 11px; line-height: 1.4; color: #fff; }
+
+.notes { padding-top: 1.5rem; padding-bottom: 3rem; }
+.notes h2 { font-size: 1rem; line-height: 1.3; margin: 0 0 .2rem; }
+.notes p { margin: 0 0 1.1rem; }
+details { grid-column: 1 / -1; border-top: 1px solid var(--line); }
+summary { cursor: pointer; padding: .7rem 0; font-weight: 600; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin-bottom: 1.6rem; font-size: .86rem; line-height: 1.35; }
+th { font-weight: 600; color: var(--soft); }
+th, td { text-align: right; padding: .36rem 0 .36rem 1rem; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; padding-left: 0; }
+
+@media (max-width: 999px) {
+  .top, .notes { grid-template-columns: minmax(0, 1fr); gap: .5rem 0; }
+  .notes { gap: 0; }
+  .top { padding-top: 1rem; padding-bottom: 1rem; }
+  .sheet { padding-left: 14px; padding-right: 14px; }
+  .mark { padding-left: 14px; font-size: 11px; }
+  .strip { font-size: 11px; }
+  .strip .city { top: 9px; }
+  .strip .nov { left: -1px; right: -1px; }
+}
+@media (max-width: 599px) {
+  .strip .nov { height: 2px; margin-top: -1px; box-shadow: none; }
+  .strip .dot { width: 6px; height: 6px; margin-top: -3px; right: -2px; border-width: 1px; }
+  .strip .dot.feb { left: -2px; }
+}
+@media (max-width: 359px) {
+  .sheet { padding-left: 10px; padding-right: 10px; }
+  .banner, .published { font-size: 11px; }
+  .published .due { padding: 0 4px; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+<h1>{{TITLE}}</h1>
+<p><b>The bolder a digit, the safer it is.</b> Past the hundreds, almost any digit could come up. {{FINDING}}</p>
+</header>
+<section class="wall" aria-label="Receipts for 16 Brazilian capitals, February 2027"><div id="stage"></div></section>
+<section class="notes">
+<div>
+<h2>How to read it</h2>
+<p>Each receipt is one adult's basic basket for a month, as priced by <a href="https://www.dieese.org.br/cesta/">DIEESE</a>. The longer the receipt, the dearer the basket. It frays where the forecast stops being sure. Orange is a published price. The white dot is the forecast. In the North and Northeast the basket has no potato and less beef, so a shorter receipt there is not only a lower price.</p>
+<h2>What does not add up</h2>
+<p>The five foods and the total come from <a href="https://github.com/Tokens4Humanity/pricecast/blob/main/docs/brazil-capitals-v2.md">two</a> <a href="https://github.com/Tokens4Humanity/pricecast/blob/main/docs/whole-basket.md">models</a>, so do not subtract one from the other. An <a href="https://github.com/Tokens4Humanity/pricecast/blob/main/docs/sao-paulo-v2.md">earlier model</a> warned that beef, rice and soybean oil would jump 10% in São Paulo. The one printed here does not.</p>
+</div>
+<div>
+<h2>What the dots count</h2>
+<p>The area of a dot is the chance that its digit is right. Only the 80% range is counted, so no digit of a forecast is ever fully solid. In past tests that range held {{HELD}}% of {{TESTS}} baskets. Between the published points the chance is spread evenly, with the forecast in the middle. Both are our assumptions. Without the second, the chance of the hundreds moves by up to {{SHIFT}} points.</p>
+<h2>Where it comes from</h2>
+<p>Made on {{MADE}} with prices up to November: <a href="https://github.com/Tokens4Humanity/pricecast/blob/main/forecasts/brazil-2027-02-basket.csv">baskets</a>, <a href="https://github.com/Tokens4Humanity/pricecast/tree/main/forecasts/brazil-2027-02">foods in 15 capitals</a>, <a href="https://github.com/Tokens4Humanity/pricecast/blob/main/forecasts/sao-paulo-2027-02-v2.csv">foods in São Paulo</a>. {{SOURCE}}</p>
+</div>
+<details><summary>All the numbers</summary><div class="scroll">
+{{TABLES}}
+</div></details>
+</section>
+<script>
+const DATA = {{DATA}};
+const LOGO = "data:image/png;base64,{{LOGO}}";
+const $ = id => document.getElementById(id);
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const whole = v => Math.round(v).toString(), money = v => "R$ " + v.toFixed(2);
+
+/* ---- Dot digits ---- */
+
+/* The small ones are the 5 x 7 matrix of a receipt printer, one row per pair of hex digits. */
+const SMALL = ["0E11131519110E", "040C040404040E", "0E11010204081F", "1F02040201110E", "02060A121F0202",
+  "1F101E0101110E", "0608101E11110E", "1F010204080808", "0E11110E11110E", "0E11110F01020C"]
+  .map(hex => hex.match(/../g).map(row => [4, 3, 2, 1, 0].map(bit => parseInt(row, 16) >> bit & 1)));
+
+/* The large ones are strokes in a box 1 wide and 1.6 high, sampled on a grid of dots. */
+const arc = (x, y, rx, ry, from, to) => Array.from({length: 25}, (_, i) => {
+  const t = (from + (to - from) * i / 24) * Math.PI / 180;
+  return [x + rx * Math.cos(t), y + ry * Math.sin(t)];
+});
+const tail = [[0, 1.1], [.05, .74], [.2, .42], [.45, .16], [.78, 0]];
+const STROKES = [
+  [[...arc(.5, .5, .5, .5, 180, 360), ...arc(.5, 1.1, .5, .5, 0, 180), [0, .5]]],
+  [[[.16, .34], [.56, 0], [.56, 1.6]], [[.14, 1.6], [.98, 1.6]]],
+  [[...arc(.5, .47, .48, .47, 195, 390), [0, 1.6], [1, 1.6]]],
+  [arc(.47, .4, .43, .4, 205, 450), arc(.47, 1.17, .5, .43, 270, 510)],
+  [[[.76, 1.6], [.76, 0], [0, 1.14], [1, 1.14]]],
+  [[[.92, 0], [.13, 0], [.06, .74], ...arc(.47, 1.1, .5, .5, 232, 508)]],
+  [arc(.5, 1.1, .5, .5, 0, 360), tail],
+  [[[0, 0], [1, 0], [.36, 1.6]]],
+  [arc(.5, .39, .43, .39, 0, 360), arc(.5, 1.17, .5, .43, 0, 360)],
+  [arc(.5, .5, .5, .5, 0, 360), tail.map(([x, y]) => [1 - x, 1.6 - y])],
+];
+const distance = (x, y, line) => {
+  let best = 9;
+  for (let i = 1; i < line.length; i++) {
+    const [a, b] = line[i - 1], dx = line[i][0] - a, dy = line[i][1] - b;
+    const t = Math.max(0, Math.min(1, ((x - a) * dx + (y - b) * dy) / (dx * dx + dy * dy || 1)));
+    best = Math.min(best, Math.hypot(x - a - t * dx, y - b - t * dy));
+  }
+  return best;
+};
+const sample = (cols, rows, pen) => STROKES.map(lines => Array.from({length: rows}, (_, r) => Array.from({length: cols}, (_, c) => {
+  const x = (1 + 2 * pen) * (c + .5) / cols - pen, y = (1.6 + 2 * pen) * (r + .5) / rows - pen;
+  return lines.some(line => distance(x, y, line) <= pen) ? 1 : 0;
+})));
+const LARGE = sample(11, 16, .155), CENTS = sample(8, 11, .15);
+
+/* Radius and diameter are rounded together, or the two halves would not meet as a circle. */
+const circle = (x, y, radius) => {
+  const r = radius.toFixed(2), across = (2 * r).toFixed(2);
+  return `M${(x - r).toFixed(2)},${y.toFixed(2)}a${r},${r} 0 1,0 ${across},0a${r},${r} 0 1,0 -${across},0`;
+};
+
+/* Print a price. `places` has one {digit, chances} per place, and `chances` holds the chance of each
+   digit printed there. The area of a dot is the chance of the likeliest digit that uses it. */
+function number(places, pitch, large) {
+  const high = large ? 16 : 7, gap = large ? 2 : 1, ones = places.length - 3, size = p => pitch * .54 * Math.sqrt(p);
+  let x = 0, paths = "";
+  places.forEach(({digit, chances}, k) => {
+    const set = large ? (k > ones ? CENTS : LARGE) : SMALL, rows = set[0].length, cols = set[0][0].length;
+    let d = "";
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const p = Math.max(...chances.map((chance, n) => set[n][r][c] * chance));
+      if (p) d += circle((x + c + .5) * pitch, (high - rows + r + .5) * pitch, size(p));
+    }
+    x += cols + gap;
+    if (k === ones) {
+      for (let a = 0; a < gap; a++) for (let b = 0; b < gap; b++) d += circle((x + a + .5) * pitch, (high - .5 - b) * pitch, size(Math.max(...chances)));
+      x += 2 * gap;
+    }
+    paths += `<path data-digit="${digit}" d="${d}"/>`;
+  });
+  const width = ((x - gap) * pitch).toFixed(1), height = (high * pitch).toFixed(1);
+  return `<svg class="number" width="${width}" height="${height}" aria-hidden="true">${paths}</svg>`;
+}
+const digits = price => price.replace(".", "").split("").map(Number);
+const only = (digit, chance) => Array.from({length: 10}, (_, n) => n === digit ? chance : 0);
+const forecast = amount => digits(amount.price).map((digit, k) => ({digit, chances: only(digit, amount.chances[k])}));
+const solid = value => digits(value.toFixed(2)).map(digit => ({digit, chances: only(digit, 1)}));
+
+/* ---- Chances ---- */
+
+/* `points` are [price, chance that the real price is below it]. */
+const between = (points, from, to, value) => {
+  let i = 1;
+  while (i < points.length - 1 && points[i][from] < value) i++;
+  const a = points[i - 1], b = points[i], t = (value - a[from]) / (b[from] - a[from]);
+  return a[to] + (b[to] - a[to]) * Math.max(0, Math.min(1, t));
+};
+const below = (points, price) => between(points, 0, 1, price);
+const priceAt = (points, chance) => between(points, 1, 0, chance);
+
+/* The frayed end. A paper dot is as big as the chance that the receipt is still going at that price. */
+function fray(city, width, scale, pitch) {
+  const height = (city.high - city.low) * scale, rows = Math.max(2, Math.round(height / (pitch / 2))), cols = Math.round(width / pitch), step = width / cols;
+  let d = "";
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const y = (r + .5) * height / rows, going = 1 - below(city.points, city.low + y / scale);
+    d += circle((c + (r % 2 ? .75 : .25)) * step, y, step * .447 * Math.sqrt(going));
+  }
+  return d;
+}
+
+/* ---- Page ---- */
+
+const stage = $("stage"), RAIL = 22, cities = DATA.cities;
+const named = () => cities.find(c => c.id === location.hash.slice(1));
+let open = named() || cities[0], L, printing = 0;
+
+const longest = Math.max(...cities.map(c => Math.max(c.high, c.february || 0)));
+const spoken = c => `${c.name}: forecast R$ ${c.price}, likely ${money(c.low)} to ${c.high.toFixed(2)}. November 2026: ${money(c.november)}.`
+  + (c.february ? ` Published for February 2027: ${money(c.february)}.` : "");
+
+/* Every receipt hangs from its rail at R$ 0 and is `scale` pixels long for each real. */
+function layout() {
+  const W = stage.clientWidth, count = cities.length;
+  if (W >= 1000) {
+    const axis = 82, paper = 372, gutter = 150, gap = W < 1150 ? 6 : 8;
+    const room = innerHeight - stage.getBoundingClientRect().top - scrollY - RAIL - 60, scale = Math.max(.6, Math.min(.7, room / longest));
+    return {wide: true, scale, small: scale, paper, gap, gutter, left: axis, strip: (W - 20 - axis - paper - gutter) / (count - 1) - gap, large: 4.4, fine: 2.6};
+  }
+  const tiny = W < 360, phone = W < 600, gap = 3, gutter = 76, x = tiny ? 8 : 12, paper = Math.min(372, W - x - gutter);
+  return {wide: false, tiny, scale: tiny ? .74 : phone ? .62 : .66, small: phone ? .15 : .22, paper, gap, gutter, left: gap / 2, x: phone ? x : (W - paper) / 2,
+    strip: W / count - gap, room: tiny ? 108 : 92, large: (paper - (tiny ? 20 : 28)) / 74, fine: tiny ? 2.2 : 2.5};
+}
+
+function build() {
+  L = layout();
+  stage.classList.toggle("wide", L.wide);
+  const ticks = L.wide ? [250, 500, 750, 1000].map(v => `<div class="tick" style="top:${RAIL + v * L.scale}px"><span>R$ ${v}</span></div>`).join("") : "";
+  stage.innerHTML = `<div class="rail"></div>${ticks}
+<article id="receipt" aria-label="Receipt"><div class="sheet" id="sheet">
+<div class="head"><img src="${LOGO}" alt="PriceCast"><label class="sr" for="capital">Capital</label><select id="capital">${cities.map(c => `<option value="${c.id}">${c.name}</option>`).join("")}</select></div>
+<p class="banner"><span>FORECAST, NOT A PRICE</span><span>FEB 2027</span></p>
+<ul id="items"></ul>
+<div class="sum"><div class="label"><span id="name"></span><span>R$</span></div><div id="total"></div><div id="trust" aria-hidden="true"></div><span class="sr" id="spoken"></span></div>
+<div class="published" id="november"></div><div class="published" id="february"></div></div>
+<div id="edge" role="slider" tabindex="0" aria-label="Try a total inside the likely range" aria-orientation="vertical"><svg aria-hidden="true"><path id="fray"/><path id="torn"/></svg><span class="nov"></span><span class="feb"></span><span id="knob"><svg width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="#fff" stroke="#05403d" stroke-width="3"/><path d="M11 4.6l3.4 4.4H7.6zM11 17.4l3.4-4.4H7.6z" fill="#05403d"/></svg></span><span id="marks"></span></div>
+<p class="past" id="past"></p></article>
+<div id="others" role="radiogroup" aria-label="All capitals, longest receipt first"><div class="rail"></div><div class="shelf" id="shelf">NO POTATO, LESS BEEF</div>${cities.map(strip).join("")}</div>
+<p class="sr" id="live" aria-live="polite"></p>`;
+  $("edge").addEventListener("pointerdown", grab);
+  $("edge").addEventListener("keydown", nudge);
+  $("edge").addEventListener("blur", () => tear(null));
+  $("capital").addEventListener("change", e => choose(cities.find(c => c.id === e.target.value)));
+}
+function strip(c) {
+  const s = L.small, dot = (value, kind) => `<span class="dot ${kind}" style="top:${value * s}px"></span>`;
+  return `<button class="strip" role="radio" data-id="${c.id}" aria-label="${spoken(c)}" style="height:${c.high * s}px"><span class="paper" style="height:${c.low * s + .5}px"></span>`
+    + `<svg width="${L.strip}" height="${(c.high - c.low) * s}" style="top:${c.low * s}px"><path d="${fray(c, L.strip, s, Math.min(5.5, L.strip / 5))}"/></svg>`
+    + `<span class="nov" style="top:${c.november * s}px"></span>${dot(+c.price, "")}${c.february ? dot(c.february, "feb") : ""}<span class="city">${c.name}</span></button>`;
+}
+
+/* Put the strips side by side and leave room for the open receipt between them. */
+function place() {
+  let x = L.left;
+  const at = {};
+  stage.querySelectorAll(".strip").forEach((button, i) => {
+    const on = cities[i] === open, width = on && L.wide ? L.paper : L.strip;
+    button.setAttribute("aria-checked", on);
+    button.tabIndex = on ? 0 : -1;
+    Object.assign(button.style, {left: x + "px", width: width + "px"});
+    at[cities[i].id] = [x, x + width];
+    x += width + (on && L.wide ? L.gutter : L.gap);
+  });
+  Object.assign($("receipt").style, {left: (L.wide ? at[open.id][0] : L.x) + "px", width: L.paper + "px", height: open.high * L.scale + "px"});
+  const down = L.wide ? 0 : RAIL + Math.max(open.high, open.february || 0) * L.scale + L.room;
+  $("others").style.top = down + "px";
+  stage.style.height = down + RAIL + longest * L.small + (L.wide ? 84 : 26) + "px";
+  const north = cities.filter(c => c.north).map(c => at[c.id]), from = Math.min(...north.map(n => n[0])), to = Math.max(...north.map(n => n[1]));
+  Object.assign($("shelf").style, {left: from + "px", width: to - from + "px"});
+}
+
+const published = (month, value, gap) => `<span>PUBLISHED, ${month}</span>` + (value ? number(solid(value), L.fine) + `<span class="sr">${money(value)}</span>` : `<span class="due">${gap}</span>`);
+function show(animated) {
+  const c = open, s = L.scale, run = ++printing;
+  $("capital").value = c.id;
+  $("sheet").style.height = c.low * s + .5 + "px";
+  $("items").innerHTML = c.foods.map(f => `<li><span><b>${f.name.toUpperCase()}</b><span class="each">${f.each}</span></span><span class="amount"></span><span class="sr">R$ ${f.points[0][0].toFixed(2)} to ${f.points.at(-1)[0].toFixed(2)}</span>${f.warning ? `<span class="jump">${f.warning} CHANCE OF A 10% JUMP</span>` : ""}</li>`).join("")
+    + `<li class="rest">+ ${c.others} FOODS, FORECAST ONLY IN THE TOTAL</li>`;
+  $("november").innerHTML = published("NOV 2026", c.november);
+  $("february").innerHTML = published("FEB 2027", c.february, DATA.published ? "NOT PUBLISHED" : "DUE IN MARCH");
+  const hundreds = c.price.slice(0, -5), trust = Math.round(10 * c.chances[0]);
+  $("spoken").textContent = `${spoken(c)} The hundreds, ${hundreds}, are right about ${trust} times in 10. Past the hundreds, almost any digit could come up.`;
+  $("trust").innerHTML = `<span class="firm" style="width:${(13 * hundreds.length - 2) * L.large}px"><i>${L.tiny ? "" : "RIGHT "}${trust} IN 10</i></span><span style="width:${48 * L.large}px;margin-left:${2 * L.large}px"><i>COULD BE ANYTHING</i></span>`;
+  $("past").textContent = `The likely range should hold 8 times in 10. In past tests it held ${DATA.held}% of baskets and ${c.held}% of this city's foods.`;
+  Object.assign($("edge").style, {top: c.low * s + "px", height: (c.high - c.low) * s + "px"});
+  $("edge").setAttribute("aria-valuemin", c.low);
+  $("edge").setAttribute("aria-valuemax", c.high);
+  $("fray").setAttribute("d", fray(c, L.paper, s, 7));
+  $("edge").querySelector(".nov").style.top = (c.november - c.low) * s + "px";
+  Object.assign($("edge").querySelector(".feb").style, {display: c.february ? "" : "none", top: (c.february - c.low) * s + "px"});
+  tear(null);
+  if (animated && !calm.matches) strike(run);
+}
+function paint(foods, total) {
+  document.querySelectorAll(".amount").forEach((box, i) => box.innerHTML = number(foods[i], L.fine));
+  $("total").innerHTML = number(total, L.large, true);
+}
+
+/* The printer strikes one possible price over another and the forecast stays. A digit with a fair
+   chance is only printed as itself: a 9 and a 10 over each other would read as 19. */
+function strike(run) {
+  const amounts = [...open.foods, open], turns = 26, order = Array.from({length: turns}, (_, i) => (i * 11 + 13) % turns);
+  const counts = amounts.map(a => a.chances.map(() => Array(10).fill(0))), start = performance.now();
+  let done = 0;
+  const hit = (a, i) => {
+    const own = digits(a.price), seen = digits(priceAt(a.points, .1 + .8 * (order[(done + i * 5) % turns] + .5) / turns).toFixed(2));
+    own.forEach((digit, k) => {
+      const struck = seen[k + seen.length - own.length];
+      if (struck !== undefined && (struck === digit || a.chances[k] < .3)) counts[i][k][struck]++;
+    });
+  };
+  (function frame(now) {
+    if (run !== printing) return;
+    const time = now - start, fed = Math.min(1, time / 620), due = Math.max(1, Math.min(turns, Math.floor((time - 240) / 70)));
+    const blur = 1 - Math.max(0, Math.min(1, (time - 240 - 70 * turns) / 300));
+    $("receipt").style.clipPath = fed < 1 ? `inset(0 -${L.gutter}px ${(100 * (1 - fed)).toFixed(1)}% -10px)` : "";
+    if (due > done || blur < 1) {
+      for (; done < due; done++) amounts.forEach(hit);
+      const drawn = amounts.map((a, i) => digits(a.price).map((digit, k) => ({digit, chances: counts[i][k].map((n, other) => {
+        const inked = .8 * n / done;
+        return other === digit ? a.chances[k] + (inked - a.chances[k]) * blur : inked * blur;
+      })})));
+      paint(drawn.slice(0, -1), drawn.at(-1));
+    }
+    if (blur) requestAnimationFrame(frame);
+    else tear(null);
+  })(start);
+}
+
+/* Show one possible total, or the forecast again when `value` is null. */
+let held = null;
+function tear(value) {
+  const c = open, s = L.scale, y = v => (v - c.low) * s, now = value ?? +c.price, edge = $("edge");
+  held = value;
+  if (value === null) paint(c.foods.map(forecast), forecast(c));
+  else $("total").innerHTML = number(solid(value), L.large, true);
+  $("name").textContent = value === null ? "ONE ADULT, ONE MONTH" : "ONE POSSIBLE TOTAL";
+  $("trust").style.visibility = value === null ? "" : "hidden";
+  $("fray").style.opacity = value === null ? 1 : .22;
+  $("torn").setAttribute("d", value === null ? "" : teeth(y(value)));
+  $("knob").style.top = y(now) + "px";
+  const gap = now - c.november, more = `${gap >= 0 ? "+" : "-"}${whole(Math.abs(gap))}`;
+  const marks = [
+    {at: 0, text: `${L.wide ? "likely over" : "from"} ${whole(c.low)}`},
+    {at: y(c.high), text: `${L.wide ? "likely under" : "to"} ${whole(c.high)}`},
+    {at: y(c.november), text: `${whole(c.november)} Nov`, kind: "orange"},
+    {at: y(now), text: `${whole(now)} ${value !== null ? more : L.wide ? "forecast" : "est."}`, kind: "main"},
+  ];
+  if (c.february) marks.push({at: y(c.february), text: `${whole(c.february)} Feb`, kind: "orange main"});
+  $("marks").innerHTML = apart(marks, 15).map(m => `<span class="mark ${m.kind || ""}" style="top:${m.at.toFixed(1)}px">${m.text}</span>`).join("");
+  edge.setAttribute("aria-valuenow", now.toFixed(2));
+  edge.setAttribute("aria-valuetext", value === null ? spoken(c) : `If the basket costs ${money(value)}, that is ${money(Math.abs(gap))} ${gap >= 0 ? "more" : "less"} than in November`);
+}
+/* Move labels off each other, both by the same amount. */
+function apart(marks, room) {
+  marks.sort((a, b) => a.at - b.at);
+  for (let turn = 0; turn < 60; turn++) for (let i = 1; i < marks.length; i++) {
+    const short = room - (marks[i].at - marks[i - 1].at);
+    if (short > 0) { marks[i - 1].at -= short / 2; marks[i].at += short / 2; }
+  }
+  return marks;
+}
+function teeth(y) {
+  const count = Math.round(L.paper / 9), step = L.paper / count;
+  let d = `M0,-1H${L.paper}V${y}`;
+  for (let i = count; i > 0; i--) d += `L${(i - .5) * step},${y + 5}L${(i - 1) * step},${y}`;
+  return d + "Z";
+}
+
+const within = value => Math.max(open.low, Math.min(open.high, value));
+function stop() { printing++; $("receipt").style.clipPath = ""; }
+function grab(event) {
+  const edge = $("edge");
+  if (event.pointerType === "touch" && !event.target.closest("#knob")) return;  // A thumb here is scrolling.
+  const move = e => tear(within(open.low + (e.clientY - edge.getBoundingClientRect().top) / L.scale));
+  const drop = () => {
+    edge.removeEventListener("pointermove", move);
+    for (const end of ["pointerup", "pointercancel"]) edge.removeEventListener(end, drop);
+    tear(null);
+  };
+  stop();
+  edge.setPointerCapture(event.pointerId);
+  edge.addEventListener("pointermove", move);
+  for (const end of ["pointerup", "pointercancel"]) edge.addEventListener(end, drop);
+  move(event);
+}
+function nudge(event) {
+  const now = held ?? +open.price, step = {ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1, PageUp: -10, PageDown: 10}[event.key];
+  const to = step ? now + step : {Home: open.low, End: open.high, Escape: null}[event.key];
+  if (to === undefined) return;
+  event.preventDefault();
+  stop();
+  tear(to === null ? null : within(to));
+}
+
+let writeHash;
+function choose(c, focus) {
+  if (!c || c === open) return;
+  open = c;
+  place();
+  show(true);
+  $("live").textContent = spoken(c);
+  if (focus) stage.querySelector(".strip[tabindex='0']").focus({preventScroll: L.wide});
+  clearTimeout(writeHash);  // Safari refuses more than 100 address changes in 30 seconds.
+  writeHash = setTimeout(() => history.replaceState(null, "", "#" + c.id), 250);
+}
+stage.addEventListener("click", event => {
+  const button = event.target.closest(".strip");
+  if (!button) return;
+  choose(cities.find(c => c.id === button.dataset.id));
+  if (!L.wide) $("receipt").scrollIntoView({behavior: calm.matches ? "auto" : "smooth"});
+});
+stage.addEventListener("keydown", event => {
+  if (!event.target.closest(".strip")) return;
+  const step = {ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1}[event.key], count = cities.length;
+  const to = step ? (cities.indexOf(open) + step + count) % count : {Home: 0, End: count - 1}[event.key];
+  if (to === undefined) return;
+  event.preventDefault();
+  choose(cities[to], true);
+});
+addEventListener("hashchange", () => choose(named()));
+
+function draw(animated) { build(); place(); show(animated); }
+let width = stage.clientWidth;
+addEventListener("resize", () => { if (stage.clientWidth !== width) { width = stage.clientWidth; draw(false); } });
+draw(true);
+</script>
+</body>
+</html>
