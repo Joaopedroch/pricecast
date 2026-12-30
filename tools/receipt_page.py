@@ -128,7 +128,7 @@ def load(root=ROOT):
     published = {row[0]: row[1:] for row in table(docs / "whole-basket.md", "| City | Nov 2026")}
     held = {row[0]: row[-1].rstrip("%") for row in table(docs / "brazil-capitals-v2.md", "| Capital | Today (all)")}
     held["São Paulo"] = found(r"80% price range covered ([\d.]+)% of 595 prices", docs / "sao-paulo-v2.md")[1]
-    past = found(r"80% range covered ([\d.]+)% of ([\d,]+) baskets", docs / "whole-basket.md")
+    past = found(r"warnings, (\d+ to \d+)\.\*\* The 80% range covered ([\d.]+)% of ([\d,]+) baskets", docs / "whole-basket.md")
     cities = []
     for product, row in baskets.items():
         name = product.removeprefix("Basic basket, ")
@@ -151,7 +151,7 @@ def load(root=ROOT):
             "others": len(quantity) - len(FOODS),
         })
     cities.sort(key=lambda city: -city["price"])
-    return {"made": made, "held": past[1], "tests": past[2], "cities": cities}
+    return {"made": made, "years": past[1], "held": past[2], "tests": past[3], "cities": cities}
 
 
 def food(row, quantity):
@@ -261,7 +261,8 @@ def page(data):
         "held": data["held"], "published": published,
     }
     parts = {
-        "TITLE": escape(title), "FINDING": escape(finding, quote=False), "HELD": data["held"], "TESTS": data["tests"],
+        "TITLE": escape(title), "FINDING": escape(finding, quote=False), "YEARS": data["years"],
+        "HELD": data["held"], "TESTS": data["tests"],
         "MADE": f"{made.day} {made:%B %Y}",
         "SOURCE": f'February comes from the first price in <a href="{REPO}docs/february-receipt-prices.csv">this file</a>.'
         if published else "DIEESE should publish February in early March 2027.",
@@ -291,7 +292,7 @@ def take_images():
             )
             shot.goto(OUT.as_uri())
             box = shot.locator(last).bounding_box()
-            clip = {"x": 0, "y": 0, "width": width, "height": round(box["y"] + box["height"]) + 18}
+            clip = {"x": 0, "y": 0, "width": width, "height": round(box["y"] + box["height"]) + 12}
             shot.screenshot(path=ROOT / "assets" / name, full_page=True, clip=clip)
         browser.close()
 

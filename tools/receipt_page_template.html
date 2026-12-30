@@ -134,7 +134,7 @@ th:first-child, td:first-child { text-align: left; padding-left: 0; }
 </div>
 <div>
 <h2>What the dots count</h2>
-<p>The area of a dot is the chance that its digit is right. Only the 80% range is counted, so no digit of a forecast is ever fully solid. In past tests that range held {{HELD}}% of {{TESTS}} baskets. Between the published points the chance is spread evenly, with the forecast in the middle. Both are our assumptions. Without the second, the chance of the hundreds moves by up to {{SHIFT}} points. A range that crosses a hundred has fainter hundreds, so compare capitals by their ranges, not by their ink.</p>
+<p>The area of a dot is the chance that its digit is right. Only the 80% range is counted, so no digit of a forecast is ever fully solid. From {{YEARS}} that range held {{HELD}}% of {{TESTS}} baskets in the 15 capitals other than São Paulo. Between the published points the chance is spread evenly, with the forecast in the middle. Both are our assumptions. Without the second, the chance of the hundreds moves by up to {{SHIFT}} points. A range that crosses a hundred has fainter hundreds, so compare capitals by their ranges, not by their ink.</p>
 <h2>Where it comes from</h2>
 <p>Made on {{MADE}} with prices up to November: <a href="https://github.com/Tokens4Humanity/pricecast/blob/main/forecasts/brazil-2027-02-basket.csv">baskets</a>, <a href="https://github.com/Tokens4Humanity/pricecast/tree/main/forecasts/brazil-2027-02">foods in 15 capitals</a>, <a href="https://github.com/Tokens4Humanity/pricecast/blob/main/forecasts/sao-paulo-2027-02-v2.csv">foods in São Paulo</a>. {{SOURCE}}</p>
 </div>
@@ -327,7 +327,7 @@ function show(animated) {
   const hundreds = c.price.slice(0, -5), trust = Math.round(10 * c.chances[0]);
   $("spoken").textContent = `${spoken(c)} The hundreds, ${hundreds}, are right about ${trust} times in 10. Past the hundreds, almost any digit could come up.`;
   $("trust").innerHTML = `<span class="firm" style="width:${(13 * hundreds.length - 2) * L.large}px"><i>${L.tiny ? "" : "RIGHT "}${trust} IN 10</i></span><span style="width:${48 * L.large}px;margin-left:${2 * L.large}px"><i>COULD BE ANYTHING</i></span>`;
-  $("past").textContent = `The likely range should hold 8 times in 10. In past tests it held ${DATA.held}% of baskets and ${c.held}% of this city's foods.`;
+  $("past").textContent = `The likely range should hold 8 times in 10. In past tests it held ${DATA.held}% of baskets in 15 capitals and ${c.held}% of this city's foods.`;
   $("past").style.marginTop = Math.max(0, c.february - c.high) * s + "px";  // A price past the end hangs its dot here.
   Object.assign($("edge").style, {top: c.low * s + "px", height: (c.high - c.low) * s + "px"});
   $("edge").setAttribute("aria-valuemin", c.low);
