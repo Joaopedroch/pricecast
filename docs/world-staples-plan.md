@@ -74,3 +74,9 @@ The smallest gain the test can detect will be computed from the development half
 ## Forecasts on record
 
 After the test, the method is refitted on all countries and used once for January, February and March 2027, for series with a price from September 2026 or later. The file is dated and follows the project's format. Nobody can score it before those prices are published.
+
+## The two halves as drawn
+
+Development: 42 AFG AGO BDI BGD BOL CAF CIV COL DJI DOM EGY GHA GIN GMB GTM HTI IND IRQ KGZ KHM LBN LBR MDG MEX MLI MNG MOZ NIC PAK PAN PER PRY RUS RWA SEN SSD SWZ TJK TUR UKR YEM ZMB
+
+Test: 42 ARM BEN BFA BTN CHN CMR COD COG CPV ECU ETH GNB HND IDN JOR JPN KAZ KEN LAO LBY LSO MDA MMR MRT MWI NAM NER NGA NPL PHL PSE SDN SLE SLV SOM SYR TCD TGO TLS TZA UGA ZWE
