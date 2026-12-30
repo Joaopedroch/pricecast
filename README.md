@@ -39,6 +39,12 @@ The newer v2 model disagrees. It gives no warning for any of the five foods. [Co
 
 The whole basket has a forecast too. [See what it should cost in 16 capitals in February 2027](docs/whole-basket.md).
 
+<p align="center">
+  <a href="docs/whole-basket.md#read-it-as-a-receipt"><picture><source media="(max-width: 600px)" srcset="assets/february-receipt-phone.png"><img src="assets/february-receipt.png" width="100%" alt="A receipt for São Paulo's basic basket in February 2027, marked as a forecast and not a price. The total, R$ 1007.18, fades after the hundreds, which should be right 5 times in 10. The likely range is R$ 965 to 1084. November's published price was R$ 1018.49. Shorter receipts for 15 other capitals hang beside it."></picture></a>
+</p>
+
+[Open the receipt for your capital](docs/whole-basket.md#read-it-as-a-receipt).
+
 A second question comes from [@victorrennan1](https://github.com/orgs/Tokens4Humanity/discussions/7#discussioncomment-20823804). When less food goes to waste on its way to the store, how much of the saving reaches the shopper? A first measurement in 11 Brazilian cities looks at the last step: [does a cheaper tomato at the wholesale market reach the shopper?](docs/pass-through.md)
 
 Not every idea works. Before adding weather data to a forecast, see [what we tried and why we left it out](docs/experiments/weather/llm-thought-process.md).

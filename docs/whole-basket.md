@@ -31,6 +31,18 @@ No city reaches the 30% chance of a 5% rise that counts as a warning in the file
 
 Most baskets are expected to cost slightly less. Cheaper tomatoes outweigh more expensive beef and bananas. Do not edit the file. DIEESE should publish February 2027 in early March.
 
+## Read it as a receipt
+
+[february-receipt.html](february-receipt.html) prints each capital's forecast as a receipt. A digit is as bold as its chance of being right. On the total, the hundreds should be right about 4 to 8 times in 10, depending on the city. Each digit after them has a chance of 6% to 12%, so it could be almost anything. These counts leave out the 20% of chance outside the range, and the page explains the two assumptions behind them.
+
+GitHub shows only the source of an HTML page. Download the file and open it in a browser. It works offline.
+
+When DIEESE publishes February:
+
+1. Add one line per capital to [february-receipt-prices.csv](february-receipt-prices.csv), in the format of [the scoring guide](score-forecasts.md#your-files). A revision is a new line. The page keeps the first publication, as the score does. Leave out a capital without a price.
+2. Run `python tools/receipt_page.py --images`. It rewrites the page and the README images. The images need `pip install playwright` and `playwright install chromium`. Without `--images`, the tool needs no packages.
+3. Update the description of the image in the README, then run `python -m unittest tests.test_receipt_page`.
+
 ## How it works
 
 1. **Forecast each food.** The inputs are the food's own past prices and the farm, wholesale and world prices behind it. Fresh and processed foods also use the time of year. Four simple models are averaged.
