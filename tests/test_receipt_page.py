@@ -207,6 +207,7 @@ class Page(Copy):
             for row in rows(foods[v2.slugify(city)]):
                 name = f"{city}, {row['product'].lower()}"
                 self.assertIn(f"<td>{name}</td><td>{row['price']}</td><td>{row['q10']} to {row['q90']}</td>", text)
+        self.assertNotIn("<td>0%</td>", text)  # A small chance is not no chance.
 
     def test_the_sentence_about_the_earlier_model_matches_its_files(self):
         warned = {r["product"] for r in rows("forecasts/sao-paulo-2027-02.csv") if r["warning"] == "yes"}

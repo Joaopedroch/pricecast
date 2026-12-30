@@ -172,7 +172,7 @@ def food(row, quantity):
 
 
 def percent(chance):
-    return f"{100 * chance:.0f}%"
+    return "under 1%" if chance < 0.01 else f"{100 * chance:.0f}%"
 
 
 def opening(data):
