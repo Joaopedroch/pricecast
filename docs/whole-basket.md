@@ -33,7 +33,7 @@ Most baskets are expected to cost slightly less. Cheaper tomatoes outweigh more 
 
 ## Read it as a receipt
 
-[february-receipt.html](february-receipt.html) prints each capital's forecast as a receipt. A digit is as bold as its chance of being right. On the total, the hundreds should be right about 4 to 8 times in 10, depending on the city. Each digit after them has a chance of 6% to 12%, so it could be almost anything. These counts leave out the 20% of chance outside the range, and the page explains the two assumptions behind them.
+[february-receipt.html](february-receipt.html) prints each capital's forecast as a receipt. A digit is as bold as its chance of being right. On the total, the hundreds should be right about 4 to 8 times in 10, depending on the city. Each digit after them has a chance of 6% to 12%, so it could be almost anything. These counts leave out the 20% of chance outside the range, and the page explains the two assumptions behind them. A range that crosses a hundred has fainter hundreds, so compare capitals by their ranges.
 
 GitHub shows only the source of an HTML page. Download the file and open it in a browser. It works offline.
 
