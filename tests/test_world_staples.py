@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import world_chart as chart
 import world_prices as prices
 import world_staples as tool
 
@@ -101,6 +102,24 @@ class Score(unittest.TestCase):
         self.assertLess(found["seasonal"], 1)
         self.assertLess(found["pooled"], 3)
 
+    def test_forecasts_can_be_scored(self):
+        data = invented(seasonal=0.15, countries=2)
+        series, months, x, _, _ = data
+        x[0, -1] = np.nan  # one series ends a month early
+        choice = {"method": "pooled", "absolute": False}
+        made, known = tool.forecast(data, choice, ["C0", "C1"], tool.TARGETS, "2026-09", markets=3)
+        self.assertEqual(len(made), 2 * 2 * 3 * 3)
+        self.assertEqual(len({(r[1], r[0]) for r in made}), len(made))
+        latest = {}
+        for name, month, _ in known:
+            latest[name] = max(month, latest.get(name, ""))
+        self.assertLessEqual(set(latest.values()), {"2026-11", "2026-12"})
+        base = pd.DataFrame(known, columns=["product", "month", "price"])
+        base.insert(2, "published", "2026-12-30")
+        row = {**series.loc[5].to_dict(), "month": "2027-02", "price": 21.5}
+        table = tool.outcomes(pd.DataFrame([row]), set(base["product"]), base, tool.TARGETS, "2027-04-01")
+        self.assertEqual(table.iloc[-1].tolist()[1:], ["2027-02", "2027-04-01", "21.5"])
+
     def test_countries_weigh_the_same(self):
         w = tool.weights(np.array([0, 0, 0, 1]), np.zeros(4, int), np.array([1, 1, 2, 1]))
         self.assertEqual(w.tolist(), [0.25, 0.25, 0.5, 1.0])
@@ -117,6 +136,13 @@ class Score(unittest.TestCase):
             "Maize flour": False, "Oil (groundnut)": False, "Rice": False, "Beans (niebe)": True,
         }.items():
             self.assertEqual(tool.is_local(name), answer, name)
+
+    def test_chart_shows_every_country(self):
+        row = {"iso3": "NER", "gain": "5", "low": "1", "high": "9", "verdict": "beats"}
+        other = {"iso3": "BTN", "gain": "-3", "low": "", "high": "", "verdict": "too short"}
+        image = chart.draw([other, row], {"gain": 1.0, "low": 0.5, "high": 1.5})
+        self.assertLess(image.index(">Niger<"), image.index(">Bhutan<"))
+        self.assertIn("beats: 1", image)
 
 
 if __name__ == "__main__":
