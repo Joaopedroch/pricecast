@@ -1,0 +1,115 @@
+made,month,product,price,warning,prob_jump_10pct,prob_jump_25pct,usual_10pct,usual_25pct,q05,q25,q50,q75,q95,price_from,chance_from,model_price,model_prob_10pct,latest_month,latest_price,currency
+2026-12-30,2027-03,"Beans, KG, Adjumani (refugee settlement)",5554,yes,0.523,0.313,0.362,0.152,3227,4625,5554,6728,8584,model,model,5554,0.523,2026-10,5375,UGX
+2026-12-30,2027-03,"Beans, KG, Bidibidi (refugee settlement)",5828,yes,0.713,0.369,0.362,0.152,4173,5231,5828,6890,8520,model,model,5828,0.713,2026-10,5017,UGX
+2026-12-30,2027-03,"Beans, KG, Imvepi (refugee settlement)",5521,yes,0.730,0.483,0.362,0.152,3839,4918,5521,6765,8732,model,model,5521,0.730,2026-10,4710,UGX
+2026-12-30,2027-03,"Beans, KG, Karita",4667,yes,0.726,0.479,0.362,0.152,3311,4180,4667,5695,7279,model,model,4667,0.726,2026-10,4000,UGX
+2026-12-30,2027-03,"Beans, KG, Kiryandongo (refugee settlement)",5591,no,0.500,0.310,0.362,0.152,3280,4726,5591,6525,8429,model,model,5591,0.500,2026-10,5278,UGX
+2026-12-30,2027-03,"Beans, KG, Kotido",5002,yes,0.616,0.347,0.362,0.152,3380,4518,5002,5785,7249,model,model,5002,0.616,2026-10,4500,UGX
+2026-12-30,2027-03,"Beans, KG, Kyaka II (refugee settlement)",5117,no,0.468,0.287,0.362,0.152,2581,3761,5117,6185,7985,model,model,5117,0.468,2026-10,5000,UGX
+2026-12-30,2027-03,"Beans, KG, Kyangwali (refugee settlement)",4320,no,0.476,0.334,0.362,0.152,2565,3459,4320,5157,6638,model,model,4320,0.476,2026-10,4150,UGX
+2026-12-30,2027-03,"Beans, KG, Lobule (refugee settlement)",5075,yes,0.733,0.509,0.362,0.152,3657,4567,5075,6174,8107,model,model,5075,0.733,2026-10,4322,UGX
+2026-12-30,2027-03,"Beans, KG, Makaratin",5186,yes,0.574,0.320,0.362,0.152,3225,4563,5186,6051,7612,model,model,5186,0.574,2026-10,4750,UGX
+2026-12-30,2027-03,"Beans, KG, Nakivale (refugee settlement)",4991,no,0.443,0.244,0.362,0.152,2055,2936,4991,6230,8250,model,model,4991,0.443,2026-10,5050,UGX
+2026-12-30,2027-03,"Beans, KG, Namalu",4895,yes,0.508,0.335,0.362,0.152,2617,3917,4895,6041,7715,model,model,4895,0.508,2026-10,4750,UGX
+2026-12-30,2027-03,"Beans, KG, Oruchinga (refugee settlement)",4960,no,0.455,0.247,0.362,0.152,1976,3010,4960,6169,8168,model,model,4960,0.455,2026-10,5000,UGX
+2026-12-30,2027-03,"Beans, KG, Palabek (refugee settlement)",5259,yes,0.625,0.352,0.362,0.152,3599,4767,5259,6030,7539,model,model,5259,0.625,2026-10,4688,UGX
+2026-12-30,2027-03,"Beans, KG, Palorinya (refugee settlement)",5222,yes,0.699,0.403,0.362,0.152,3403,4637,5222,6171,7635,model,model,5222,0.699,2026-10,4625,UGX
+2026-12-30,2027-03,"Beans, KG, Rhino Camp (refugee settlement)",4659,yes,0.731,0.467,0.362,0.152,3270,4165,4659,5731,7386,model,model,4659,0.731,2026-10,4000,UGX
+2026-12-30,2027-03,"Beans, KG, Rwamwanja (refugee settlement)",4073,yes,0.672,0.401,0.362,0.152,2701,3622,4073,4762,5816,model,model,4073,0.672,2026-10,3600,UGX
+2026-12-30,2027-03,"Cassava (fresh), KG, Adjumani (refugee settlement)",1199,no,0.243,0.087,0.392,0.231,585.4,889.1,1199,1414,1856,model,model,1199,0.243,2026-10,1294,UGX
+2026-12-30,2027-03,"Cassava (fresh), KG, Bidibidi (refugee settlement)",507.6,yes,0.537,0.362,0.392,0.231,332.6,423.5,507.6,653.2,802.6,model,model,507.6,0.537,2026-10,480,UGX
+2026-12-30,2027-03,"Cassava (fresh), KG, Imvepi (refugee settlement)",594.2,no,0.391,0.191,0.392,0.231,374,520.6,594.2,711.6,932.7,model,model,594.2,0.391,2026-10,580,UGX
+2026-12-30,2027-03,"Cassava (fresh), KG, Kiryandongo (refugee settlement)",948.1,no,0.282,0.117,0.392,0.231,567.8,781.4,948.1,1121,1492,model,model,948.1,0.282,2026-10,988,UGX
+2026-12-30,2027-03,"Cassava (fresh), KG, Kyaka II (refugee settlement)",513,yes,0.541,0.398,0.392,0.231,337.9,443,513,717.3,828,model,model,513,0.541,2026-10,476,UGX
+2026-12-30,2027-03,"Cassava (fresh), KG, Kyangwali (refugee settlement)",721.3,yes,0.561,0.342,0.392,0.231,489.8,641.3,721.3,888.6,1170,model,model,721.3,0.561,2026-10,667,UGX
+2026-12-30,2027-03,"Cassava (fresh), KG, Lobule (refugee settlement)",490.6,yes,0.663,0.567,0.392,0.231,294,398.6,490.6,635.4,871.6,model,model,490.6,0.663,2026-10,425,UGX
+2026-12-30,2027-03,"Cassava (fresh), KG, Nakivale (refugee settlement)",550,no,0.365,0.158,0.392,0.231,368.2,489.6,550,640.7,817,model,model,550,0.365,2026-10,541,UGX
+2026-12-30,2027-03,"Cassava (fresh), KG, Oruchinga (refugee settlement)",621,no,0.288,0.121,0.392,0.231,343.9,499.1,621,728.2,1020,model,model,621,0.288,2026-10,652,UGX
+2026-12-30,2027-03,"Cassava (fresh), KG, Palabek (refugee settlement)",969.1,no,0.287,0.125,0.392,0.231,423.6,724.7,969.1,1180,1615,model,model,969.1,0.287,2026-10,1032,UGX
+2026-12-30,2027-03,"Cassava (fresh), KG, Palorinya (refugee settlement)",502.9,yes,0.699,0.655,0.392,0.231,295.3,409.8,502.9,741.6,1079,model,model,502.9,0.699,2026-10,422,UGX
+2026-12-30,2027-03,"Cassava (fresh), KG, Rhino Camp (refugee settlement)",395,no,0.475,0.280,0.392,0.231,265.2,349,395,502.2,633.3,model,model,395,0.475,2026-10,375,UGX
+2026-12-30,2027-03,"Cassava (fresh), KG, Rwamwanja (refugee settlement)",874.3,no,0.268,0.112,0.392,0.231,482.6,706.7,874.3,1027,1379,model,model,874.3,0.268,2026-10,930,UGX
+2026-12-30,2027-03,"Cassava flour, KG, Kotido",2354,no,0.385,0.258,0.359,0.127,1706,2143,2354,2647,3415,model,model,2354,0.385,2026-10,2250,UGX
+2026-12-30,2027-03,"Cassava flour, KG, Makaratin",1930,no,0.280,0.167,0.359,0.127,726.3,1135,1930,2276,3069,model,model,1930,0.280,2026-10,2000,UGX
+2026-12-30,2027-03,"Maize (white), KG, Adjumani (refugee settlement)",1939,yes,0.563,0.304,0.399,0.238,1271,1770,1939,2392,2976,model,model,1939,0.563,2026-10,1867,UGX
+2026-12-30,2027-03,"Maize (white), KG, Bidibidi (refugee settlement)",2619,no,0.486,0.273,0.399,0.238,1875,2261,2619,3226,4124,model,model,2619,0.486,2026-10,2608,UGX
+2026-12-30,2027-03,"Maize (white), KG, Imvepi (refugee settlement)",2187,yes,0.695,0.464,0.399,0.238,1645,2022,2187,2662,3463,model,model,2187,0.695,2026-10,1933,UGX
+2026-12-30,2027-03,"Maize (white), KG, Karita",2003,no,0.484,0.286,0.399,0.238,1346,1759,2003,2418,3141,model,model,2003,0.484,2026-10,2000,UGX
+2026-12-30,2027-03,"Maize (white), KG, Kiryandongo (refugee settlement)",1735,yes,0.635,0.416,0.399,0.238,1288,1623,1735,2070,2605,model,model,1735,0.635,2026-10,1578,UGX
+2026-12-30,2027-03,"Maize (white), KG, Kotido",1646,no,0.470,0.258,0.399,0.238,1032,1379,1646,2023,2601,model,model,1646,0.470,2026-10,1650,UGX
+2026-12-30,2027-03,"Maize (white), KG, Kyaka II (refugee settlement)",1638,yes,0.560,0.327,0.399,0.238,1205,1531,1638,2011,2530,model,model,1638,0.560,2026-10,1567,UGX
+2026-12-30,2027-03,"Maize (white), KG, Kyangwali (refugee settlement)",1443,yes,0.505,0.312,0.399,0.238,946.1,1310,1443,1774,2302,model,model,1443,0.505,2026-10,1415,UGX
+2026-12-30,2027-03,"Maize (white), KG, Lobule (refugee settlement)",2228,yes,0.638,0.370,0.399,0.238,1697,2098,2228,2665,3346,model,model,2228,0.638,2026-10,2033,UGX
+2026-12-30,2027-03,"Maize (white), KG, Makaratin",1565,yes,0.524,0.308,0.399,0.238,1041,1389,1565,1854,2381,model,model,1565,0.524,2026-10,1500,UGX
+2026-12-30,2027-03,"Maize (white), KG, Nakivale (refugee settlement)",1628,yes,0.590,0.337,0.399,0.238,1187,1538,1628,2025,2500,model,model,1628,0.590,2026-10,1550,UGX
+2026-12-30,2027-03,"Maize (white), KG, Namalu",1507,yes,0.577,0.311,0.399,0.238,1069,1371,1507,1810,2259,model,model,1507,0.577,2026-10,1425,UGX
+2026-12-30,2027-03,"Maize (white), KG, Oruchinga (refugee settlement)",1634,yes,0.509,0.324,0.399,0.238,1072,1462,1634,2032,2603,model,model,1634,0.509,2026-10,1600,UGX
+2026-12-30,2027-03,"Maize (white), KG, Palabek (refugee settlement)",1853,yes,0.587,0.311,0.399,0.238,1416,1748,1853,2188,2743,model,model,1853,0.587,2026-10,1725,UGX
+2026-12-30,2027-03,"Maize (white), KG, Palorinya (refugee settlement)",1805,yes,0.583,0.338,0.399,0.238,1258,1684,1805,2201,2850,model,model,1805,0.583,2026-10,1713,UGX
+2026-12-30,2027-03,"Maize (white), KG, Rhino Camp (refugee settlement)",2879,no,0.472,0.276,0.399,0.238,2004,2469,2879,3488,4538,model,model,2879,0.472,2026-10,2886,UGX
+2026-12-30,2027-03,"Maize (white), KG, Rwamwanja (refugee settlement)",1471,yes,0.694,0.498,0.399,0.238,1039,1352,1471,1878,2456,model,model,1471,0.694,2026-10,1300,UGX
+2026-12-30,2027-03,"Maize flour, KG, Adjumani (refugee settlement)",2998,yes,0.628,0.323,0.338,0.138,2383,2849,2998,3558,4082,model,model,2998,0.628,2026-10,2742,UGX
+2026-12-30,2027-03,"Maize flour, KG, Bidibidi (refugee settlement)",3830,yes,0.506,0.220,0.338,0.138,3114,3645,3830,4373,4937,model,model,3830,0.506,2026-10,3625,UGX
+2026-12-30,2027-03,"Maize flour, KG, Imvepi (refugee settlement)",3310,yes,0.594,0.307,0.338,0.138,2702,3190,3310,3892,4436,model,model,3310,0.594,2026-10,3105,UGX
+2026-12-30,2027-03,"Maize flour, KG, Karita",2687,no,0.452,0.240,0.338,0.138,1958,2468,2687,3067,3680,model,model,2687,0.452,2026-10,2600,UGX
+2026-12-30,2027-03,"Maize flour, KG, Kiryandongo (refugee settlement)",2878,yes,0.606,0.297,0.338,0.138,2316,2751,2878,3342,3848,model,model,2878,0.606,2026-10,2656,UGX
+2026-12-30,2027-03,"Maize flour, KG, Kotido",2591,no,0.491,0.226,0.338,0.138,1940,2383,2591,2976,3538,model,model,2591,0.491,2026-10,2500,UGX
+2026-12-30,2027-03,"Maize flour, KG, Kyaka II (refugee settlement)",2393,yes,0.758,0.640,0.338,0.138,1753,2092,2393,3204,4351,model,model,2393,0.758,2026-10,2000,UGX
+2026-12-30,2027-03,"Maize flour, KG, Kyangwali (refugee settlement)",3943,no,0.482,0.243,0.338,0.138,2918,3655,3943,4600,5533,model,model,3943,0.482,2026-10,3820,UGX
+2026-12-30,2027-03,"Maize flour, KG, Lobule (refugee settlement)",3383,yes,0.582,0.227,0.338,0.138,2789,3238,3383,3881,4362,model,model,3383,0.582,2026-10,3122,UGX
+2026-12-30,2027-03,"Maize flour, KG, Makaratin",2324,yes,0.527,0.249,0.338,0.138,1816,2225,2324,2659,3113,model,model,2324,0.527,2026-10,2200,UGX
+2026-12-30,2027-03,"Maize flour, KG, Nakivale (refugee settlement)",3101,no,0.452,0.240,0.338,0.138,2281,2882,3101,3542,4246,model,model,3101,0.452,2026-10,3000,UGX
+2026-12-30,2027-03,"Maize flour, KG, Namalu",3023,no,0.417,0.212,0.338,0.138,2164,2668,3023,3535,4127,model,model,3023,0.417,2026-10,3000,UGX
+2026-12-30,2027-03,"Maize flour, KG, Oruchinga (refugee settlement)",3096,no,0.492,0.242,0.338,0.138,2282,2877,3096,3576,4232,model,model,3096,0.492,2026-10,3000,UGX
+2026-12-30,2027-03,"Maize flour, KG, Palabek (refugee settlement)",3461,yes,0.542,0.252,0.338,0.138,2806,3324,3461,3958,4600,model,model,3461,0.542,2026-10,3250,UGX
+2026-12-30,2027-03,"Maize flour, KG, Palorinya (refugee settlement)",3040,yes,0.531,0.247,0.338,0.138,2247,2874,3040,3495,4215,model,model,3040,0.531,2026-10,2875,UGX
+2026-12-30,2027-03,"Maize flour, KG, Rhino Camp (refugee settlement)",4371,no,0.428,0.215,0.338,0.138,3229,3985,4371,5022,5887,model,model,4371,0.428,2026-10,4286,UGX
+2026-12-30,2027-03,"Maize flour, KG, Rwamwanja (refugee settlement)",3201,yes,0.615,0.276,0.338,0.138,2661,3077,3201,3720,4135,model,model,3201,0.615,2026-10,3000,UGX
+2026-12-30,2027-03,"Millet flour, KG, Adjumani (refugee settlement)",4907,no,0.210,0.079,0.292,0.119,3168,4220,4907,5435,6873,model,model,4907,0.210,2026-10,5083,UGX
+2026-12-30,2027-03,"Millet flour, KG, Bidibidi (refugee settlement)",5378,no,0.281,0.067,0.292,0.119,4332,5042,5378,5875,6696,model,model,5378,0.281,2026-10,5292,UGX
+2026-12-30,2027-03,"Millet flour, KG, Imvepi (refugee settlement)",5484,no,0.217,0.073,0.292,0.119,3779,4765,5484,5990,7321,model,model,5484,0.217,2026-10,5548,UGX
+2026-12-30,2027-03,"Millet flour, KG, Kiryandongo (refugee settlement)",4642,no,0.406,0.125,0.292,0.119,3733,4475,4642,5133,6090,model,model,4642,0.406,2026-10,4444,UGX
+2026-12-30,2027-03,"Millet flour, KG, Kyaka II (refugee settlement)",4739,no,0.247,0.067,0.292,0.119,3706,4409,4739,5173,5888,model,model,4739,0.247,2026-10,4667,UGX
+2026-12-30,2027-03,"Millet flour, KG, Kyangwali (refugee settlement)",4174,no,0.388,0.116,0.292,0.119,3357,3869,4174,4617,5238,model,model,4174,0.388,2026-10,4000,UGX
+2026-12-30,2027-03,"Millet flour, KG, Lobule (refugee settlement)",5474,no,0.279,0.067,0.292,0.119,4326,5117,5474,5983,6819,model,model,5474,0.279,2026-10,5389,UGX
+2026-12-30,2027-03,"Millet flour, KG, Nakivale (refugee settlement)",4695,no,0.356,0.102,0.292,0.119,3887,4535,4695,5137,5842,model,model,4695,0.356,2026-10,4500,UGX
+2026-12-30,2027-03,"Millet flour, KG, Oruchinga (refugee settlement)",4651,no,0.294,0.081,0.292,0.119,3826,4460,4651,5056,5720,model,model,4651,0.294,2026-10,4500,UGX
+2026-12-30,2027-03,"Millet flour, KG, Palabek (refugee settlement)",3877,no,0.457,0.159,0.292,0.119,2979,3712,3877,4334,5422,model,model,3877,0.457,2026-10,3700,UGX
+2026-12-30,2027-03,"Millet flour, KG, Palorinya (refugee settlement)",5985,no,0.232,0.074,0.292,0.119,4232,5163,5985,6476,7892,model,model,5985,0.232,2026-10,6000,UGX
+2026-12-30,2027-03,"Millet flour, KG, Rhino Camp (refugee settlement)",5525,no,0.284,0.080,0.292,0.119,4426,5253,5525,5974,6825,model,model,5525,0.284,2026-10,5357,UGX
+2026-12-30,2027-03,"Millet flour, KG, Rwamwanja (refugee settlement)",4642,no,0.249,0.067,0.292,0.119,3607,4318,4642,5100,5801,model,model,4642,0.249,2026-10,4600,UGX
+2026-12-30,2027-03,"Millet, KG, Kotido",3014,no,0.416,0.291,0.348,0.199,1878,2605,3014,3720,5092,model,model,3014,0.416,2026-10,3000,UGX
+2026-12-30,2027-03,"Millet, KG, Makaratin",2971,no,0.404,0.244,0.348,0.199,2027,2590,2971,3632,4829,model,model,2971,0.404,2026-10,3000,UGX
+2026-12-30,2027-03,"Oil (vegetable), L, Adjumani (refugee settlement)",9740,no,0.290,0.073,0.227,0.067,7876,9166,9740,10670,12390,model,model,9740,0.290,2026-10,9333,UGX
+2026-12-30,2027-03,"Oil (vegetable), L, Bidibidi (refugee settlement)",9363,no,0.342,0.074,0.227,0.067,7540,8831,9363,10110,11660,model,model,9363,0.342,2026-10,8792,UGX
+2026-12-30,2027-03,"Oil (vegetable), L, Imvepi (refugee settlement)",9270,no,0.327,0.089,0.227,0.067,7045,8615,9270,9948,12340,model,model,9270,0.327,2026-10,8810,UGX
+2026-12-30,2027-03,"Oil (vegetable), L, Karita",9097,no,0.345,0.076,0.227,0.067,7543,8583,9097,9771,11420,model,model,9097,0.345,2026-10,8500,UGX
+2026-12-30,2027-03,"Oil (vegetable), L, Kiryandongo (refugee settlement)",8456,no,0.458,0.111,0.227,0.067,7095,8032,8456,9229,10720,model,model,8456,0.458,2026-10,7778,UGX
+2026-12-30,2027-03,"Oil (vegetable), L, Kotido",8891,no,0.347,0.076,0.227,0.067,7362,8376,8891,9591,11020,model,model,8891,0.347,2026-10,8300,UGX
+2026-12-30,2027-03,"Oil (vegetable), L, Kyaka II (refugee settlement)",9613,no,0.346,0.076,0.227,0.067,8116,9103,9613,10390,11950,model,model,9613,0.346,2026-10,9000,UGX
+2026-12-30,2027-03,"Oil (vegetable), L, Kyangwali (refugee settlement)",10940,no,0.313,0.071,0.227,0.067,8927,10260,10940,11850,13800,model,model,10940,0.313,2026-10,10400,UGX
+2026-12-30,2027-03,"Oil (vegetable), L, Lobule (refugee settlement)",8878,no,0.343,0.086,0.227,0.067,7453,8433,8878,9516,11160,model,model,8878,0.343,2026-10,8278,UGX
+2026-12-30,2027-03,"Oil (vegetable), L, Makaratin",9444,no,0.312,0.072,0.227,0.067,7395,8741,9444,10190,12060,model,model,9444,0.312,2026-10,9000,UGX
+2026-12-30,2027-03,"Oil (vegetable), L, Nakivale (refugee settlement)",8732,no,0.494,0.120,0.227,0.067,7299,8274,8732,9480,11120,model,model,8732,0.494,2026-10,8000,UGX
+2026-12-30,2027-03,"Oil (vegetable), L, Namalu",8633,no,0.384,0.101,0.227,0.067,7102,8108,8633,9311,10840,model,model,8633,0.384,2026-10,8000,UGX
+2026-12-30,2027-03,"Oil (vegetable), L, Oruchinga (refugee settlement)",8746,no,0.493,0.120,0.227,0.067,7293,8281,8746,9521,11120,model,model,8746,0.493,2026-10,8000,UGX
+2026-12-30,2027-03,"Oil (vegetable), L, Palabek (refugee settlement)",9911,no,0.306,0.071,0.227,0.067,7866,9173,9911,10780,12610,model,model,9911,0.306,2026-10,9500,UGX
+2026-12-30,2027-03,"Oil (vegetable), L, Palorinya (refugee settlement)",8744,no,0.306,0.074,0.227,0.067,6942,8121,8744,9429,11170,model,model,8744,0.306,2026-10,8313,UGX
+2026-12-30,2027-03,"Oil (vegetable), L, Rhino Camp (refugee settlement)",8415,no,0.414,0.101,0.227,0.067,7085,8007,8415,9049,10420,model,model,8415,0.414,2026-10,7786,UGX
+2026-12-30,2027-03,"Oil (vegetable), L, Rwamwanja (refugee settlement)",11040,no,0.306,0.082,0.227,0.067,8205,10120,11040,11900,14430,model,model,11040,0.306,2026-10,10600,UGX
+2026-12-30,2027-03,"Sorghum, KG, Adjumani (refugee settlement)",2157,no,0.288,0.124,0.386,0.198,1281,1751,2157,2567,3217,model,model,2157,0.288,2026-10,2308,UGX
+2026-12-30,2027-03,"Sorghum, KG, Bidibidi (refugee settlement)",2382,no,0.401,0.153,0.386,0.198,1649,2078,2382,2739,3321,model,model,2382,0.401,2026-10,2375,UGX
+2026-12-30,2027-03,"Sorghum, KG, Imvepi (refugee settlement)",2012,no,0.309,0.141,0.386,0.198,1156,1649,2012,2381,3123,model,model,2012,0.309,2026-10,2143,UGX
+2026-12-30,2027-03,"Sorghum, KG, Kiryandongo (refugee settlement)",2371,yes,0.540,0.240,0.386,0.198,1685,2189,2371,2819,3383,model,model,2371,0.540,2026-10,2278,UGX
+2026-12-30,2027-03,"Sorghum, KG, Kotido",1763,no,0.284,0.125,0.386,0.198,889.8,1326,1763,2134,2767,model,model,1763,0.284,2026-10,1900,UGX
+2026-12-30,2027-03,"Sorghum, KG, Kyaka II (refugee settlement)",3028,no,0.415,0.156,0.386,0.198,2257,2868,3028,3474,4139,model,model,3028,0.415,2026-10,3000,UGX
+2026-12-30,2027-03,"Sorghum, KG, Kyangwali (refugee settlement)",2721,no,0.490,0.217,0.386,0.198,1726,2337,2721,3216,4103,model,model,2721,0.490,2026-10,2640,UGX
+2026-12-30,2027-03,"Sorghum, KG, Lobule (refugee settlement)",2562,no,0.300,0.138,0.386,0.198,1644,2108,2562,3028,3847,model,model,2562,0.300,2026-10,2722,UGX
+2026-12-30,2027-03,"Sorghum, KG, Makaratin",1829,no,0.329,0.144,0.386,0.198,958.8,1511,1829,2199,2886,model,model,1829,0.329,2026-10,1900,UGX
+2026-12-30,2027-03,"Sorghum, KG, Nakivale (refugee settlement)",2726,no,0.288,0.128,0.386,0.198,1688,2229,2726,3193,3991,model,model,2726,0.288,2026-10,2875,UGX
+2026-12-30,2027-03,"Sorghum, KG, Namalu",1431,no,0.351,0.137,0.386,0.198,929.1,1255,1431,1660,2103,model,model,1431,0.351,2026-10,1450,UGX
+2026-12-30,2027-03,"Sorghum, KG, Oruchinga (refugee settlement)",2555,no,0.396,0.147,0.386,0.198,1738,2252,2555,2957,3594,model,model,2555,0.396,2026-10,2500,UGX
+2026-12-30,2027-03,"Sorghum, KG, Palabek (refugee settlement)",1786,no,0.373,0.152,0.386,0.198,1160,1622,1786,2080,2592,model,model,1786,0.373,2026-10,1813,UGX
+2026-12-30,2027-03,"Sorghum, KG, Palorinya (refugee settlement)",2106,no,0.408,0.149,0.386,0.198,1463,1866,2106,2437,2954,model,model,2106,0.408,2026-10,2063,UGX
+2026-12-30,2027-03,"Sorghum, KG, Rhino Camp (refugee settlement)",2511,no,0.492,0.209,0.386,0.198,1790,2237,2511,3019,3586,model,model,2511,0.492,2026-10,2457,UGX
+2026-12-30,2027-03,"Sorghum, KG, Rwamwanja (refugee settlement)",2872,yes,0.685,0.446,0.386,0.198,1987,2566,2872,3582,4963,model,model,2872,0.685,2026-10,2540,UGX

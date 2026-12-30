@@ -1,6 +1,7 @@
 """Write dated 90-day forecasts for every live market, and score the ones on record.
 
 make    write forecasts/world-YYYY-MM/<country>.csv for the month three months from now
+fit     only train the models, to spread the work
 score   compare every forecast on record with the prices published since
 
 A place where the test found no skill gets the plain guess: today's price and the usual rate.
@@ -62,19 +63,21 @@ def forecast(folder):
     out = series[["iso3", "commodity_id", "commodity", "unit", "market", "market_id", "currency"]].copy()
     out["product"] = products(data.series).iloc[data.rows["i"][new]].to_numpy()
     out["latest_month"] = [data.months[t] for t in data.t[new]]
+    def model(name, target, method, **options):
+        return w.cached(folder, f"new {month} {name}", lambda: w.rolling(data, target, method, "new", **options))[new]
     latest = np.exp(data.x[data.rows["i"][new], data.t[new]])
     out["latest_price"] = latest
     for key in JUMPS:
         recent = "_recent" if picked[key]["against"].endswith("recent") else ""
         out[f"usual_{key}"] = data.rows[f"usual_{key}{recent}"][new]
-        out[f"model_{key}"] = w.rolling(data, key, picked[key]["method"], "new")[new]
+        out[f"model_{key}"] = model(key, key, picked[key]["method"])
     out["model_25"] = np.minimum(out["model_25"], out["model_10"])
-    out["model_change"] = w.rolling(data, "middle", picked["middle"]["method"], "new")[new]
+    out["model_change"] = model("middle", "middle", picked["middle"]["method"])
     kind = picked["ranges"]["method"]
     if kind == "past changes":
         ranges = [w.simple_ranges(data, q, "new")[new] for q in w.QUANTILES]
     else:
-        ranges = [w.rolling(data, "middle", kind, "new", quantile=q)[new] for q in w.QUANTILES]
+        ranges = [model(f"range {q}", "middle", kind, quantile=q) for q in w.QUANTILES]
     ranges = np.sort(np.column_stack(ranges), axis=1)
     trust = trusted()
     pair = list(zip(out["iso3"], out["commodity_id"]))
@@ -187,10 +190,12 @@ def score(folder, today, repo=ROOT):
 def main(argv=None):
     warnings.filterwarnings("ignore", category=RuntimeWarning)
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("command", choices=["make", "score"])
+    parser.add_argument("command", choices=["fit", "make", "score"])
     parser.add_argument("--folder", type=Path, default=FOLDER)
     args = parser.parse_args(argv)
-    if args.command == "make":
+    if args.command == "fit":
+        forecast(args.folder)
+    elif args.command == "make":
         make(args.folder, date.today())
     else:
         score(args.folder, date.today())

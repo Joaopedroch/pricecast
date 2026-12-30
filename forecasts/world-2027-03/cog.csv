@@ -1,0 +1,13 @@
+made,month,product,price,warning,prob_jump_10pct,prob_jump_25pct,usual_10pct,usual_25pct,q05,q25,q50,q75,q95,price_from,chance_from,model_price,model_prob_10pct,latest_month,latest_price,currency
+2026-12-30,2027-03,"Beans (white), KG, Betou Centre",1396,no,0.283,0.064,0.283,0.064,1128,1362,1396,1604,2155,no change,usual rate,1465,0.376,2026-09,1396,XAF
+2026-12-30,2027-03,"Beans (white), KG, Brazzaville",2879,no,0.283,0.064,0.283,0.064,1634,2148,2879,3120,4195,no change,usual rate,2795,0.222,2026-09,2879,XAF
+2026-12-30,2027-03,"Beans (white), KG, Grand marché/Fond Ntié-Ntié/Nkouikou",1341,no,0.283,0.064,0.283,0.064,1131,1328,1341,1511,2063,no change,usual rate,1392,0.325,2026-09,1341,XAF
+2026-12-30,2027-03,"Cassava flour, KG, Betou Centre",423,no,0.324,0.161,0.324,0.161,310.9,395.7,423,485.2,659.7,no change,usual rate,422.5,0.350,2026-09,423,XAF
+2026-12-30,2027-03,"Cassava flour, KG, Brazzaville",593,no,0.324,0.161,0.324,0.161,397.5,515.3,593,651.6,848.2,no change,usual rate,586.9,0.244,2026-09,593,XAF
+2026-12-30,2027-03,"Cassava flour, KG, Grand marché/Fond Ntié-Ntié/Nkouikou",415,no,0.324,0.161,0.324,0.161,342.3,415,415,591.5,763.5,no change,usual rate,503.6,0.737,2026-09,415,XAF
+2026-12-30,2027-03,"Oil (vegetable), L, Betou Centre",1150,no,0.337,0.091,0.337,0.091,984.1,1141,1150,1297,1759,no change,usual rate,1186,0.324,2026-09,1150,XAF
+2026-12-30,2027-03,"Oil (vegetable), L, Brazzaville",1058,no,0.337,0.091,0.337,0.091,863.8,1031,1058,1197,1570,no change,usual rate,1094,0.317,2026-09,1058,XAF
+2026-12-30,2027-03,"Oil (vegetable), L, Grand marché/Fond Ntié-Ntié/Nkouikou",2769,no,0.337,0.091,0.337,0.091,2344,2769,2769,3372,4665,no change,usual rate,3009,0.471,2026-09,2769,XAF
+2026-12-30,2027-03,"Rice (mixed, low quality), KG, Betou Centre",598,no,0.321,0.170,0.321,0.170,483.9,590.6,598,758.9,981.8,no change,usual rate,661.2,0.528,2026-09,598,XAF
+2026-12-30,2027-03,"Rice (mixed, low quality), KG, Brazzaville",545,no,0.321,0.170,0.321,0.170,435.7,537,545,675.1,890.1,no change,usual rate,595.1,0.546,2026-09,545,XAF
+2026-12-30,2027-03,"Rice (mixed, low quality), KG, Grand marché/Fond Ntié-Ntié/Nkouikou",597,no,0.321,0.170,0.321,0.170,501.5,589.1,597,707.6,928,no change,usual rate,641.3,0.426,2026-09,597,XAF

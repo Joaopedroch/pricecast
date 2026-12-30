@@ -1,0 +1,13 @@
+made,month,product,price,warning,prob_jump_10pct,prob_jump_25pct,usual_10pct,usual_25pct,q05,q25,q50,q75,q95,price_from,chance_from,model_price,model_prob_10pct,latest_month,latest_price,currency
+2026-12-30,2027-03,"Beans (kidney), KG, Bobonaro",1.53,no,0.327,0.129,0.289,0.129,1.188,1.463,1.53,1.761,2.343,no change,model,1.589,0.327,2026-09,1.53,USD
+2026-12-30,2027-03,"Maize, KG, Bobonaro",1.18,no,0.215,0.185,0.202,0.185,0.8495,1.043,1.18,1.274,1.666,no change,model,1.153,0.215,2026-09,1.18,USD
+2026-12-30,2027-03,"Oil (vegetable, imported), L, Bobonaro",1.4,no,0.231,0.114,0.327,0.114,1.121,1.347,1.4,1.5,1.95,no change,model,1.4,0.231,2026-09,1.4,USD
+2026-12-30,2027-03,"Oil (vegetable, imported), L, Covalima",1.46,no,0.237,0.114,0.327,0.114,1.198,1.417,1.46,1.592,2.034,no change,model,1.479,0.237,2026-09,1.46,USD
+2026-12-30,2027-03,"Potatoes, KG, Bobonaro",1.45,no,0.255,0.153,0.355,0.153,1.14,1.376,1.45,1.597,2.088,no change,model,1.46,0.255,2026-09,1.45,USD
+2026-12-30,2027-03,"Rice (white, imported), KG, Bobonaro",0.6,no,0.395,0.081,0.228,0.081,0.5172,0.5968,0.6,0.7053,0.8785,no change,model,0.6,0.395,2026-09,0.6,USD
+2026-12-30,2027-03,"Rice (white, imported), KG, Covalima",0.67,no,0.335,0.081,0.228,0.081,0.5593,0.6387,0.67,0.7562,0.9314,no change,model,0.7052,0.335,2026-09,0.67,USD
+2026-12-30,2027-03,"Rice (white, local), KG, Bobonaro",1.52,no,0.338,0.203,0.254,0.203,1.118,1.437,1.52,1.701,2.222,no change,model,1.566,0.338,2026-09,1.52,USD
+2026-12-30,2027-03,"Sweet potatoes, KG, Bobonaro",1.15,no,0.235,0.139,0.250,0.139,0.7947,1.002,1.15,1.231,1.68,no change,model,1.119,0.235,2026-09,1.15,USD
+2026-12-30,2027-03,"Taro, KG, Bobonaro",1.04,no,0.340,0.139,0.232,0.139,0.852,1.006,1.04,1.19,1.585,no change,model,1.076,0.340,2026-09,1.04,USD
+2026-12-30,2027-03,"Wheat flour (imported), KG, Bobonaro",1,no,0.118,0.038,0.104,0.038,0.8701,0.9887,1,1.027,1.229,no change,model,1,0.118,2026-09,1,USD
+2026-12-30,2027-03,"Wheat flour (imported), KG, Covalima",0.7,no,0.104,0.038,0.104,0.038,0.6081,0.6884,0.7,0.7258,0.8552,no change,model,0.7,0.104,2026-09,0.7,USD

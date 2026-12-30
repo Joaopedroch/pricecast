@@ -1,4 +1,5 @@
 files,model,source,place
+world-20??-??/*.csv,90-day warnings,other,tools/world_forecast.py
 brazil-*-basket.csv,Whole basket,dieese,{product}
 brazil-*/*.csv,v2 model,dieese,{file}
 *-v2.csv,v2 model,dieese,{file}
