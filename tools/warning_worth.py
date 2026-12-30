@@ -77,7 +77,7 @@ POF = {
     "Batata": ("2.3.5 ", "2.3.6 "), "Carne": ("7.1 ", "7.2 ", "7.3 "), "Leite": ("11.1.3 ", "11.1.4 "),
     "Frango": ("10.1 ",), "Ovos": ("10.2 ",),
 }
-# Price areas in IPCA. Natal, João Pessoa and Florianópolis have none.
+# Price areas in IPCA. Three of the cities have no area of their own.
 AREA = {
     "aracaju": "Aracaju", "belem": "Belém", "belo-horizonte": "Belo Horizonte", "brasilia": "Brasília",
     "curitiba": "Curitiba", "fortaleza": "Fortaleza", "goiania": "Goiânia", "porto-alegre": "Porto Alegre",

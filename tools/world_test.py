@@ -135,6 +135,8 @@ def jobs(picked):
     list_["final 10 twin"] = lambda d: w.rolling(d(), "10", twin, w.FINAL)
     list_["final 10 momentum"] = lambda d: w.rolling(d(), "10", "momentum", w.FINAL)
     list_["final 10 trend gap"] = lambda d: w.rolling(d(), "10", "trend gap", w.FINAL)
+    for name in ("equation, all", "equation, prices"):
+        list_[f"final 10 {name}"] = lambda d, name=name: w.rolling(d(), "10", name, w.FINAL)
     list_["final 10 scrambled"] = lambda d: w.rolling(d(), "10", main, w.FINAL, learn=scramble(d()))
     list_["final buyer"] = lambda d: shelf_model(d())
     list_["real 10"] = lambda d: w.rolling(d(True), "10", main, w.FINAL)
@@ -304,6 +306,30 @@ def counts(data, guess, happened, keep, limit):
             "right": share(said & jump) / max(share(said), 1e-9), "rows": int(keep.sum())}
 
 
+def from_today(data, guess, keep, limit=0.5):
+    """The same warnings, with the rise counted from the forecast month and not from the latest published price."""
+    today = data.t + data.wait
+    price = np.full(len(today), np.nan)
+    inside = today < len(data.months)
+    at = data.rows["i"][inside]
+    price[inside] = data.x[at, today[inside]] - data.x[at, data.t[inside]]
+    keep = keep & np.isfinite(guess) & np.isfinite(price)
+    line = JUMPS["10"]
+    frame = {"latest": data.y >= line, "today": data.y - price >= line, "before": price >= line}
+    weight = w.weights(data.c[keep], data.end[keep], data.rows["food"][keep])
+    said, late = guess[keep] >= limit, data.wait[keep]
+    got = {k: v[keep] for k, v in frame.items()}
+    def shares(mask):
+        share = lambda top, of: float(weight[mask & top & of].sum() / weight[mask & of].sum())
+        every = np.ones(len(weight), bool)
+        return {"forecasts": int(mask.sum()), "right from the latest price": share(got["latest"], said),
+                "right from the forecast month": share(got["today"], said),
+                "usual rate from the forecast month": share(got["today"], every),
+                "already up by the forecast month": share(got["before"], said),
+                "caught from the forecast month": share(said, got["today"])}
+    return {"all": shares(late >= 0), **{f"{k} months late": shares(late == k) for k in np.unique(late)}}
+
+
 def buyers(data, guess, cost):
     """Saving after inflation of buying three months ahead, in percent of what waiting would cost."""
     r = data.rows
@@ -397,6 +423,12 @@ def report(folder):
     checks["shared move of five or more markets"] = {
         t: w.world(*common(data, t, guesses[t], keep, base_of(picked, t))) for t in guesses}
     out["trust picked on 2023 and 2024, scored on 2025 and 2026"] = trust_later(data, guesses["10"], dev["10"])
+    long = w.verdicts(names, a, b, dev["10"], length=12)
+    out["10 verdicts with 12-month blocks"] = long["verdict"].value_counts().to_dict()
+    for name in ("equation, all", "equation, prices"):
+        line = load(f"final 10 {name}")
+        checks[name] = w.world(*tables(data, "10", line, keep))
+        checks[f"the method against {name}"] = w.world(tables(data, "10", line, keep)[1], b)
     out["checks"] = checks
 
     happened = (data.y >= JUMPS["10"]).astype(float)
@@ -404,6 +436,8 @@ def report(folder):
     calibration(data, guesses["25"], (data.y >= JUMPS["25"]).astype(float), keep).round(4).to_csv(w.RESULTS / "calibration-25.csv", index=False)
     out["counts"] = {"method": [counts(data, guesses["10"], happened, keep, x) for x in (1 / 3, 0.5)],
                      "usual rate": [counts(data, data.rows["usual_10"].astype(float), happened, keep, x) for x in (1 / 3, 0.5)]}
+
+    out["counts from the forecast month"] = from_today(data, guesses["10"], keep)
 
     # Ranges.
     ranges = {q: load(f"final range {q}") for q in w.QUANTILES}

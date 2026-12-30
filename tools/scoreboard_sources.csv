@@ -1,5 +1,6 @@
 files,model,source,place
 world-20??-??/*.csv,90-day warnings,other,tools/world_forecast.py
+world-2027/known-prices.csv,Known prices,reference,world-2027/forecasts.csv
 world-2027/forecasts.csv,Simple world model,other,tools/score_forecasts.py
 brazil-*-basket.csv,Whole basket,dieese,{product}
 brazil-*/*.csv,v2 model,dieese,{file}

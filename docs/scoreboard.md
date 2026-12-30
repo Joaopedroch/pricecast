@@ -1,6 +1,6 @@
 # PriceCast scoreboard
 
-**91 forecasts on record, 0 with a result.** The first can be checked when the prices for February 2027 are published, usually by the middle of the month after. None of them was changed or removed since its first commit.
+**107 forecasts on record, 0 with a result.** The first can be checked when the prices for February 2027 are published, usually by the middle of the month after. None of them was changed or removed since its first commit.
 
 Checked on 30 December 2026 (UTC). [How the scoreboard works](scoreboard-guide.md).
 
@@ -19,6 +19,30 @@ Changes are measured from the last price known on the day of the forecast. In th
 | FEIJAO / COMUM PRETO TIPO 1, Vitória | +4.3% |
 | LEITE DE VACA / LONGA VIDA INTEGRAL, Vitória | -1.9% |
 | OLEO DE SOJA / REFINADO, Vitória | +2.0% |
+
+</details>
+
+<details>
+<summary>Whole basket, February 2027: 16 forecasts</summary>
+
+| Forecast | Change | Range | Chance of +5% |
+| --- | ---: | --- | ---: |
+| Basic basket, Aracaju | -1.9% | -7.0 to +6.0% | 14% |
+| Basic basket, Belém | -1.9% | -5.9 to +3.6% | 7% |
+| Basic basket, Belo Horizonte | -2.2% | -7.6 to +8.0% | 19% |
+| Basic basket, Brasília | -0.2% | -6.1 to +10.7% | 26% |
+| Basic basket, Curitiba | -1.3% | -5.7 to +6.0% | 14% |
+| Basic basket, Florianópolis | -3.2% | -8.6 to +4.8% | 10% |
+| Basic basket, Fortaleza | -1.4% | -7.2 to +5.7% | 13% |
+| Basic basket, Goiânia | +0.7% | -4.3 to +9.1% | 28% |
+| Basic basket, João Pessoa | -1.9% | -6.2 to +5.5% | 13% |
+| Basic basket, Natal | -0.8% | -5.9 to +6.6% | 17% |
+| Basic basket, Porto Alegre | -3.6% | -8.1 to +3.4% | 6% |
+| Basic basket, Recife | -2.4% | -7.0 to +5.7% | 12% |
+| Basic basket, Rio de Janeiro | -2.6% | -7.2 to +6.4% | 17% |
+| Basic basket, Salvador | -1.8% | -7.5 to +6.0% | 13% |
+| Basic basket, São Paulo | -1.1% | -5.3 to +6.5% | 14% |
+| Basic basket, Vitória | -1.2% | -6.1 to +7.2% | 16% |
 
 </details>
 
@@ -127,11 +151,18 @@ Changes are measured from the last price known on the day of the forecast. In th
 
 No. Every committed row still has its first values.
 
+### Blanks filled in after the first commit
+
+| File | Column | Date | Rows | Decision |
+| --- | --- | --- | --- | --- |
+| [forecasts/brazil-2027-02-basket.csv](../forecasts/brazil-2027-02-basket.csv) | warning | 2026-12-30 | 16 | used |
+
 <details>
-<summary>The record: 67 files</summary>
+<summary>The record: 69 files</summary>
 
 | File | Rows | First commit | Committed | Joined | State |
 | --- | ---: | --- | --- | --- | --- |
+| [forecasts/brazil-2027-02-basket.csv](../forecasts/brazil-2027-02-basket.csv) | 16 | 4d74960 | 2026-12-30 | 2026-12-30 | 16 unchanged |
 | [forecasts/brazil-2027-02/aracaju.csv](../forecasts/brazil-2027-02/aracaju.csv) | 5 | fb76036 | 2026-12-29 | 2026-12-29 | 5 unchanged |
 | [forecasts/brazil-2027-02/belem.csv](../forecasts/brazil-2027-02/belem.csv) | 5 | fb76036 | 2026-12-29 | 2026-12-29 | 5 unchanged |
 | [forecasts/brazil-2027-02/belo-horizonte.csv](../forecasts/brazil-2027-02/belo-horizonte.csv) | 5 | fb76036 | 2026-12-29 | 2026-12-29 | 5 unchanged |
@@ -147,6 +178,7 @@ No. Every committed row still has its first values.
 | [forecasts/brazil-2027-02/rio-de-janeiro.csv](../forecasts/brazil-2027-02/rio-de-janeiro.csv) | 5 | fb76036 | 2026-12-29 | 2026-12-29 | 5 unchanged |
 | [forecasts/brazil-2027-02/salvador.csv](../forecasts/brazil-2027-02/salvador.csv) | 5 | fb76036 | 2026-12-29 | 2026-12-29 | 5 unchanged |
 | [forecasts/brazil-2027-02/vitoria.csv](../forecasts/brazil-2027-02/vitoria.csv) | 5 | fb76036 | 2026-12-29 | 2026-12-29 | 5 unchanged |
+| [forecasts/icms-campo-grande.csv](../forecasts/icms-campo-grande.csv) | 1 | 56b4381 | 2026-12-30 | 2026-12-30 | 1 unchanged |
 | [forecasts/sao-paulo-2027-02-v2.csv](../forecasts/sao-paulo-2027-02-v2.csv) | 5 | f16eb1f | 2026-12-29 | 2026-12-29 | 5 unchanged |
 | [forecasts/sao-paulo-2027-02.csv](../forecasts/sao-paulo-2027-02.csv) | 5 | 6b21eee | 2026-12-29 | 2026-12-29 | 5 unchanged |
 | [forecasts/vitoria-2027-02.csv](../forecasts/vitoria-2027-02.csv) | 6 | 7ef66c0 | 2026-12-29 | 2026-12-29 | 6 unchanged |
@@ -206,6 +238,7 @@ No. Every committed row still has its first values.
 
 | File | Forecasts | Why |
 | --- | --- | --- |
+| [forecasts/icms-campo-grande.csv](../forecasts/icms-campo-grande.csv) | All | another format, scored by tools/icms\_pass\_through.py |
 | [forecasts/world-2027-03/afg.csv](../forecasts/world-2027-03/afg.csv) | All | another format, scored by tools/world\_forecast.py |
 | [forecasts/world-2027-03/arm.csv](../forecasts/world-2027-03/arm.csv) | All | another format, scored by tools/world\_forecast.py |
 | [forecasts/world-2027-03/bdi.csv](../forecasts/world-2027-03/bdi.csv) | All | another format, scored by tools/world\_forecast.py |
@@ -254,4 +287,4 @@ No. Every committed row still has its first values.
 | [forecasts/world-2027-03/ukr.csv](../forecasts/world-2027-03/ukr.csv) | All | another format, scored by tools/world\_forecast.py |
 | [forecasts/world-2027-03/yem.csv](../forecasts/world-2027-03/yem.csv) | All | another format, scored by tools/world\_forecast.py |
 | [forecasts/world-2027/forecasts.csv](../forecasts/world-2027/forecasts.csv) | All | another format, scored by tools/score\_forecasts.py |
-| [forecasts/world-2027/known-prices.csv](../forecasts/world-2027/known-prices.csv) | All | no rule in tools/scoreboard\_sources.csv says where its prices are |
+| [forecasts/world-2027/known-prices.csv](../forecasts/world-2027/known-prices.csv) | All | not forecasts: prices already known when world-2027/forecasts.csv was made |

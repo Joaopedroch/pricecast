@@ -1,8 +1,10 @@
 """Offline tests for the worldwide 90-day warnings. All prices here are invented."""
 
 import sys
+import tempfile
 import unittest
 import warnings
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -127,6 +129,66 @@ class Scores(unittest.TestCase):
         self.assertLess((found == "works").mean(), 0.05)
         real = ww.verdicts([str(k) for k in range(200)], base, base * 0.7 + drift)["verdict"]
         self.assertGreater((real == "works").mean(), 0.5)
+
+
+class ScoringTheRecord(unittest.TestCase):
+    """The rule for the forecasts on record, on made-up prices."""
+
+    def setUp(self):
+        self.months = ["2026-10", "2026-11", "2027-03"]
+        self.series = pd.DataFrame({"iso3": ["MRT"] * 3 + ["NER"], "commodity": ["Rice", "Wheat", "Oil", "Rice"],
+                                    "unit": ["KG"] * 4, "market": ["Town"] * 4, "market_id": [1, 1, 1, 2],
+                                    "currency": ["MRU"] * 3 + ["XOF"]})
+        self.record = pd.DataFrame({"iso3": self.series["iso3"], "product": wf.products(self.series), "month": "2027-03",
+                                    "latest_month": "2026-10", "latest_price": ["40", "20", "50", "300"],
+                                    "currency": self.series["currency"]})
+
+    def prices(self, *rows):
+        return np.log(np.array(rows, float))
+
+    def test_a_new_currency_unit_is_not_a_jump(self):
+        """Mauritania: the source moved all prices to a unit ten times smaller after the forecast."""
+        x = self.prices([400, 400, 400], [200, 200, 230], [500, 500, 500], [300, 300, 360])
+        got = wf.outcomes(self.record, self.series, self.months, x)
+        np.testing.assert_allclose(got, [40, 23, 50, 360])
+
+    def test_a_correction_or_a_real_rise_is_kept(self):
+        x = self.prices([40, 40, 80], [22, 22, 44], [50, 50, np.nan], [300, 300, 3000])
+        got = wf.outcomes(self.record, self.series, self.months, x)
+        np.testing.assert_allclose(got, [80, 44, np.nan, 3000])
+        self.assertEqual(wf.new_unit(np.array([np.nan])), 1.0)
+        self.assertEqual(wf.new_unit(np.array([1000.0, 1010.0, 1.0])), 1000.0)
+
+    def test_a_month_closes_once(self):
+        self.assertEqual(wf.closes("2027-03"), "2027-07-01")
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            early = wf.settle(self.record, "2027-03", np.array([1.0, 2, 3, np.nan]), date(2027, 6, 30), folder)
+            self.assertIsNone(early[1])
+            self.assertFalse(list(folder.iterdir()))
+            wf.settle(self.record, "2027-03", np.array([1.0, 2, 4, np.nan]), date(2027, 7, 28), folder)
+            later, closed = wf.settle(self.record, "2027-03", np.array([9.0, 9, 9, 9]), date(2027, 8, 28), folder)
+            self.assertEqual(closed, "2027-07-28")
+            np.testing.assert_allclose(later, [1, 2, 4, np.nan])
+
+    def test_gain_weighs_countries_the_same(self):
+        iso3 = np.array(list("AAAAAAAAAA") + list("BCDE"))
+        food = np.array(["x"] * 14)
+        usual, model = np.ones(14), np.array([0.0] * 10 + [1.0] * 4)
+        self.assertAlmostEqual(wf.gain(iso3, food, usual, model)[0], 20)
+        self.assertIsNone(wf.gain(iso3[:10], food[:10], usual[:10], model[:10]))
+
+    def test_model_and_plain_rows_are_scored_apart(self):
+        n = 12
+        group = pd.DataFrame({"iso3": [f"C{k}" for k in range(6)] * 2, "product": "Rice, KG, Town", "warning": ["yes"] * 6 + ["no"] * 6,
+                              "chance_from": ["model"] * 6 + ["usual rate"] * 6, "price_from": ["model"] * 6 + ["no change"] * 6,
+                              "latest_price": 100, "model_price": 120, "q05": 90, "q95": 130,
+                              "usual_10pct": 0.3, "model_prob_10pct": 0.8})
+        chances, prices = wf.score_month("2027-03", group, np.full(n, 120.0), "2027-07-28")
+        self.assertIn("| model | 6 | 6 | 6 | 6 | 6 |", chances[0])
+        self.assertIn("| held |", chances[0])
+        self.assertTrue(chances[1].endswith("|  |"))
+        self.assertIn("| 0.0% | 16.7% | 100% |", prices[0])
 
 
 class Files(unittest.TestCase):

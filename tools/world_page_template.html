@@ -37,20 +37,22 @@ table{border-collapse:collapse;width:100%;font-size:.86rem;line-height:1.35}
 th{font-weight:600;color:var(--soft);vertical-align:bottom}
 th,td{text-align:left;padding:.42rem .6rem .42rem 0;border-bottom:1px solid var(--line);vertical-align:top}
 .n{text-align:right;font-variant-numeric:tabular-nums}
+.old{border:2px solid var(--worse);border-radius:.5rem;padding:.7rem .9rem;font-weight:600}
 details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:.65rem 0;font-weight:600}
 </style>
 </head>
 <body>
 <main>
-<p class="soft small">PriceCast · made on 30 December 2026 for March 2027</p>
+<p class="old" id="old" role="status" hidden></p>
+<p class="soft small">PriceCast · made on <span class="made"></span> for <span class="target"></span></p>
 <h1>Can public data warn of a food price jump 90 days ahead?</h1>
 <p><b>Yes, a little, in 33 of the 53 countries we could test.</b> In 2023 to 2026, years kept aside until the method was fixed, the error of our chance of a 10% jump was 11% lower than that of someone who knows how often prices usually jump there (90% range: 9% to 14%). In the other 20 countries we could not show that it helps.</p>
-<p>When we said a jump was more likely than not, it came 61 times in 100. That caught 29 of every 100 jumps. It is a hint about where to look, not a promise.</p>
+<p>When we said a jump was more likely than not, the price rose 10% or more <b>in the next three months 47 times in 100</b>. Across all forecasts it happened 22 times in 100. Counted from the latest published price, which can be three months old, it came 61 times in 100, and that is what the chance on each card means. In 37 of 100 warnings the price had already risen 10% by the day of the forecast. So look at today's price first. This is a hint about where to look, not a promise.</p>
 <h2>Who can use this</h2>
 <ul>
 <li><b>Food aid planners and school meal buyers</b>, who choose three months ahead where to send grain or when to sign. Where the chance is well above its usual level, check that market first, and buy ahead only if the expected rise is larger than the cost of money and storage.</li>
 <li><b>Not most families.</b> Buying staples ahead on this forecast would have saved 0.9% of the money spent on them (0.6% to 1.1%), after general inflation and if money and storage cost 5%. Even a perfect forecast saves 4.5%.</li>
-<li><b>Nobody, in the grey countries.</b> There we show the usual rate and today's price, and say so.</li>
+<li><b>Nobody yet, in the grey countries.</b> There the chance we show is the usual rate, and we say why.</li>
 </ul>
 
 
@@ -74,12 +76,12 @@ details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:.65re
 <p class="tip" id="tip"></p>
 <details><summary>All countries as a table</summary><div class="wide" id="table"></div></details>
 
-<h2>Largest warnings for March 2027</h2>
-<p>Foods that passed the test and have a new forecast in at least three markets, by how far the chance is above its usual level. The chance is the average of the markets.</p>
+<h2>Largest warnings for <span class="target"></span></h2>
+<p>Foods that passed the test and have a new forecast in at least three markets, by how far the chance is above its usual level. The chance is the average of the markets. It counts from the latest published price, so part of the rise may already be in the shops.</p>
 <div class="wide" id="top"></div>
 
 <h2>Did the chances mean what they said?</h2>
-<p>If we say 30%, a jump should come 30 times in 100. All forecasts for 2023 to 2026, grouped by what we said. A dot on the dashed line is an honest chance.</p>
+<p>If we say 30%, a jump should come 30 times in 100. All forecasts for 2023 to 2026, grouped by what we said, and counted from the latest published price. A dot on the dashed line is an honest chance.</p>
 <div id="honest"></div>
 
 <h2>How we tried to break it</h2>
@@ -100,11 +102,14 @@ details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:.65re
 
 <h2>What to keep in mind</h2>
 <ul>
-<li><b>The first real test is March 2027.</b> Everything above is a replay of the past with today's version of the data. Prices, rain and vegetation figures were revised later, and we assume that each country was always as late as it is now.</li>
-<li><b>Prices arrive late.</b> The latest price is from September to December 2026, depending on the country. A rise is measured from that price.</li>
+<li><b>No person has checked these results yet.</b> They were produced and tested by programs that anyone can run again.</li>
+<li><b>The first real test is March 2027.</b> The record above is a replay of the past with today's version of the data. Prices, rain and vegetation figures were revised later, and we assume that each country was always as late as it is now.</li>
+<li><b>Prices arrive late.</b> The latest price is from <span id="oldest"></span> to <span id="newest"></span>, depending on the country. The chance counts from that price, not from today's.</li>
+<li><b>Acting on a warning can raise prices.</b> If many buyers rush to one market, they can cause the rise they fear. We did not test this. Large buyers should spread their orders and speak with local traders first.</li>
+<li><b>One equation does almost as well.</b> A simple formula cut the error by 9.8%. We cannot show that our larger model is better.</li>
 <li><b>Grey does not mean wrong.</b> It means too little proof. When we picked countries with 2023 and 2024 alone, all 20 that could be scored again still gained in 2025 and 2026, by 16% on average. Those not picked gained 12%.</li>
 <li><b>Wide ranges.</b> The price fell inside the 90% range 88 times in 100, and only 75 times in the worst country.</li>
-<li><b>These are the World Food Programme's countries.</b> Rich countries and Brazil are not here.</li>
+<li><b>These are the World Food Programme's countries.</b> Rich countries are almost absent, and Brazil is not here.</li>
 </ul>
 <p class="small soft">Prices: World Food Programme, via the Humanitarian Data Exchange, CC BY 3.0 IGO. World prices: World Bank. Rain and vegetation: FAO ASIS. Consumer prices: FAOSTAT. Map: Natural Earth. Borders do not express an opinion. <a href="world-warnings.md">Method, limits and how to repeat it</a> · <a href="world-warnings-plan.md">Plan written first</a> · <a href="world-warnings-score.md">Score of the forecasts on record</a> · <a href="https://github.com/Tokens4Humanity/pricecast">PriceCast</a></p>
 
@@ -120,12 +125,14 @@ const money = v => v.toLocaleString("en", {maximumSignificantDigits: v >= 1000 ?
 const by = Object.fromEntries(D.countries.map(c => [c.id, c]));
 const foodsOf = c => D.foods.filter(f => f.c === c);
 const WORDS = {
-  chance: {works: "Beats the usual rate", worse: "Worse than the usual rate", "not shown": "No proof that it helps", "not tested": "Too little data to test"},
-  middle: {works: "Beats no change", worse: "Worse than no change", "not shown": "No proof that it helps", "not tested": "Too little data to test"},
+  chance: {works: "Beats the usual rate", worse: "Worse than the usual rate", "not shown": "Did not pass our test", "not tested": "Too little data to test"},
+  middle: {works: "Beats no change", worse: "Worse than no change", "not shown": "Did not pass our test", "not tested": "Too little data to test"},
   buyer: {works: "Buying ahead on the forecast saves", worse: "Buying ahead on the forecast costs more", "not shown": "No proof that it saves", "not tested": "Too little data to test"},
 };
 const COLOR = {works: "var(--mark)", worse: "var(--worse)", "not shown": "var(--quiet)", "not tested": "var(--none)"};
 let now = {c: "", f: null, r: 0};
+
+const error = v => v >= 0 ? v + "% lower" : -v + "% higher";
 
 function range(r) {
   const [low, q1, mid, q3, high] = [r[5], r[6], r[7], r[8], r[9]], W = 340;
@@ -160,20 +167,26 @@ function record(f) {
 
 function card() {
   const c = by[now.c], f = now.f, r = f.r[now.r];
-  const trust = f.t ? ["This warning has a record.", `It beat the usual rate for this food and across ${c.name} from 2023 to 2026. ${c.buyer.v === "works" ? `Buying ahead on it saved ${c.buyer.g}% of what buyers there spent on staples.` : "But we could not show that buying ahead on it saves money there."}`]
-    : c.chance.v === "works" ? ["Do not rely on this one.", `The method works in ${c.name}, but it did not beat the usual rate for this food. We show the usual rate.`]
-    : c.chance.v === "not tested" ? ["Not tested.", `${c.name} has too few recent months to score. We show the usual rate.`]
-    : c.chance.v === "worse" ? ["Do not use a forecast here.", `In ${c.name} the method did worse than the usual rate. We show the usual rate.`]
-    : ["Nothing here beat the usual rate.", `In ${c.name} we could not show that the method helps. We show the usual rate and no change in price.`];
+  const price = !r ? "" : r[16] ? " The expected price does come from the model, because its price test passed here." : " For the price we show no change.";
+  const g = c.chance.g, span = `likely between ${error(c.chance.l)} and ${error(c.chance.h)}`;
+  const why = c.chance.v !== "not shown" ? "" : g <= 0 ? `Compared with the usual rate, the error there was ${error(g)} (${span}).`
+    : c.chance.before <= 0 ? `The error there was ${error(g)} than with the usual rate from 2023 to 2026, but it was higher before 2023, and we ask for a gain in both.`
+    : `Compared with the usual rate, the error there was ${error(g)} (${span}). With ${D.countries.filter(k => k.chance.v !== "not tested").length} countries tested at once, that could be luck.`;
+  const lack = !f.said ? "This food has no scored forecast." : f.m < 24 ? `This food has only ${f.m} months of record, and we ask for 24.` : `For this food the error was ${f.g === 0 ? "no lower" : -f.g + "% higher"} than with the usual rate.`;
+  const trust = f.t ? ["This warning has a record.", `It beat the usual rate for this food and across ${c.name} from 2023 to 2026. ${c.buyer.v === "works" ? `Buying ahead on it saved ${c.buyer.g}% of what buyers there spent on staples.` : c.buyer.v === "not tested" ? "We could not test if buying ahead on it saves money there, because recent consumer prices are missing." : "But we could not show that buying ahead on it saves money there."}`]
+    : c.chance.v === "works" ? ["This food did not pass our test.", `The method passed in ${c.name}, but not for this food. ${lack} The chance we show is the usual rate.${price}`]
+    : c.chance.v === "not tested" ? ["Not tested.", `${c.name} has too few recent months to score.${r ? " The chance we show is the usual rate." + price : ""}`]
+    : c.chance.v === "worse" ? ["This country did not pass our test.", `In ${c.name} the method did worse than the usual rate. The chance we show is the usual rate.${price}`]
+    : ["This country did not pass our test.", `${why}${r ? " The chance we show is the usual rate." + price : ""}`];
   let html = `<div class="trust"><b>${trust[0]}</b>${esc(trust[1])}</div>`;
   if (r) {
     const [market, unit, cur] = r;
     html += `<h3>${esc(f.f)} in ${esc(market)}, ${month(D.month)}</h3>
-<div class="pair"><div><p class="big">${r[10]}%</p><p>chance of a rise of 10% or more</p></div>
+<div class="pair"><div><p class="big">${r[10]}%</p><p>chance of a rise of 10% or more since ${month(r[3])}</p></div>
 <div><p class="big soft">${r[11]}%</p><p>is the usual chance for this food in ${esc(c.name)}</p></div></div>
 <p>Rise of 25% or more: ${r[12]}%, usually ${r[13]}%.${r[15] ? "" : ` <span class="soft">The unproven model says ${r[14]}% for a 10% rise.</span>`}</p>
 <h3>Price per ${esc(unit)}, in ${esc(cur)}</h3>${range(r)}
-<p class="small soft">Dot: ${r[16] ? "expected price" : "no change, because no forecast beat it here"}, ${money(r[7])}. Blue bar: 1 in 2 chance. Grey bar: 9 in 10. Latest price is from ${month(r[3])}. Forecast made on ${+D.made.slice(8)} ${month(D.made.slice(0, 7))}.</p>`;
+<p class="small soft">Dot: ${r[16] ? "expected price" : "no change, because the price forecast did not pass our test here"}, ${money(r[7])}. Blue bar: 1 in 2 chance. Grey bar: 9 in 10. Latest price is from ${month(r[3])}. Forecast made on ${day(D.made)}.</p>`;
   } else html += `<p>${c.live ? "This food has" : esc(c.name) + " has"} no recent price, so there is no new forecast. Its past record is below.</p>`;
   let tell = null;
   if (f.said) {
@@ -198,11 +211,11 @@ function markets() {
 }
 function choose(id) { now.c = id; $("country").value = id; fill(); draw(); tell(id); }
 
-function range2(v) { return v.l === null ? "" : `, likely between ${v.l}% and ${v.h}%`; }
+function range2(v, word) { return v.l === null ? "" : `, likely between ${word(v.l)} and ${word(v.h)}`; }
 function tell(id) {
   const c = by[id], layer = $("layer").value, v = c[layer];
   let text = `<b>${esc(c.name)}.</b> ${WORDS[layer][v.v]}. `;
-  if (v.g !== null && v.m) text += layer === "buyer" ? `Saving ${v.g}% of the money spent${range2(v)}. A perfect forecast would save ${v.perfect}%.` : `Error ${v.g >= 0 ? v.g + "% lower" : -v.g + "% higher"}${range2(v)}, over ${v.m} months.`;
+  if (v.g !== null && v.m) text += layer === "buyer" ? `Saving ${v.g}% of the money spent${range2(v, v => v + "%")}. A perfect forecast would save ${v.perfect}%.` : `Error ${error(v.g)}${range2(v, error)}, over ${v.m} months.`;
   $("tip").innerHTML = text;
 }
 function draw() {
@@ -222,6 +235,16 @@ function draw() {
 const sizes = {};
 function size(d) { if (!(d in sizes)) { const n = d.match(/[\d.-]+/g).map(Number), x = n.filter((_, i) => !(i % 2)); sizes[d] = Math.max(...x) - Math.min(...x); } return sizes[d]; }
 
+const day = d => `${+d.slice(8)} ${month(d.slice(0, 7))}`;
+const say = (where, text) => document.querySelectorAll(where).forEach(e => e.textContent = text);
+say(".made", day(D.made)); say(".target", month(D.month));
+{ const seen = D.foods.flatMap(f => f.r.map(r => r[3])).sort(); say("#oldest", month(seen[0])); say("#newest", month(seen[seen.length - 1])); }
+function age() {  // runs while the page is open, because people keep it for months
+  const t = new Date(), today = t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0");
+  $("old").hidden = today <= D.month;
+  $("old").textContent = `This page is old. It forecasts ${month(D.month)}, and that month has passed. Do not use it to decide anything today. Look for a newer page in the PriceCast project.`;
+}
+age(); setInterval(age, 60000); document.addEventListener("visibilitychange", age);
 const ready = D.countries.filter(c => foodsOf(c.id).length).sort((a, b) => a.name.localeCompare(b.name));
 const option = c => `<option value="${c.id}">${esc(c.name)}</option>`;
 $("country").innerHTML = `<optgroup label="With a new forecast">${ready.filter(c => c.live).map(option).join("")}</optgroup><optgroup label="Past record only">${ready.filter(c => !c.live).map(option).join("")}</optgroup>`;

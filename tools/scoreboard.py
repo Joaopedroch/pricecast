@@ -401,6 +401,8 @@ def collect(repo=ROOT, folder="forecasts", sources=None):
             found = locate(row, folder, sources)
             if found is None:
                 other[path] = "no rule in tools/scoreboard_sources.csv says where its prices are"
+            elif found[1] == "reference":
+                other[path] = f"not forecasts: prices already known when {found[2]} was made"
             elif found[1] == "other":
                 other[path] = f"another format, scored by {found[2]}"
             else:
@@ -608,7 +610,10 @@ def main(argv=None):
             bad = changed(files)
             for row in bad:
                 print(f"{row.status.upper()} {row.path}: {page.describe(row)} (first commit {row.commit[:7]})")
-            print(f"{len(rows)} forecasts checked. {len(bad)} changed or removed.")
+            sources = read_sources()
+            known = sum((locate(row, "forecasts", sources) or ("", ""))[1] == "reference" for row in rows)
+            extra = f" and {known} known prices kept beside them" if known else ""
+            print(f"{len(rows) - known} forecasts{extra} checked. {len(bad)} changed or removed.")
             return 1 if bad else 0
         today = args.today or datetime.now(timezone.utc).date()
         text, web, entries, problems = build(args.repo, args.prices, today, args.fetch)

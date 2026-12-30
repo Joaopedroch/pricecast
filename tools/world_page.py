@@ -90,7 +90,7 @@ def gather():
     foods = pd.read_csv(RESULTS / "foods.csv", keep_default_na=False, na_values=[""])
     centres = json.loads((RESULTS / "centres.json").read_text())
     land, height, place = shapes(ROOT / "assets" / "world-110m.json")
-    folder = sorted((ROOT / "forecasts").glob("world-*"))[-1]
+    folder = sorted((ROOT / "forecasts").glob("world-????-??"))[-1]
     data = {"width": WIDTH, "height": height, "countries": [], "foods": [], "land": [], "map": {}}
     numbers = {code: iso3 for iso3, code in M49.items()}
     for code, (name, path) in land.items():
@@ -112,7 +112,7 @@ def gather():
         data["countries"].append({
             "id": iso3, "name": name, "x": round(x, 1), "y": round(y, 1), "ahead": int(c["ahead"]), "live": iso3 in rows,
             "chance": {"v": c["verdict_10"], "g": number(c["gain_10"]), "l": number(c["low_10"]), "h": number(c["high_10"]),
-                       "m": int(c["months_10"]), "real": c["verdict_10_real"]},
+                       "m": int(c["months_10"]), "real": c["verdict_10_real"], "before": number(c["before_10"])},
             "middle": {"v": c["verdict_middle"], "g": number(c["gain_middle"]), "l": number(c["low_middle"]),
                        "h": number(c["high_middle"]), "m": int(c["months_middle"])},
             "buyer": {"v": b["verdict"], "g": number(b["gain"]), "l": number(b["low"]), "h": number(b["high"]),

@@ -233,6 +233,11 @@
    ]
   }
  },
+ "10 verdicts with 12-month blocks": {
+  "not tested": 32,
+  "not shown": 27,
+  "works": 26
+ },
  "checks": {
   "prices only": {
    "gain": 10.602229688255445,
@@ -399,6 +404,58 @@
      9.201673750001751
     ]
    }
+  },
+  "equation, all": {
+   "gain": 9.837516647723815,
+   "low": 7.780882547197796,
+   "high": 11.868078926629542,
+   "median": 9.667956296433955,
+   "countries": 53,
+   "above zero": 51,
+   "together": 10.402937319990379,
+   "together range": [
+    8.009200154224551,
+    12.932712916735786
+   ]
+  },
+  "the method against equation, all": {
+   "gain": 1.547411165598439,
+   "low": -0.4130529149313801,
+   "high": 3.557558523404598,
+   "median": 1.979895836244383,
+   "countries": 53,
+   "above zero": 36,
+   "together": 1.4565713227991162,
+   "together range": [
+    -0.7465362302065969,
+    3.386731002730748
+   ]
+  },
+  "equation, prices": {
+   "gain": 8.470634684753767,
+   "low": 6.411377343418615,
+   "high": 10.511156436369866,
+   "median": 8.215752506326346,
+   "countries": 53,
+   "above zero": 48,
+   "together": 9.54556899230148,
+   "together range": [
+    7.255513033014161,
+    11.938400994049424
+   ]
+  },
+  "the method against equation, prices": {
+   "gain": 3.0042335991524483,
+   "low": 0.9584609422233019,
+   "high": 5.073655894426542,
+   "median": 2.5367671653998336,
+   "countries": 53,
+   "above zero": 41,
+   "together": 2.3906108574960006,
+   "together range": [
+    0.21529774289690334,
+    4.3853381828467235
+   ]
   }
  },
  "counts": {
@@ -438,6 +495,48 @@
     "rows": 422343
    }
   ]
+ },
+ "counts from the forecast month": {
+  "all": {
+   "forecasts": 410459,
+   "right from the latest price": 0.6134719511273179,
+   "right from the forecast month": 0.46933161041171195,
+   "usual rate from the forecast month": 0.2179629453560708,
+   "already up by the forecast month": 0.37085280993414016,
+   "caught from the forecast month": 0.26404632190172855
+  },
+  "0 months late": {
+   "forecasts": 18074,
+   "right from the latest price": 0.59772949866576,
+   "right from the forecast month": 0.59772949866576,
+   "usual rate from the forecast month": 0.10123548087901706,
+   "already up by the forecast month": 0.0,
+   "caught from the forecast month": 0.05595139201389746
+  },
+  "1 months late": {
+   "forecasts": 255825,
+   "right from the latest price": 0.6413133458783898,
+   "right from the forecast month": 0.529703293328134,
+   "usual rate from the forecast month": 0.24010183489935466,
+   "already up by the forecast month": 0.3315322057711889,
+   "caught from the forecast month": 0.31714619690867607
+  },
+  "2 months late": {
+   "forecasts": 77478,
+   "right from the latest price": 0.5296470417477798,
+   "right from the forecast month": 0.3542799182281512,
+   "usual rate from the forecast month": 0.1913466729563024,
+   "already up by the forecast month": 0.377390155777085,
+   "caught from the forecast month": 0.17116478280560574
+  },
+  "3 months late": {
+   "forecasts": 59082,
+   "right from the latest price": 0.6015040386695593,
+   "right from the forecast month": 0.37044811170072467,
+   "usual rate from the forecast month": 0.21342154951232994,
+   "already up by the forecast month": 0.5121430770398738,
+   "caught from the forecast month": 0.21786003139726906
+  }
  },
  "ranges": {
   "against past changes": {

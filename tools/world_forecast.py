@@ -102,13 +102,14 @@ def digits(value):
 
 
 def make(folder, today):
+    place = FORECASTS / f"world-{later(today.isoformat()[:7], 3)}"
+    if place.exists():
+        print(f"{place} is already on record and is never overwritten. Nothing was written")
+        return
     rows, month = forecast(folder)
     if today.isoformat()[:7] != month:
         raise SystemExit(f"rows were built for {month}, today is {today}. Run world_inputs.py build again")
     target = later(month, 3)
-    place = FORECASTS / f"world-{target}"
-    if place.exists():
-        raise SystemExit(f"{place} is already on record and is never overwritten")
     place.mkdir(parents=True)
     for iso3, group in rows.sort_values("product").groupby("iso3"):
         with open(place / f"{iso3.lower()}.csv", "w", encoding="utf-8", newline="") as file:
@@ -142,7 +143,121 @@ def on_record(repo=ROOT):
     return pd.DataFrame(found), changed
 
 
-def score(folder, today, repo=ROOT):
+def closes(month):
+    """First day on which a month can be closed: the start of the fourth month after it."""
+    return f"{later(month, 4)}-01"
+
+
+def new_unit(ratio):
+    """The power of ten behind a change of currency unit, or 1.
+
+    `ratio` holds, for the forecasts of one country and currency, the price now published for the
+    latest known month divided by the price on record for it. A correction moves a few of them. A new
+    unit moves all of them by the same power of ten.
+    """
+    ratio = ratio[np.isfinite(ratio) & (ratio > 0)]
+    if not len(ratio):
+        return 1.0
+    step = np.log10(np.median(ratio))
+    return 10.0 ** round(step) if abs(step - round(step)) < 0.1 else 1.0
+
+
+def outcomes(record, series, months, x):
+    """The published price of every forecast, in the currency unit of the forecast. NaN if there is none."""
+    price = pd.DataFrame(np.exp(x), columns=months)
+    price.index = pd.MultiIndex.from_arrays([series["iso3"], products(series)])
+    price = price[~price.index.duplicated()]
+    found = np.full(len(record), np.nan)
+    then = np.full(len(record), np.nan)
+    keys = pd.MultiIndex.from_arrays([record["iso3"], record["product"]])
+    for column, out in (("month", found), ("latest_month", then)):
+        for month in set(record[column]) & set(months):
+            rows = (record[column] == month).to_numpy()
+            out[rows] = price[month].reindex(keys[rows]).to_numpy()
+    ratio = pd.Series(then / record["latest_price"].astype(float).to_numpy())
+    unit = ratio.groupby([record["iso3"].to_numpy(), record["currency"].to_numpy()]).transform(lambda r: new_unit(r.to_numpy()))
+    return found / unit.to_numpy()
+
+
+def settle(group, month, actual, today, folder):
+    """Fix the prices of a month on the first score after it closes. Return (prices, day it was closed)."""
+    path = folder / f"outcomes-{month}.csv"
+    if path.exists():
+        kept = pd.read_csv(path, keep_default_na=False, na_values=[""], dtype={"closed": str})
+        table = kept.set_index(["iso3", "product"])["price"]
+        return table.reindex(pd.MultiIndex.from_arrays([group["iso3"], group["product"]])).to_numpy(float), kept["closed"][0]
+    if today.isoformat() < closes(month) or not np.isfinite(actual).any():
+        return actual, None
+    kept = pd.DataFrame({"iso3": group["iso3"].to_numpy(), "product": group["product"].to_numpy(),
+                         "price": [f"{v:.6g}" if np.isfinite(v) else "" for v in actual], "closed": today.isoformat()})
+    kept.to_csv(path, index=False, lineterminator="\n")
+    return actual, today.isoformat()
+
+
+def gain(iso3, food, usual, model, draws=2000):
+    """Share of the error of the usual rate that disappears, in percent, with a 90% interval over countries.
+
+    As in the test, foods weigh the same inside a country and countries weigh the same.
+    """
+    cells = pd.DataFrame({"iso3": iso3, "food": food, "a": usual, "b": model}).groupby(["iso3", "food"]).mean()
+    each = cells.groupby("iso3").mean().to_numpy()
+    if len(each) < 5:
+        return None
+    pick = np.random.default_rng(w.SEED).integers(0, len(each), (draws, len(each)))
+    a, b = each[pick, 0].sum(1), each[pick, 1].sum(1)
+    return tuple(100 * (1 - v) for v in (each[:, 1].sum() / each[:, 0].sum(), *np.percentile(b / a, [95, 5])))
+
+
+RULE = """## The rule, written before any price of March 2027 existed
+
+- **What is scored.** The first committed version of each forecast, if it was committed before its month began. A later change is listed above and does not count.
+- **When a month closes.** On the first run on or after the first day of the fourth month after it. For March 2027 that is 1 July 2027, because the slowest countries publish three months late. Until then the result is marked "so far".
+- **Which price counts.** The one that the World Food Programme had published on the closing day. It is saved in `docs/world-warnings-results/`, and later corrections do not change the score. A forecast with no price by then is not scored.
+- **What a jump is.** The price of the month is at least 10% above `latest_price` in the forecast file. If a country has changed its currency unit since, the new price is converted back first.
+- **What counts as success.** The main number is the gain on the rows whose chance comes from the model: how much lower its error is than that of the usual rate. Foods weigh the same inside a country, and countries weigh the same, as in the test. The warnings **held** if the whole 90% interval is above zero, **failed** if all of it is below zero, and otherwise the month **cannot tell**. The interval redraws countries. It is too narrow, because prices in many countries can move together in one month, so one good or bad month settles little.
+- **The other rows.** Where nothing passed the test, the forecast on record is the usual rate itself. It can neither win nor lose. For those rows the table shows the model's own answer, `model_prob_10pct`, which we did not trust. It does not count for success.
+"""
+
+
+def line(cells):
+    return "| " + " | ".join(map(str, cells)) + " |"
+
+
+def score_month(month, group, actual, closed):
+    """Rows of the two tables of the score for one month."""
+    good = np.isfinite(actual)
+    state = "no price yet" if not good.any() else f"closed on {closed}" if closed else "so far"
+    number = lambda name: group[name].astype(float).to_numpy()
+    base, food = number("latest_price"), group["product"].str.split(", ").str[0].to_numpy()
+    jump = actual >= 1.10 * base - 1e-9
+    chances, prices = [], []
+    for kind in ("model", "usual rate"):
+        rows = (group["chance_from"] == kind).to_numpy()
+        n, ok = int(rows.sum()), rows & good
+        if not ok.any():
+            chances.append(line([month, state, kind, n, 0, *[""] * 7]))
+            continue
+        said = (group["warning"] == "yes").to_numpy() & ok
+        a, b = (number("usual_10pct") - jump)[ok] ** 2, (number("model_prob_10pct") - jump)[ok] ** 2
+        found = gain(group["iso3"].to_numpy()[ok], food[ok], a, b)
+        verdict = "" if kind != "model" or found is None else "held" if found[1] > 0 else "failed" if found[2] < 0 else "cannot tell"
+        chances.append(line([month, state, kind, n, int(ok.sum()), int(jump[ok].sum()), int(said.sum()), int((said & jump).sum()),
+                             f"{b.mean():.3f}", f"{a.mean():.3f}", "too few countries" if found is None else
+                             f"{found[0]:.1f}% ({found[1]:.1f} to {found[2]:.1f})", verdict]))
+    for kind in ("model", "no change"):
+        rows = (group["price_from"] == kind).to_numpy()
+        n, ok = int(rows.sum()), rows & good
+        if not ok.any():
+            prices.append(line([month, state, kind, n, 0, "", "", ""]))
+            continue
+        a = actual[ok]
+        prices.append(line([month, state, kind, n, int(ok.sum()), f"{100 * np.mean(np.abs(number('model_price')[ok] / a - 1)):.1f}%",
+                            f"{100 * np.mean(np.abs(base[ok] / a - 1)):.1f}%",
+                            f"{100 * np.mean((a >= number('q05')[ok]) & (a <= number('q95')[ok])):.0f}%"]))
+    return chances, prices
+
+
+def score(folder, today, repo=ROOT, results=w.RESULTS, out=None):
     series, months, x, _, _ = pd.read_pickle(folder / "panel.pkl")
     record, changed = on_record(repo)
     lines = ["# Score of the 90-day warnings on record", "",
@@ -151,39 +266,28 @@ def score(folder, today, repo=ROOT):
               "The first version is the one scored.", ""]
     lines += [f"- {text}" for text in changed[:50]] + ([""] if changed else [])
     if record.empty:
-        lines.append("No forecast is on record yet.")
+        lines += ["No forecast is on record yet.", ""]
     else:
-        price = pd.DataFrame(np.exp(x), columns=months)
-        price.index = pd.MultiIndex.from_arrays([series["iso3"], products(series)])
-        price = price[~price.index.duplicated()]
-        lines += ["| Target month | Forecasts | Price published | Jumps of 10% | Warnings | Right | Error of the chance | "
-                  "Error of the usual rate | Average miss | Miss of today's price | Inside the 90% range |",
-                  "| --- | " + " | ".join(["---:"] * 10) + " |"]
+        early = np.array([c is None or c.isoformat()[:7] < m for c, m in zip(record["committed"], record["month"])])
+        record = record[early].reset_index(drop=True)
+        actual = outcomes(record, series, months, x)
+        chances, prices = [], []
         for month, group in record.groupby("month"):
-            late = [c is not None and c.isoformat()[:7] >= month for c in group["committed"]]
-            group = group[~np.array(late)]
-            if month not in price.columns:
-                lines.append(f"| {month} | {len(group)} | 0 |" + " |" * 8)
-                continue
-            keys = pd.MultiIndex.from_arrays([group["iso3"], group["product"]])
-            actual = price[month].reindex(keys).to_numpy()
-            good = np.isfinite(actual)
-            g, a = group[good], actual[good]
-            if not len(g):
-                lines.append(f"| {month} | {len(group)} | 0 |" + " |" * 8)
-                continue
-            number = lambda name: g[name].astype(float).to_numpy()
-            base = number("latest_price")
-            jump = a >= 1.10 * base - 1e-9
-            said = (g["warning"] == "yes").to_numpy()
-            cells = [len(group), len(g), int(jump.sum()), int(said.sum()), int((said & jump).sum()),
-                     f"{np.mean((number('prob_jump_10pct') - jump) ** 2):.3f}", f"{np.mean((number('usual_10pct') - jump) ** 2):.3f}",
-                     f"{100 * np.mean(np.abs(number('price') / a - 1)):.1f}%", f"{100 * np.mean(np.abs(base / a - 1)):.1f}%",
-                     f"{100 * np.mean((a >= number('q05')) & (a <= number('q95'))):.0f}%"]
-            lines.append(f"| {month} | " + " | ".join(map(str, cells)) + " |")
-        lines += ["", "Every forecast weighs the same here. The error of a chance is the Brier score: 0 is perfect, "
-                  "and lower than the usual rate is useful. One month proves little, because prices move together."]
-    SCORES.write_text("\n".join(lines) + "\n")
+            fixed, closed = settle(group, month, actual[group.index], today, results)
+            more = score_month(month, group, fixed, closed)
+            chances += more[0]
+            prices += more[1]
+        lines += ["## Chance of a rise of 10% or more", "",
+                  "| Target month | State | Chance on record from | Forecasts | Scored | Jumps | Warnings | Right | "
+                  "Error of the model | Error of the usual rate | Gain (90% interval) | Verdict |",
+                  "| --- | --- | --- | " + " | ".join(["---:"] * 8) + " | --- |", *chances, "",
+                  "The error is the Brier score: 0 is perfect. The two error columns weigh every forecast the same. The gain weighs countries the same.", "",
+                  "## Expected price", "",
+                  "| Target month | State | Price on record from | Forecasts | Scored | Average miss of the model | "
+                  "Miss of the latest price | Inside the 90% range |",
+                  "| --- | --- | --- | " + " | ".join(["---:"] * 5) + " |", *prices, ""]
+    lines += RULE.splitlines()
+    (out or SCORES).write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 
 
