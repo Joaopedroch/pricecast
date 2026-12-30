@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PriceCast scoreboard: replay of the past</title>
+<style>
+:root{color-scheme:light dark;--back:#fff;--ink:#191919;--soft:#666;--line:#e2e2e2;--mark:#257de0;--quiet:#b9b9b9;--note:#f4f4f1}
+@media(prefers-color-scheme:dark){:root{--back:#191919;--ink:#efefef;--soft:#a6a6a6;--line:#3a3a3a;--mark:#338ced;--quiet:#6d6d6d;--note:#262626}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:46rem;padding:1.25rem 1rem 3rem;background:var(--back);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+h1{font-size:1.6rem;line-height:1.2;margin:.5rem 0 1rem}h2{font-size:1.2rem;margin:2.2rem 0 .5rem}h3{font-size:1rem;margin:1.4rem 0 .4rem}
+p{margin:.5rem 0 .9rem}a{color:inherit;text-underline-offset:.15em}
+.banner{background:var(--note);padding:.7rem .9rem;border-radius:.4rem}
+.wide{overflow-x:auto;margin:.6rem 0 1rem}
+table{border-collapse:collapse;width:100%;font-size:.86rem;line-height:1.35}
+th{font-weight:600;color:var(--soft);vertical-align:bottom}
+th,td{text-align:left;padding:.42rem .7rem .42rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+td{overflow-wrap:anywhere;min-width:3.2rem}td:first-child{min-width:6.5rem}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.w{white-space:normal}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:.65rem 0;font-weight:600}
+svg{display:block;margin-top:.2rem}
+.bars{display:grid;grid-template-columns:max-content 1fr;gap:.3rem .8rem;align-items:center;font-size:.86rem;margin:.4rem 0 1.2rem}
+.bars i{display:inline-block;height:.7rem;border-radius:0 4px 4px 0;background:var(--quiet);vertical-align:middle;margin-right:.5rem}
+.bars .own{background:var(--mark)}
+</style>
+</head>
+<body>
+<h1>PriceCast scoreboard: replay of the past</h1>
+<p class="banner"><strong>These are not real forecasts. </strong>They were written today, dated in the past and scored with the code of the real scoreboard, to test it. The simple rule expects half of the last monthly change again. The copy repeats today&#x27;s price and the range of the past, so it must tie. One edit and six deletions were made on purpose. Links to the files do not work here.</p>
+<p><strong>2,860 forecasts on record, 2,860 with a result. </strong>7 forecasts changed or removed since the first commit. The scores below use the first version.</p>
+<p>Checked on 30 December 2026 (UTC). <a href="scoreboard-guide.md">How the scoreboard works</a>.</p>
+<h2>How far off were they?</h2>
+<p>The average distance from the published price. Lower is better. A useful forecast beats all three guesses.</p>
+<h3>Copy of today: average miss</h3><div class="bars">
+<span>Copy of today</span><span><i class=own style="width:26.1%"></i>5.20%</span>
+<span>Today&#x27;s price</span><span><i style="width:26.1%"></i>5.20%</span>
+<span>Usual season</span><span><i style="width:27.0%"></i>5.39%</span>
+<span>Last year</span><span><i style="width:70.0%"></i>13.97%</span>
+</div>
+<h3>Simple rule: average miss</h3><div class="bars">
+<span>Simple rule</span><span><i class=own style="width:24.5%"></i>4.88%</span>
+<span>Today&#x27;s price</span><span><i style="width:26.1%"></i>5.20%</span>
+<span>Usual season</span><span><i style="width:27.0%"></i>5.39%</span>
+<span>Last year</span><span><i style="width:70.0%"></i>13.97%</span>
+</div>
+<div class="wide"><table>
+<tr><th>Model</th><th class=n>Forecasts</th><th class=n>Months</th><th class=n>Forecast</th><th class=n>Today&#x27;s price</th><th class=n>Usual season</th><th class=n>Last year</th></tr>
+<tr><td>Copy of today</td><td class="n">1,430</td><td class="n">143</td><td class="n">5.20%</td><td class="n">5.20%</td><td class="n">5.39%</td><td class="n">13.97%</td></tr>
+<tr><td>Simple rule</td><td class="n">1,430</td><td class="n">143</td><td class="n">4.88%</td><td class="n">5.20%</td><td class="n">5.39%</td><td class="n">13.97%</td></tr>
+</table></div>
+<p>How many points the forecast gained, and whether luck could explain it:</p>
+<div class="wide"><table>
+<tr><th>Comparison</th><th class=n>Gain</th><th class=n>95% range</th><th>Verdict</th></tr>
+<tr><td>Copy of today against today&#x27;s price</td><td class="n">+0.00</td><td class="n">+0.00 to +0.00</td><td>no clear difference</td></tr>
+<tr><td>Copy of today against usual season</td><td class="n">+0.19</td><td class="n">-0.19 to +0.60</td><td>no clear difference</td></tr>
+<tr><td>Copy of today against last year</td><td class="n">+8.77</td><td class="n">+6.88 to +10.73</td><td>better</td></tr>
+<tr><td>Simple rule against today&#x27;s price</td><td class="n">+0.32</td><td class="n">+0.16 to +0.49</td><td>better</td></tr>
+<tr><td>Simple rule against usual season</td><td class="n">+0.51</td><td class="n">+0.15 to +0.89</td><td>better</td></tr>
+<tr><td>Simple rule against last year</td><td class="n">+9.09</td><td class="n">+7.09 to +11.15</td><td>better</td></tr>
+</table></div>
+<h3>Price jumps</h3>
+<div class="wide"><table>
+<tr><th>Model</th><th class=n>Jumps</th><th class=n>Caught</th><th class=n>Missed</th><th class=n>False alarms</th></tr>
+<tr><td>Copy of today</td><td class="n">161</td><td class="n">0</td><td class="n">161</td><td class="n">0</td></tr>
+<tr><td>Simple rule</td><td class="n">161</td><td class="n">3</td><td class="n">158</td><td class="n">0</td></tr>
+</table></div>
+<h2>Are the ranges honest?</h2>
+<p>An 80% range should hold the real price 8 times in 10. The penalty is the width of the range plus a fine for each miss, in percent of the price. A good range is narrow and rarely wrong. Skill compares it with a range made only from past price changes: 0% is a tie.</p>
+<div class="wide"><table>
+<tr><th>Model</th><th class=n>Claim</th><th class=n>Covered</th><th class=n>95% range</th><th>Verdict</th><th class=n>Penalty</th><th class=n>History</th><th class=n>Skill</th></tr>
+<tr><td>Copy of today</td><td class="n">80%</td><td class="n">78.4%</td><td class="n">74% to 83%</td><td>in line with the claim</td><td class="n">29.7</td><td class="n">29.7</td><td class="n">0%</td></tr>
+<tr><td>Simple rule</td><td class="n">80%</td><td class="n">80.8%</td><td class="n">76% to 85%</td><td>in line with the claim</td><td class="n">28.2</td><td class="n">29.7</td><td class="n">+5%</td></tr>
+</table></div>
+<h2>Are the chances right?</h2>
+<p>The Brier score is the squared gap between the chance given and what happened (1 for a jump, 0 for none). Lower is better: 0 is perfect, and saying 50% every time gives 0.25. History is the score of always giving the share of past jumps.</p>
+<div class="wide"><table>
+<tr><th>Model</th><th>Event</th><th class=n>Forecasts</th><th class=n>Brier score</th><th class=n>History</th><th class=n>Skill</th></tr>
+<tr><td>Copy of today</td><td>10% rise</td><td class="n">1,430</td><td class="n">0.101</td><td class="n">0.101</td><td class="n">0%</td></tr>
+<tr><td>Simple rule</td><td>10% rise</td><td class="n">1,430</td><td class="n">0.0948</td><td class="n">0.101</td><td class="n">+6%</td></tr>
+</table></div>
+<p>When a model says 30%, it should happen about 3 times in 10:</p>
+<div class="wide"><table>
+<tr><th>Model</th><th>Chance given</th><th class=n>Forecasts</th><th class=n>Average chance</th><th class=n>Happened</th></tr>
+<tr><td>Copy of today</td><td>0% to 5%</td><td class="n">120</td><td class="n">4.4%</td><td class="n">10.0%</td></tr>
+<tr><td>Copy of today</td><td>5% to 10%</td><td class="n">703</td><td class="n">6.9%</td><td class="n">9.7%</td></tr>
+<tr><td>Copy of today</td><td>10% to 25%</td><td class="n">607</td><td class="n">16.2%</td><td class="n">13.3%</td></tr>
+<tr><td>Simple rule</td><td>0% to 5%</td><td class="n">327</td><td class="n">3.3%</td><td class="n">5.2%</td></tr>
+<tr><td>Simple rule</td><td>5% to 10%</td><td class="n">489</td><td class="n">7.0%</td><td class="n">8.0%</td></tr>
+<tr><td>Simple rule</td><td>10% to 25%</td><td class="n">586</td><td class="n">14.8%</td><td class="n">15.9%</td></tr>
+<tr><td>Simple rule</td><td>25% to 50%</td><td class="n">25</td><td class="n">32.4%</td><td class="n">36.0%</td></tr>
+<tr><td>Simple rule</td><td>50% to 100%</td><td class="n">3</td><td class="n">73.8%</td><td class="n">100.0%</td></tr>
+</table></div>
+<h2>Forecast by forecast</h2>
+<p>Changes are measured from the last price known on the day of the forecast. In the strips, the bar is the range, the dot is the forecast and the vertical line is no change. The diamond is the real result.</p>
+<details><summary>Copy of today, November 2026: 10 forecasts</summary>
+<div class="wide"><table>
+<tr><th>Forecast</th><th class=n>Change</th><th>Range</th><th class=n>Chance of +10%</th><th class=n>Result</th></tr>
+<tr><td>Beef, Natal</td><td class="n">0.0%</td><td>-3.3% to +8.2%<svg width="120" height="14" viewBox="0 0 120 14" role="img"><title>Range -3.3% to +8.2%, forecast 0.0%, result +2.9%</title><line x1="48.8" x2="48.8" y1="0" y2="14" stroke="var(--soft)"/><rect x="41.5" y="5" width="25.6" height="4" rx="2" fill="var(--quiet)"/><circle cx="48.8" cy="7" r="4" fill="var(--mark)" stroke="var(--back)" stroke-width="1.5"/><path d="M55.2 2l5 5-5 5-5-5z" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg></td><td class="n">6%</td><td class="n">+2.9%</td></tr>
+<tr><td>Coffee, Natal</td><td class="n">0.0%</td><td>-3.0% to +10.0%<svg width="120" height="14" viewBox="0 0 120 14" role="img"><title>Range -3.0% to +10.0%, forecast 0.0%, result +1.8%</title><line x1="48.8" x2="48.8" y1="0" y2="14" stroke="var(--soft)"/><rect x="42.1" y="5" width="29.1" height="4" rx="2" fill="var(--quiet)"/><circle cx="48.8" cy="7" r="4" fill="var(--mark)" stroke="var(--back)" stroke-width="1.5"/><path d="M52.8 2l5 5-5 5-5-5z" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg></td><td class="n">10%</td><td class="n">+1.8%</td></tr>
+<tr><td>Rice, Natal</td><td class="n">0.0%</td><td>-6.1% to +9.4%<svg width="120" height="14" viewBox="0 0 120 14" role="img"><title>Range -6.1% to +9.4%, forecast 0.0%, result +14.3%</title><line x1="48.8" x2="48.8" y1="0" y2="14" stroke="var(--soft)"/><rect x="35.0" y="5" width="34.8" height="4" rx="2" fill="var(--quiet)"/><circle cx="48.8" cy="7" r="4" fill="var(--mark)" stroke="var(--back)" stroke-width="1.5"/><path d="M80.9 2l5 5-5 5-5-5z" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg></td><td class="n">8%</td><td class="n">+14.3%</td></tr>
+<tr><td>Soybean oil, Natal</td><td class="n">0.0%</td><td>-8.7% to +13.9%<svg width="120" height="14" viewBox="0 0 120 14" role="img"><title>Range -8.7% to +13.9%, forecast 0.0%, result +5.3%</title><line x1="48.8" x2="48.8" y1="0" y2="14" stroke="var(--soft)"/><rect x="29.4" y="5" width="50.4" height="4" rx="2" fill="var(--quiet)"/><circle cx="48.8" cy="7" r="4" fill="var(--mark)" stroke="var(--back)" stroke-width="1.5"/><path d="M60.7 2l5 5-5 5-5-5z" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg></td><td class="n">15%</td><td class="n">+5.3%</td></tr>
+<tr><td>Sugar, Natal</td><td class="n">0.0%</td><td>-6.9% to +12.7%<svg width="120" height="14" viewBox="0 0 120 14" role="img"><title>Range -6.9% to +12.7%, forecast 0.0%, result +5.1%</title><line x1="48.8" x2="48.8" y1="0" y2="14" stroke="var(--soft)"/><rect x="33.4" y="5" width="43.9" height="4" rx="2" fill="var(--quiet)"/><circle cx="48.8" cy="7" r="4" fill="var(--mark)" stroke="var(--back)" stroke-width="1.5"/><path d="M60.2 2l5 5-5 5-5-5z" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg></td><td class="n">15%</td><td class="n">+5.1%</td></tr>
+<tr><td>Beef, São Paulo</td><td class="n">0.0%</td><td>-3.8% to +8.6%<svg width="120" height="14" viewBox="0 0 120 14" role="img"><title>Range -3.8% to +8.6%, forecast 0.0%, result +6.5%</title><line x1="48.8" x2="48.8" y1="0" y2="14" stroke="var(--soft)"/><rect x="40.4" y="5" width="27.8" height="4" rx="2" fill="var(--quiet)"/><circle cx="48.8" cy="7" r="4" fill="var(--mark)" stroke="var(--back)" stroke-width="1.5"/><path d="M63.3 2l5 5-5 5-5-5z" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg></td><td class="n">7%</td><td class="n">+6.5%</td></tr>
+<tr><td>Coffee, São Paulo</td><td class="n">0.0%</td><td>-4.2% to +10.1%<svg width="120" height="14" viewBox="0 0 120 14" role="img"><title>Range -4.2% to +10.1%, forecast 0.0%, result -3.7%</title><line x1="48.8" x2="48.8" y1="0" y2="14" stroke="var(--soft)"/><rect x="39.5" y="5" width="31.9" height="4" rx="2" fill="var(--quiet)"/><circle cx="48.8" cy="7" r="4" fill="var(--mark)" stroke="var(--back)" stroke-width="1.5"/><path d="M40.4 2l5 5-5 5-5-5z" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg></td><td class="n">11%</td><td class="n">-3.7%</td></tr>
+<tr><td>Rice, São Paulo</td><td class="n">0.0%</td><td>-6.4% to +9.1%<svg width="120" height="14" viewBox="0 0 120 14" role="img"><title>Range -6.4% to +9.1%, forecast 0.0%, result +12.7%</title><line x1="48.8" x2="48.8" y1="0" y2="14" stroke="var(--soft)"/><rect x="34.6" y="5" width="34.6" height="4" rx="2" fill="var(--quiet)"/><circle cx="48.8" cy="7" r="4" fill="var(--mark)" stroke="var(--back)" stroke-width="1.5"/><path d="M77.3 2l5 5-5 5-5-5z" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg></td><td class="n">8%</td><td class="n">+12.7%</td></tr>
+<tr><td>Soybean oil, São Paulo</td><td class="n">0.0%</td><td>-9.1% to +12.1%<svg width="120" height="14" viewBox="0 0 120 14" role="img"><title>Range -9.1% to +12.1%, forecast 0.0%, result +4.1%</title><line x1="48.8" x2="48.8" y1="0" y2="14" stroke="var(--soft)"/><rect x="28.4" y="5" width="47.5" height="4" rx="2" fill="var(--quiet)"/><circle cx="48.8" cy="7" r="4" fill="var(--mark)" stroke="var(--back)" stroke-width="1.5"/><path d="M58.0 2l5 5-5 5-5-5z" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg></td><td class="n">16%</td><td class="n">+4.1%</td></tr>
+<tr><td>Sugar, São Paulo</td><td class="n">0.0%</td><td>-8.6% to +13.7%<svg width="120" height="14" viewBox="0 0 120 14" role="img"><title>Range -8.6% to +13.7%, forecast 0.0%, result +6.6%</title><line x1="48.8" x2="48.8" y1="0" y2="14" stroke="var(--soft)"/><rect x="29.6" y="5" width="50.0" height="4" rx="2" fill="var(--quiet)"/><circle cx="48.8" cy="7" r="4" fill="var(--mark)" stroke="var(--back)" stroke-width="1.5"/><path d="M63.7 2l5 5-5 5-5-5z" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg></td><td class="n">15%</td><td class="n">+6.6%</td></tr>
+</table></div>
+</details>
+<details><summary>Simple rule, November 2026: 10 forecasts</summary>
+<div class="wide"><table>
+<tr><th>Forecast</th><th class=n>Change</th><th>Range</th><th class=n>Chance of +10%</th><th class=n>Result</th></tr>
+<tr><td>Beef, Natal</td><td class="n">-0.1%</td><td>-4.7% to +6.6%<svg width="120" height="14" viewBox="0 0 120 14" role="img"><title>Range -4.7% to +6.6%, forecast -0.1%, result +2.9%</title><line x1="48.8" x2="48.8" y1="0" y2="14" stroke="var(--soft)"/><rect x="38.3" y="5" width="25.2" height="4" rx="2" fill="var(--quiet)"/><circle cx="48.5" cy="7" r="4" fill="var(--mark)" stroke="var(--back)" stroke-width="1.5"/><path d="M55.2 2l5 5-5 5-5-5z" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg></td><td class="n">4%</td><td class="n">+2.9%</td></tr>
+<tr><td>Coffee, Natal</td><td class="n">-0.5%</td><td>-4.8% to +7.9%<svg width="120" height="14" viewBox="0 0 120 14" role="img"><title>Range -4.8% to +7.9%, forecast -0.5%, result +1.8%</title><line x1="48.8" x2="48.8" y1="0" y2="14" stroke="var(--soft)"/><rect x="38.0" y="5" width="28.5" height="4" rx="2" fill="var(--quiet)"/><circle cx="47.7" cy="7" r="4" fill="var(--mark)" stroke="var(--back)" stroke-width="1.5"/><path d="M52.8 2l5 5-5 5-5-5z" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg></td><td class="n">8%</td><td class="n">+1.8%</td></tr>
+<tr><td>Rice, Natal</td><td class="n">-0.7%</td><td>-6.9% to +8.5%<svg width="120" height="14" viewBox="0 0 120 14" role="img"><title>Range -6.9% to +8.5%, forecast -0.7%, result +14.3%</title><line x1="48.8" x2="48.8" y1="0" y2="14" stroke="var(--soft)"/><rect x="33.4" y="5" width="34.5" height="4" rx="2" fill="var(--quiet)"/><circle cx="47.3" cy="7" r="4" fill="var(--mark)" stroke="var(--back)" stroke-width="1.5"/><path d="M80.9 2l5 5-5 5-5-5z" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg></td><td class="n">7%</td><td class="n">+14.3%</td></tr>
+<tr><td>Soybean oil, Natal</td><td class="n">+0.9%</td><td>-8.4% to +14.2%<svg width="120" height="14" viewBox="0 0 120 14" role="img"><title>Range -8.4% to +14.2%, forecast +0.9%, result +5.3%</title><line x1="48.8" x2="48.8" y1="0" y2="14" stroke="var(--soft)"/><rect x="30.0" y="5" width="50.5" height="4" rx="2" fill="var(--quiet)"/><circle cx="50.9" cy="7" r="4" fill="var(--mark)" stroke="var(--back)" stroke-width="1.5"/><path d="M60.7 2l5 5-5 5-5-5z" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg></td><td class="n">15%</td><td class="n">+5.3%</td></tr>
+<tr><td>Sugar, Natal</td><td class="n">-1.4%</td><td>-8.8% to +10.4%<svg width="120" height="14" viewBox="0 0 120 14" role="img"><title>Range -8.8% to +10.4%, forecast -1.4%, result +5.1%</title><line x1="48.8" x2="48.8" y1="0" y2="14" stroke="var(--soft)"/><rect x="29.2" y="5" width="43.0" height="4" rx="2" fill="var(--quiet)"/><circle cx="45.7" cy="7" r="4" fill="var(--mark)" stroke="var(--back)" stroke-width="1.5"/><path d="M60.2 2l5 5-5 5-5-5z" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg></td><td class="n">11%</td><td class="n">+5.1%</td></tr>
+<tr><td>Beef, São Paulo</td><td class="n">+0.1%</td><td>-5.3% to +7.0%<svg width="120" height="14" viewBox="0 0 120 14" role="img"><title>Range -5.3% to +7.0%, forecast +0.1%, result +6.5%</title><line x1="48.8" x2="48.8" y1="0" y2="14" stroke="var(--soft)"/><rect x="37.0" y="5" width="27.4" height="4" rx="2" fill="var(--quiet)"/><circle cx="48.9" cy="7" r="4" fill="var(--mark)" stroke="var(--back)" stroke-width="1.5"/><path d="M63.3 2l5 5-5 5-5-5z" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg></td><td class="n">7%</td><td class="n">+6.5%</td></tr>
+<tr><td>Coffee, São Paulo</td><td class="n">-0.7%</td><td>-5.7% to +8.3%<svg width="120" height="14" viewBox="0 0 120 14" role="img"><title>Range -5.7% to +8.3%, forecast -0.7%, result -3.7%</title><line x1="48.8" x2="48.8" y1="0" y2="14" stroke="var(--soft)"/><rect x="36.0" y="5" width="31.4" height="4" rx="2" fill="var(--quiet)"/><circle cx="47.2" cy="7" r="4" fill="var(--mark)" stroke="var(--back)" stroke-width="1.5"/><path d="M40.4 2l5 5-5 5-5-5z" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg></td><td class="n">7%</td><td class="n">-3.7%</td></tr>
+<tr><td>Rice, São Paulo</td><td class="n">+1.5%</td><td>-5.3% to +10.3%<svg width="120" height="14" viewBox="0 0 120 14" role="img"><title>Range -5.3% to +10.3%, forecast +1.5%, result +12.7%</title><line x1="48.8" x2="48.8" y1="0" y2="14" stroke="var(--soft)"/><rect x="36.9" y="5" width="35.0" height="4" rx="2" fill="var(--quiet)"/><circle cx="52.1" cy="7" r="4" fill="var(--mark)" stroke="var(--back)" stroke-width="1.5"/><path d="M77.3 2l5 5-5 5-5-5z" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg></td><td class="n">11%</td><td class="n">+12.7%</td></tr>
+<tr><td>Soybean oil, São Paulo</td><td class="n">+0.7%</td><td>-8.8% to +12.4%<svg width="120" height="14" viewBox="0 0 120 14" role="img"><title>Range -8.8% to +12.4%, forecast +0.7%, result +4.1%</title><line x1="48.8" x2="48.8" y1="0" y2="14" stroke="var(--soft)"/><rect x="29.0" y="5" width="47.6" height="4" rx="2" fill="var(--quiet)"/><circle cx="50.3" cy="7" r="4" fill="var(--mark)" stroke="var(--back)" stroke-width="1.5"/><path d="M58.0 2l5 5-5 5-5-5z" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg></td><td class="n">17%</td><td class="n">+4.1%</td></tr>
+<tr><td>Sugar, São Paulo</td><td class="n">-2.0%</td><td>-11.2% to +10.5%<svg width="120" height="14" viewBox="0 0 120 14" role="img"><title>Range -11.2% to +10.5%, forecast -2.0%, result +6.6%</title><line x1="48.8" x2="48.8" y1="0" y2="14" stroke="var(--soft)"/><rect x="23.7" y="5" width="48.6" height="4" rx="2" fill="var(--quiet)"/><circle cx="44.3" cy="7" r="4" fill="var(--mark)" stroke="var(--back)" stroke-width="1.5"/><path d="M63.7 2l5 5-5 5-5-5z" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg></td><td class="n">11%</td><td class="n">+6.6%</td></tr>
+</table></div>
+</details>
+<h2>Has anyone changed a forecast?</h2>
+<div class="wide"><table>
+<tr><th>File</th><th>What happened</th><th>First commit</th></tr>
+<tr><td>forecasts/sao-paulo-2026-10-simple.csv</td><td>Rice, 2026-10: the file was deleted</td><td>ad44c74</td></tr>
+<tr><td>forecasts/sao-paulo-2026-10-simple.csv</td><td>Beef, 2026-10: the file was deleted</td><td>ad44c74</td></tr>
+<tr><td>forecasts/sao-paulo-2026-10-simple.csv</td><td>Soybean oil, 2026-10: the file was deleted</td><td>ad44c74</td></tr>
+<tr><td>forecasts/sao-paulo-2026-10-simple.csv</td><td>Sugar, 2026-10: the file was deleted</td><td>ad44c74</td></tr>
+<tr><td>forecasts/sao-paulo-2026-10-simple.csv</td><td>Coffee, 2026-10: the file was deleted</td><td>ad44c74</td></tr>
+<tr><td><a href="../forecasts/sao-paulo-2026-11-simple.csv">forecasts/sao-paulo-2026-11-simple.csv</a></td><td>Rice, 2026-11: price was 4.62690745, now 4.86</td><td>72a1a2d</td></tr>
+<tr><td><a href="../forecasts/sao-paulo-2026-11-simple.csv">forecasts/sao-paulo-2026-11-simple.csv</a></td><td>Beef, 2026-11: the row was deleted</td><td>72a1a2d</td></tr>
+</table></div>
+<details><summary>The record: 572 files</summary>
+<div class="wide"><table>
+<tr><th>File</th><th class=n>Rows</th><th>First commit</th><th>Committed</th><th>Joined</th><th>State</th></tr>
+<tr><td><a href="../forecasts/natal-2015-01-copy.csv">forecasts/natal-2015-01-copy.csv</a></td><td class="n">5</td><td>ec77a0f</td><td>2014-11-15</td><td>2014-11-15</td><td>5 unchanged</td></tr>
+<tr><td><a href="../forecasts/natal-2015-01-simple.csv">forecasts/natal-2015-01-simple.csv</a></td><td class="n">5</td><td>ec77a0f</td><td>2014-11-15</td><td>2014-11-15</td><td>5 unchanged</td></tr>
+<tr><td><a href="../forecasts/natal-2015-02-copy.csv">forecasts/natal-2015-02-copy.csv</a></td><td class="n">5</td><td>043461a</td><td>2014-12-15</td><td>2014-12-15</td><td>5 unchanged</td></tr>
+<tr><td><a href="../forecasts/natal-2015-02-simple.csv">forecasts/natal-2015-02-simple.csv</a></td><td class="n">5</td><td>043461a</td><td>2014-12-15</td><td>2014-12-15</td><td>5 unchanged</td></tr>
+<tr><td><a href="../forecasts/natal-2015-03-copy.csv">forecasts/natal-2015-03-copy.csv</a></td><td class="n">5</td><td>d6fe6bb</td><td>2015-01-15</td><td>2015-01-15</td><td>5 unchanged</td></tr>
+<tr><td><a href="../forecasts/natal-2015-03-simple.csv">forecasts/natal-2015-03-simple.csv</a></td><td class="n">5</td><td>d6fe6bb</td><td>2015-01-15</td><td>2015-01-15</td><td>5 unchanged</td></tr>
+<tr><td><a href="../forecasts/sao-paulo-2026-09-copy.csv">forecasts/sao-paulo-2026-09-copy.csv</a></td><td class="n">5</td><td>2bf280c</td><td>2026-07-15</td><td>2026-07-15</td><td>5 unchanged</td></tr>
+<tr><td><a href="../forecasts/sao-paulo-2026-09-simple.csv">forecasts/sao-paulo-2026-09-simple.csv</a></td><td class="n">5</td><td>2bf280c</td><td>2026-07-15</td><td>2026-07-15</td><td>5 unchanged</td></tr>
+<tr><td><a href="../forecasts/sao-paulo-2026-10-copy.csv">forecasts/sao-paulo-2026-10-copy.csv</a></td><td class="n">5</td><td>ad44c74</td><td>2026-08-15</td><td>2026-08-15</td><td>5 unchanged</td></tr>
+<tr><td><a href="../forecasts/sao-paulo-2026-10-simple.csv">forecasts/sao-paulo-2026-10-simple.csv</a></td><td class="n">5</td><td>ad44c74</td><td>2026-08-15</td><td>2026-08-15</td><td>5 removed</td></tr>
+<tr><td><a href="../forecasts/sao-paulo-2026-11-copy.csv">forecasts/sao-paulo-2026-11-copy.csv</a></td><td class="n">5</td><td>72a1a2d</td><td>2026-09-15</td><td>2026-09-15</td><td>5 unchanged</td></tr>
+<tr><td><a href="../forecasts/sao-paulo-2026-11-simple.csv">forecasts/sao-paulo-2026-11-simple.csv</a></td><td class="n">5</td><td>72a1a2d</td><td>2026-09-15</td><td>2026-09-15</td><td>1 changed, 1 removed, 3 unchanged</td></tr>
+</table></div>
+</details>
+</body>
+</html>
