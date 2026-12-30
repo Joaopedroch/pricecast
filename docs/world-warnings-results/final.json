@@ -178,6 +178,61 @@
   "not shown": 29,
   "works": 24
  },
+ "trust picked on 2023 and 2024, scored on 2025 and 2026": {
+  "countries trusted": 22,
+  "trusted countries": {
+   "gain": 16.021466503700246,
+   "low": 11.997801573477975,
+   "high": 20.091700234702717,
+   "median": 15.20201336185341,
+   "countries": 20,
+   "above zero": 20,
+   "together": 15.993788430143441,
+   "together range": [
+    12.242564571039948,
+    19.75498531266693
+   ]
+  },
+  "other countries": {
+   "gain": 11.70947034386337,
+   "low": 7.361326423090325,
+   "high": 17.253107231938674,
+   "median": 9.297508887047268,
+   "countries": 32,
+   "above zero": 28,
+   "together": 11.871583048105826,
+   "together range": [
+    7.390059034232561,
+    16.735246494964702
+   ]
+  },
+  "trusted foods in trusted countries": {
+   "gain": 16.52738692518864,
+   "low": 12.203386267182042,
+   "high": 20.869869993148882,
+   "median": 16.278129242121608,
+   "countries": 20,
+   "above zero": 20,
+   "together": 16.544455668783243,
+   "together range": [
+    12.608885427482774,
+    20.51121455744747
+   ]
+  },
+  "other foods in trusted countries": {
+   "gain": 9.94678106169081,
+   "low": 1.2000822377928941,
+   "high": 22.40371208857272,
+   "median": 13.767543401396809,
+   "countries": 9,
+   "above zero": 8,
+   "together": 9.040510528979217,
+   "together range": [
+    -2.240722835466534,
+    22.654598695829712
+   ]
+  }
+ },
  "checks": {
   "prices only": {
    "gain": 10.602229688255445,

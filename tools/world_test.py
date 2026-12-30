@@ -203,6 +203,27 @@ def common(data, target, guess, keep, end="", least=5):
     return out
 
 
+def trust_later(data, guess, before):
+    """Pick the trusted places on 2023 and 2024 alone, then score them on the months after."""
+    first, later = data.between(("2023-01", "2024-12")), data.between(("2025-01", w.FINAL[1]))
+    names, usual = list(data.countries["iso3"]), w.LEAST_MONTHS
+    try:
+        w.LEAST_MONTHS = 18  # of the 24 months used to pick
+        trusted = (w.verdicts(names, *tables(data, "10", guess, first), before)["verdict"] == "works").to_numpy()
+        seen = tables_by_food(data, "10", guess, first)[0]
+        liked = set(map(tuple, seen.loc[(seen["gain"] > 0) & (seen["months"] >= 18), ["c", "food"]].to_numpy()))
+        food = np.fromiter((key in liked for key in zip(data.c, data.rows["food"])), bool, len(data.c))
+        w.LEAST_MONTHS = 12  # of the later months
+        out = {"countries trusted": int(trusted.sum())}
+        for label, rows in (("trusted countries", trusted[data.c]), ("other countries", ~trusted[data.c]),
+                            ("trusted foods in trusted countries", trusted[data.c] & food),
+                            ("other foods in trusted countries", trusted[data.c] & ~food)):
+            out[label] = w.world(*tables(data, "10", guess, later & rows))
+    finally:
+        w.LEAST_MONTHS = usual
+    return out
+
+
 def base_of(picked, target):
     """Which usual rate is the guess to beat, as chosen in development."""
     return "_recent" if picked[target]["against"].endswith("recent") else ""
@@ -375,6 +396,7 @@ def report(folder):
     checks["without markets where most months show no change"] = w.world(*tables(data, "10", guesses["10"], moving))
     checks["shared move of five or more markets"] = {
         t: w.world(*common(data, t, guesses[t], keep, base_of(picked, t))) for t in guesses}
+    out["trust picked on 2023 and 2024, scored on 2025 and 2026"] = trust_later(data, guesses["10"], dev["10"])
     out["checks"] = checks
 
     happened = (data.y >= JUMPS["10"]).astype(float)

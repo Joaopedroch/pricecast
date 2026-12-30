@@ -52,6 +52,8 @@ The first placebo removes all skill, so the forecasts know the moment and not on
 
 The check on shared moves was added after the main result. One market's price can be a bad reading that corrects itself next month, and a model can earn credit for that. The middle of five or more markets cannot.
 
+**Does the list of trusted places hold later?** We picked countries again with 2023 and 2024 alone, by the same rule but with at least 18 months of record. It picked 22. In 2025 and 2026, 20 of them had enough new prices, and all 20 still beat the usual rate, by 16.0% on average (12.0 to 20.1). The countries it did not pick also gained, 11.7% (7.4 to 17.3), in 28 of 32. So the list is cautious: "not shown" often means too little proof, not a bad forecast. Two years are few, so these intervals are rough. This check was also added after the main result.
+
 A separate script in plain Python, sharing no code with the tools, recounted jumps, usual rates and gains for Niger, Uganda and Afghanistan from the raw files. All outcomes matched, and the gains agreed to 0.02 points. It did not refit the model. We also rebuilt all 7,787 forecasts in a clean copy of the repository from the saved source files, in about five minutes. Every number was identical.
 
 ## What did not work
@@ -59,7 +61,7 @@ A separate script in plain Python, sharing no code with the tools, recounted jum
 - **Rain, vegetation and world prices.** They added 0.7 points to past prices (−0.6 to 2.1). They won in development, so the method keeps them, but prices alone do nearly as well.
 - **The gap from the seasonal trend: 0.7% (−0.4 to 1.9).** This is the idea of the [ALPS alert](https://documents.wfp.org/stellent/groups/public/documents/manual_guide_proced/wfp264186.pdf) of the World Food Programme, in our own version. It describes a crisis that is here. It does not say that prices will jump further.
 - **The usual season, 2.2%, and recent momentum, 3.6%,** each work a little. Trees gain more by combining them.
-- **Twenty countries.** Syria, and among those with recent prices: Afghanistan, Bangladesh, Congo, Egypt, Ethiopia, Gambia, Guinea, Indonesia, Jordan, Kyrgyzstan, Lebanon, Lesotho, Malawi, Nigeria, Sierra Leone, South Sudan, Sudan, Ukraine and Yemen. For El Salvador there were too few months to test. Not shown is not the same as no skill: the typical country interval is about 7 points wide on each side.
+- **Twenty countries.** Syria, and among those with recent prices: Afghanistan, Bangladesh, Congo, Egypt, Ethiopia, Gambia, Guinea, Indonesia, Jordan, Kyrgyzstan, Lebanon, Lesotho, Malawi, Nigeria, Sierra Leone, South Sudan, Sudan, Ukraine and Yemen. For El Salvador there were too few months to test. Not shown is not the same as no skill: the typical country interval reaches about 7 points to each side.
 
 ## What it is worth
 
@@ -111,7 +113,7 @@ The sources change every week, so a later download gives slightly different numb
 - **This is a replay.** We used today's version of all data. Later corrections to prices, rain and vegetation are not undone. The real test starts with March 2027.
 - **We changed how the 25% method was chosen.** The planned score, an average of country gains, broke down where 25% rises almost never happen. We used the gain of all countries taken together instead. That was decided and [written down](world-warnings-plan.md) before the final years were opened.
 - **One delay per country.** It was read on one day, 30 December 2026. Past delays may have been longer.
-- **Trust in a food was decided with the years that scored it.** Expect some of those foods to do worse.
+- **The gain of each trusted food is a little flattering,** because the same years chose it and scored it. The check on 2025 and 2026 above suggests that the list itself holds.
 - **Food in one country moves together.** Four years hold few separate price shocks. The intervals allow for this, but only as well as four years can.
 - **A rise is measured from the latest published price,** which is up to three months old, not from today's shelf.
 - **Usual rates look at the whole past.** Where inflation has just taken off, as in Bolivia, the usual rate is too low and part of the gap is general inflation.
