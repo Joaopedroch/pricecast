@@ -52,7 +52,7 @@ The first placebo removes all skill, so the forecasts know the moment and not on
 
 The check on shared moves was added after the main result. One market's price can be a bad reading that corrects itself next month, and a model can earn credit for that. The middle of five or more markets cannot.
 
-A separate script in plain Python, sharing no code with the tools, recounted jumps, usual rates and gains for Niger, Uganda and Afghanistan from the raw files. All outcomes matched, and the gains agreed to 0.02 points. It did not refit the model.
+A separate script in plain Python, sharing no code with the tools, recounted jumps, usual rates and gains for Niger, Uganda and Afghanistan from the raw files. All outcomes matched, and the gains agreed to 0.02 points. It did not refit the model. We also rebuilt all 7,787 forecasts in a clean copy of the repository from the saved source files, in about five minutes. Every number was identical.
 
 ## What did not work
 
