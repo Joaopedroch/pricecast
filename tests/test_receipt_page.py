@@ -253,6 +253,8 @@ COLLISIONS = """() => {
       if (Math.min(p.b.right, q.b.right) - Math.max(p.b.left, q.b.left) > 1 && Math.min(p.b.bottom, q.b.bottom) - Math.max(p.b.top, q.b.top) > 1)
         found.push(p.name + ' over ' + q.name);
   }
+  const dot = document.querySelector('#edge .feb').getBoundingClientRect(), past = box(document.querySelector('.past'));
+  if (dot.width && dot.bottom > past.top && dot.top < past.bottom) found.push('price dot over the text under the receipt');
   for (const s of document.querySelectorAll('.strip')) {
     const name = s.querySelector('.city'), nov = s.querySelector('.nov');
     if (getComputedStyle(name).visibility !== 'hidden' && box(name).bottom > nov.getBoundingClientRect().top) found.push('name over mark: ' + name.textContent);
