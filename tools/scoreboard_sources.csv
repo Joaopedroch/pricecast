@@ -1,0 +1,7 @@
+files,model,source,place
+brazil-*-basket.csv,Whole basket,dieese,{product}
+brazil-*/*.csv,v2 model,dieese,{file}
+*-v2.csv,v2 model,dieese,{file}
+sao-paulo-*.csv,v1 model,dieese,{file}
+vitoria-*.csv,Capital median rule,conab,{file}
+icms-*.csv,Sales tax,other,tools/icms_pass_through.py
