@@ -523,7 +523,8 @@ def forecast(data, choice, countries, targets, oldest, markets=5):
     latest = np.where(seen.any(axis=1), x.shape[1] - 1 - np.argmax(seen[:, ::-1], axis=1), -1)
     first = months.index(oldest)
     size = pd.Series(seen.sum(axis=1), index=series.index)
-    fresh = series[(latest >= first) & series["iso3"].isin(countries)]
+    unclear = {iso3 for iso3, _, month, _ in data[4] if month >= months[-12]}  # new unit this year
+    fresh = series[(latest >= first) & series["iso3"].isin(set(countries) - unclear)]
     rank = size[fresh.index].groupby([fresh["iso3"], fresh["commodity_id"]]).rank(ascending=False, method="first")
     chosen = set(fresh.index[rank <= markets])
     forecasts, known = [], {}

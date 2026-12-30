@@ -1,0 +1,115 @@
+{
+ "seed": 20261230,
+ "ahead": 3,
+ "develop": [
+  "AFG",
+  "AGO",
+  "BDI",
+  "BGD",
+  "BOL",
+  "CAF",
+  "CIV",
+  "COL",
+  "DJI",
+  "DOM",
+  "EGY",
+  "GHA",
+  "GIN",
+  "GMB",
+  "GTM",
+  "HTI",
+  "IND",
+  "IRQ",
+  "KGZ",
+  "KHM",
+  "LBN",
+  "LBR",
+  "MDG",
+  "MEX",
+  "MLI",
+  "MNG",
+  "MOZ",
+  "NIC",
+  "PAK",
+  "PAN",
+  "PER",
+  "PRY",
+  "RUS",
+  "RWA",
+  "SEN",
+  "SSD",
+  "SWZ",
+  "TJK",
+  "TUR",
+  "UKR",
+  "YEM",
+  "ZMB"
+ ],
+ "season_trend": true,
+ "season_k": 10,
+ "absolute": true,
+ "method": "pooled",
+ "cuts": {
+  "swing": 0.1394,
+  "still": 0.2,
+  "own_3": 0.0555
+ },
+ "scores": {
+  "year ago": {
+   "gain": -97.4305,
+   "low": -113.6754,
+   "high": -83.707,
+   "se": 9.3907
+  },
+  "seasonal, no trend, k=0": {
+   "gain": -6.869,
+   "low": -10.4635,
+   "high": -4.1218,
+   "se": 1.9239
+  },
+  "seasonal, no trend, k=3": {
+   "gain": -2.5828,
+   "low": -5.0794,
+   "high": -0.6523,
+   "se": 1.3838
+  },
+  "seasonal, no trend, k=10": {
+   "gain": -0.3594,
+   "low": -1.8953,
+   "high": 0.8541,
+   "se": 0.8587
+  },
+  "seasonal, with trend, k=0": {
+   "gain": -7.0995,
+   "low": -11.805,
+   "high": -3.8185,
+   "se": 2.5036
+  },
+  "seasonal, with trend, k=3": {
+   "gain": -1.8752,
+   "low": -5.1163,
+   "high": 0.5404,
+   "se": 1.7612
+  },
+  "seasonal, with trend, k=10": {
+   "gain": 0.6853,
+   "low": -1.3162,
+   "high": 2.3986,
+   "se": 1.1443
+  },
+  "pooled, squares": {
+   "gain": -3.0316,
+   "low": -7.3967,
+   "high": 0.3184,
+   "se": 2.3388
+  },
+  "pooled, absolute": {
+   "gain": 2.1393,
+   "low": 0.1411,
+   "high": 3.8575,
+   "se": 1.1149
+  }
+ },
+ "smallest_world_gain": 2.7762,
+ "smallest_country_gain": 3.9796
+}
