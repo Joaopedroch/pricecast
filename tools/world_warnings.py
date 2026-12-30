@@ -1,11 +1,9 @@
 """Warn of food price jumps 90 days ahead in many countries, and keep score.
 
 develop   try every candidate on the development years and save the scores
-choose    pick the method from those scores
-test      score the chosen method on the final years, once, with the tests meant to break it
-forecast  write the dated forecasts for the places with new prices
-score     compare forecasts on record with the prices published since
 
+world_test.py then picks the method and scores it on the final years. world_forecast.py
+writes the dated forecasts and scores them later. world_page.py builds the page.
 Run world_prices.py and world_inputs.py first. Needs numpy, pandas and scikit-learn.
 The rules are in docs/world-warnings-plan.md and the results in docs/world-warnings.md.
 """

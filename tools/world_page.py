@@ -107,7 +107,7 @@ def gather():
     data["made"], data["month"] = some["made"], some["month"]
     for iso3, c in countries.iterrows():
         b = buyers.loc[iso3]
-        x, y = place(*centres[iso3])
+        x, y = place(*centres.get(iso3, (0, -89)))  # no coordinates: off the map, the outline still shows
         name = NAMES.get(iso3) or land[M49[iso3]][0]
         data["countries"].append({
             "id": iso3, "name": name, "x": round(x, 1), "y": round(y, 1), "ahead": int(c["ahead"]), "live": iso3 in rows,

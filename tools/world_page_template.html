@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food price warnings, 90 days ahead · PriceCast</title>
+<meta name="description" content="The chance of a food price jump in 90 days, market by market, with the record of past forecasts and whether to trust them.">
+<style>
+:root{color-scheme:light dark;--back:#fff;--ink:#191919;--soft:#666;--line:#e2e2e2;--mark:#257de0;--quiet:#b9b9b9;--note:#f4f4f1;--worse:#f47230;--land:#ececea;--none:#fff}
+@media(prefers-color-scheme:dark){:root{--back:#191919;--ink:#efefef;--soft:#a6a6a6;--line:#3a3a3a;--mark:#338ced;--quiet:#6d6d6d;--note:#262626;--worse:#e76624;--land:#2a2a2a;--none:#191919}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:46rem;padding:1.25rem 1rem 3rem;background:var(--back);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+h1{font-size:1.7rem;line-height:1.2;margin:.5rem 0 1rem}h2{font-size:1.25rem;line-height:1.3;margin:2.6rem 0 .5rem}h3{font-size:1rem;margin:1.5rem 0 .3rem}
+p{margin:.5rem 0 .9rem}ul{margin:.5rem 0 1rem;padding-left:1.2rem}li{margin:.3rem 0}a{color:inherit;text-underline-offset:.15em}
+.soft{color:var(--soft)}.small{font-size:.86rem}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:1rem 0}
+.pick label{font-size:.86rem;color:var(--soft);display:block;min-width:0}.pick label.all{grid-column:1/-1}
+select{display:block;width:100%;margin-top:.2rem;padding:.6rem;font:inherit;color:var(--ink);background:var(--back);border:1px solid var(--quiet);border-radius:.4rem;min-height:2.8rem}
+:focus-visible{outline:2px solid var(--mark);outline-offset:2px}
+.card{border:1px solid var(--line);border-radius:.6rem;padding:1rem;min-height:26rem}
+.card svg{max-width:27rem}.card h3{margin-top:1.4rem}.card h3:first-child{margin-top:0}
+.trust{background:var(--note);border-radius:.4rem;padding:.7rem .9rem;margin:0 0 1rem}
+.trust b{display:block}
+.big{font-size:2.6rem;line-height:1;font-weight:650;margin:.2rem 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:.4rem 0 .6rem}
+.pair p{margin:0}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--soft);font:12px system-ui,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font-size:.86rem;margin:.5rem 0}
+.legend i{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;margin-right:.4rem;vertical-align:-1px}
+.legend i.line{height:3px;vertical-align:4px}
+.map path{stroke:var(--back);stroke-width:.6}.map .hit{cursor:pointer}.map circle{stroke:var(--back);stroke-width:1.2}
+.map .none{stroke:var(--quiet);stroke-width:.8}.legend i.none{outline:1px solid var(--quiet);outline-offset:-1px}.map .on{stroke:var(--ink);stroke-width:2}
+.tip{min-height:1.5em;font-size:.9rem;margin:.4rem 0}
+.wide{overflow-x:auto;margin:.6rem 0 1rem}
+table{border-collapse:collapse;width:100%;font-size:.86rem;line-height:1.35}
+th{font-weight:600;color:var(--soft);vertical-align:bottom}
+th,td{text-align:left;padding:.42rem .6rem .42rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:.65rem 0;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<p class="soft small">PriceCast · made on 30 December 2026 for March 2027</p>
+<h1>Can public data warn of a food price jump 90 days ahead?</h1>
+<p><b>Yes, a little, in 33 of the 53 countries we could test.</b> In 2023 to 2026, years kept aside until the method was fixed, the error of our chance of a 10% jump was 11% lower than that of someone who knows how often prices usually jump there (90% range: 9% to 14%). In the other 20 countries we could not show that it helps.</p>
+<p>When we said a jump was more likely than not, it came 61 times in 100. That caught 29 of every 100 jumps. It is a hint about where to look, not a promise.</p>
+<h2>Who can use this</h2>
+<ul>
+<li><b>Food aid planners and school meal buyers</b>, who choose three months ahead where to send grain or when to sign. Where the chance is well above its usual level, check that market first, and buy ahead only if the expected rise is larger than the cost of money and storage.</li>
+<li><b>Not most families.</b> Buying staples ahead on this forecast would have saved 0.9% of the money spent on them (0.6% to 1.1%), after general inflation and if money and storage cost 5%. Even a perfect forecast saves 4.5%.</li>
+<li><b>Nobody, in the grey countries.</b> There we show the usual rate and today's price, and say so.</li>
+</ul>
+
+
+<h2 id="look">Look up a food</h2>
+<div class="pick">
+<label>Country<select id="country"></select></label>
+<label>Food<select id="food"></select></label>
+<label class="all">Market<select id="market"></select></label>
+</div>
+<div class="card" id="card" aria-live="polite"></div>
+
+<h2>Where a warning has skill, and where it does not</h2>
+<p>Each country was scored on forecasts for January 2023 to <span id="lastmonth"></span>, months the method never used to make a choice. Tap a country.</p>
+<div class="pick"><label class="all">Show<select id="layer">
+<option value="chance">Chance of a 10% jump, against the usual rate</option>
+<option value="middle">Expected price, against no change</option>
+<option value="buyer">Saving for a buyer who can buy three months ahead</option>
+</select></label></div>
+<div class="map" id="map"></div>
+<div class="legend" id="maplegend"></div>
+<p class="tip" id="tip"></p>
+<details><summary>All countries as a table</summary><div class="wide" id="table"></div></details>
+
+<h2>Largest warnings for March 2027</h2>
+<p>Foods that passed the test and have a new forecast in at least three markets, by how far the chance is above its usual level. The chance is the average of the markets.</p>
+<div class="wide" id="top"></div>
+
+<h2>Did the chances mean what they said?</h2>
+<p>If we say 30%, a jump should come 30 times in 100. All forecasts for 2023 to 2026, grouped by what we said. A dot on the dashed line is an honest chance.</p>
+<div id="honest"></div>
+
+<h2>How we tried to break it</h2>
+<div class="wide"><table><thead><tr><th>Test, for a 10% jump</th><th class="n">Error cut</th><th class="n">90% range</th></tr></thead><tbody>
+<tr><td><b>The method</b></td><td class="n"><b>11.3%</b></td><td class="n">8.8 to 13.9</td></tr>
+<tr><td>In a country the model had never seen</td><td class="n">10.5%</td><td class="n">7.6 to 13.5</td></tr>
+<tr><td>After general inflation, 50 countries</td><td class="n">10.9%</td><td class="n">8.9 to 13.3</td></tr>
+<tr><td>Shared moves of five or more markets, so one bad reading cannot help</td><td class="n">13.3%</td><td class="n">8.0 to 18.3</td></tr>
+<tr><td>Against the rate of the latest three years</td><td class="n">15.2%</td><td class="n">12.2 to 18.1</td></tr>
+<tr><td>Past prices only, no rain, vegetation or world prices</td><td class="n">10.6%</td><td class="n">7.9 to 13.2</td></tr>
+<tr><td>Rate of the same season</td><td class="n">2.2%</td><td class="n">1.4 to 3.2</td></tr>
+<tr><td>Distance from the seasonal trend, the idea behind the ALPS alert</td><td class="n">0.7%</td><td class="n">−0.4 to 1.9</td></tr>
+<tr><td>Trained on scrambled months: should vanish</td><td class="n">1.9%</td><td class="n">0.5 to 3.5</td></tr>
+<tr><td>Same forecasts moved by a year or more: should vanish</td><td class="n">−4.1%</td><td class="n">−7.8 to −1.2</td></tr>
+</tbody></table></div>
+<p>Two results surprised us. Rain, vegetation and world prices added almost nothing to past prices (0.7 points, −0.6 to 2.1). And a price far above its seasonal trend, the idea behind an alert used by aid agencies, says how bad things are now. In our version of it, it says almost nothing about the next 90 days.</p>
+<p>The model trained on scrambled months kept 1.9%. That part is a better guess of how often prices usually jump, not a sense of timing.</p>
+
+<h2>What to keep in mind</h2>
+<ul>
+<li><b>The first real test is March 2027.</b> Everything above is a replay of the past with today's version of the data. Prices, rain and vegetation figures were revised later, and we assume that each country was always as late as it is now.</li>
+<li><b>Prices arrive late.</b> The latest price is from September to December 2026, depending on the country. A rise is measured from that price.</li>
+<li><b>Foods were marked as trusted with the same years that scored them.</b> Expect some to do worse from now on.</li>
+<li><b>Wide ranges.</b> The price fell inside the 90% range 88 times in 100, and only 75 times in the worst country.</li>
+<li><b>These are the World Food Programme's countries.</b> Rich countries and Brazil are not here.</li>
+</ul>
+<p class="small soft">Prices: World Food Programme, via the Humanitarian Data Exchange, CC BY 3.0 IGO. World prices: World Bank. Rain and vegetation: FAO ASIS. Consumer prices: FAOSTAT. Map: Natural Earth. Borders do not express an opinion. <a href="world-warnings.md">Method, limits and how to repeat it</a> · <a href="world-warnings-plan.md">Plan written first</a> · <a href="world-warnings-score.md">Score of the forecasts on record</a> · <a href="https://github.com/Tokens4Humanity/pricecast">PriceCast</a></p>
+
+</main>
+<script>
+const D = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const month = m => MONTHS[+m.slice(5) - 1] + " " + m.slice(0, 4);
+const add = (m, k) => { const n = +m.slice(0, 4) * 12 + +m.slice(5) - 1 + k; return Math.floor(n / 12) + "-" + String(n % 12 + 1).padStart(2, "0"); };
+const money = v => v.toLocaleString("en", {maximumSignificantDigits: v >= 1000 ? 6 : 3, maximumFractionDigits: 2});
+const by = Object.fromEntries(D.countries.map(c => [c.id, c]));
+const foodsOf = c => D.foods.filter(f => f.c === c);
+const WORDS = {
+  chance: {works: "Beats the usual rate", worse: "Worse than the usual rate", "not shown": "No proof that it helps", "not tested": "Too little data to test"},
+  middle: {works: "Beats no change", worse: "Worse than no change", "not shown": "No proof that it helps", "not tested": "Too little data to test"},
+  buyer: {works: "Buying ahead on the forecast saves", worse: "Buying ahead on the forecast costs more", "not shown": "No proof that it saves", "not tested": "Too little data to test"},
+};
+const COLOR = {works: "var(--mark)", worse: "var(--worse)", "not shown": "var(--quiet)", "not tested": "var(--none)"};
+let now = {c: "", f: null, r: 0};
+
+function range(r) {
+  const [low, q1, mid, q3, high] = [r[5], r[6], r[7], r[8], r[9]], W = 340;
+  const lo = Math.min(low, r[4]), hi = Math.max(high, r[4]), pad = (hi - lo) * .08 || 1;
+  const x = v => 12 + (v - lo + pad) / (hi - lo + 2 * pad) * (W - 24);
+  const near = Math.abs(x(low) - x(high)) < 90;
+  return `<svg viewBox="0 0 ${W} 76" role="img" aria-label="90% range ${money(low)} to ${money(high)}, middle ${money(mid)}">
+<line x1="${x(r[4])}" x2="${x(r[4])}" y1="16" y2="52" stroke="var(--ink)" stroke-dasharray="3 3"/>
+<text x="${Math.min(Math.max(x(r[4]), 40), W - 40)}" y="11" text-anchor="middle">latest ${money(r[4])}</text>
+<rect x="${x(low)}" y="31" width="${Math.max(x(high) - x(low), 1)}" height="6" rx="3" fill="var(--quiet)"/>
+<rect x="${x(q1)}" y="27" width="${Math.max(x(q3) - x(q1), 1)}" height="14" rx="4" fill="var(--mark)" opacity=".45"/>
+<circle cx="${x(mid)}" cy="34" r="6" fill="var(--mark)" stroke="var(--back)" stroke-width="2"/>
+<text x="${Math.max(x(low), 4)}" y="68" text-anchor="start">${money(low)}</text>
+${near ? "" : `<text x="${Math.min(x(high), W - 4)}" y="68" text-anchor="end">${money(high)}</text>`}</svg>`;
+}
+
+function record(f) {
+  const read = t => t.split(" ").map(v => v === "-" ? null : +v);
+  const said = read(f.said), usual = read(f.usual), jump = read(f.jump), n = said.length, W = 340, H = 130, left = 30, base = 108;
+  const x = i => left + (i + .5) * (W - left - 4) / n, y = v => base - v * .92, wide = Math.max((W - left) / n - 2, 2);
+  const path = a => { let out = "", on = false; a.forEach((v, i) => { if (v === null) { on = false; return; } out += (on ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); on = true; }); return out; };
+  let svg = [0, 50, 100].map(v => `<line x1="${left}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${left - 5}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`).join("");
+  jump.forEach((v, i) => { if (v) svg += `<rect x="${x(i) - wide / 2}" y="${y(v)}" width="${wide}" height="${base - y(v)}" rx="1.5" fill="var(--quiet)"/>`; });
+  svg += `<path d="${path(usual)}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 3"/><path d="${path(said)}" fill="none" stroke="var(--mark)" stroke-width="2"/>`;
+  for (let i = 0; i < n; i++) { const m = add(f.s, i); if (m.endsWith("-01")) svg += `<text x="${x(i)}" y="${H - 5}">${m.slice(0, 4)}</text>`;
+    svg += `<rect class="rec" data-i="${i}" x="${x(i) - (W - left) / n / 2}" y="8" width="${(W - left) / n}" height="${base - 8}" fill="transparent"/>`; }
+  const tell = i => said[i] === null ? month(add(f.s, i)) + ": no price to score" : `${month(add(f.s, i))}: said ${said[i]} in 100, usual ${usual[i]}, and ${jump[i]}% of markets jumped`;
+  return [`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Forecast chance and actual jumps by month">${svg}</svg>
+<div class="legend"><span><i class="line" style="background:var(--mark)"></i>Chance we said</span><span><i class="line" style="background:var(--ink)"></i>Usual rate (dashed)</span><span><i style="background:var(--quiet)"></i>Markets that jumped</span></div>
+<p class="tip soft" id="rectip">Tap a month to read it.</p>`, tell];
+}
+
+function card() {
+  const c = by[now.c], f = now.f, r = f.r[now.r];
+  const trust = f.t ? ["This warning has a record.", `It beat the usual rate for this food and across ${c.name} from 2023 to 2026. ${c.buyer.v === "works" ? `Buying ahead on it saved ${c.buyer.g}% of what buyers there spent on staples.` : "But we could not show that buying ahead on it saves money there."}`]
+    : c.chance.v === "works" ? ["Do not rely on this one.", `The method works in ${c.name}, but it did not beat the usual rate for this food. We show the usual rate.`]
+    : c.chance.v === "not tested" ? ["Not tested.", `${c.name} has too few recent months to score. We show the usual rate.`]
+    : c.chance.v === "worse" ? ["Do not use a forecast here.", `In ${c.name} the method did worse than the usual rate. We show the usual rate.`]
+    : ["Nothing here beat the usual rate.", `In ${c.name} we could not show that the method helps. We show the usual rate and no change in price.`];
+  let html = `<div class="trust"><b>${trust[0]}</b>${esc(trust[1])}</div>`;
+  if (r) {
+    const [market, unit, cur] = r;
+    html += `<h3>${esc(f.f)} in ${esc(market)}, ${month(D.month)}</h3>
+<div class="pair"><div><p class="big">${r[10]}%</p><p>chance of a rise of 10% or more</p></div>
+<div><p class="big soft">${r[11]}%</p><p>is the usual chance for this food in ${esc(c.name)}</p></div></div>
+<p>Rise of 25% or more: ${r[12]}%, usually ${r[13]}%.${r[15] ? "" : ` <span class="soft">The unproven model says ${r[14]}% for a 10% rise.</span>`}</p>
+<h3>Price per ${esc(unit)}, in ${esc(cur)}</h3>${range(r)}
+<p class="small soft">Dot: ${r[16] ? "expected price" : "no change, because no forecast beat it here"}, ${money(r[7])}. Blue bar: 1 in 2 chance. Grey bar: 9 in 10. Latest price is from ${month(r[3])}. Forecast made on ${+D.made.slice(8)} ${month(D.made.slice(0, 7))}.</p>`;
+  } else html += `<p>${c.live ? "This food has" : esc(c.name) + " has"} no recent price, so there is no new forecast. Its past record is below.</p>`;
+  let tell = null;
+  if (f.said) {
+    const [chart, say] = record(f); tell = say;
+    html += `<h3>Its record since 2023</h3>${chart}<p class="small">${f.g > 0 ? `The error of the chance was ${f.g}% lower than with the usual rate` : `The error of the chance was ${Math.abs(f.g)}% higher than with the usual rate`}, over ${f.m} months. ${Math.abs(f.gm) < 1 ? "The expected price missed by about as much as no change." : `The expected price missed by ${Math.abs(f.gm)}% ${f.gm > 0 ? "less" : "more"} than no change.`} ${f.j}% of prices jumped.</p>`;
+  } else html += `<p>This food has no scored forecast since 2023.</p>`;
+  $("card").innerHTML = html;
+  document.querySelectorAll(".rec").forEach(e => { e.onpointerenter = e.onclick = () => $("rectip").textContent = tell(+e.dataset.i); });
+}
+
+function fill() {
+  const list = foodsOf(now.c);
+  const label = f => esc(f.f) + (f.r.length ? "" : " (record only)");
+  $("food").innerHTML = list.map((f, i) => `<option value="${i}">${label(f)}</option>`).join("");
+  now.f = list.find(f => f.t && f.r.length) || list.find(f => f.r.length) || list[0];
+  $("food").value = list.indexOf(now.f); markets();
+}
+function markets() {
+  now.r = 0;
+  $("market").innerHTML = now.f.r.map((r, i) => `<option value="${i}">${esc(r[0])}${now.f.r.some((q, k) => k !== i && q[0] === r[0]) ? ", " + esc(r[1]) : ""}</option>`).join("") || "<option>No recent price</option>";
+  $("market").disabled = !now.f.r.length; card();
+}
+function choose(id) { now.c = id; $("country").value = id; fill(); draw(); tell(id); }
+
+function range2(v) { return v.l === null ? "" : `, likely between ${v.l}% and ${v.h}%`; }
+function tell(id) {
+  const c = by[id], layer = $("layer").value, v = c[layer];
+  let text = `<b>${esc(c.name)}.</b> ${WORDS[layer][v.v]}. `;
+  if (v.g !== null && v.m) text += layer === "buyer" ? `Saving ${v.g}% of the money spent${range2(v)}. A perfect forecast would save ${v.perfect}%.` : `Error ${v.g >= 0 ? v.g + "% lower" : -v.g + "% higher"}${range2(v)}, over ${v.m} months.`;
+  $("tip").innerHTML = text;
+}
+function draw() {
+  const layer = $("layer").value;
+  let svg = `<path d="${D.land}" fill="var(--land)"/>`, dots = "";
+  for (const c of D.countries) {
+    const fill = COLOR[c[layer].v], on = (c[layer].v === "not tested" ? " none" : "") + (c.id === now.c ? " on" : "");
+    if (D.map[c.id]) svg += `<path class="hit${on}" data-id="${c.id}" d="${D.map[c.id]}" fill="${fill}"><title>${esc(c.name)}: ${WORDS[layer][c[layer].v]}</title></path>`;
+    const box = D.map[c.id] ? size(D.map[c.id]) : 0;
+    if (box < 15) dots += `<circle class="hit${on}" data-id="${c.id}" cx="${c.x}" cy="${c.y}" r="6" fill="${fill}"><title>${esc(c.name)}: ${WORDS[layer][c[layer].v]}</title></circle>`;
+  }
+  $("map").innerHTML = `<svg viewBox="0 0 ${D.width} ${D.height}" role="img" aria-label="World map of results. The same results are in the table below." style="overflow:hidden">${svg}${dots}</svg>`;
+  document.querySelectorAll(".map .hit").forEach(e => { e.onclick = () => choose(e.dataset.id); e.onpointerenter = () => tell(e.dataset.id); });
+  const count = v => D.countries.filter(c => c[layer].v === v).length;
+  $("maplegend").innerHTML = ["works", "not shown", "worse", "not tested"].filter(count).map(v => `<span><i${v === "not tested" ? " class=none" : ""} style="background:${COLOR[v]}"></i>${WORDS[layer][v]} (${count(v)})</span>`).join("");
+}
+const sizes = {};
+function size(d) { if (!(d in sizes)) { const n = d.match(/[\d.-]+/g).map(Number), x = n.filter((_, i) => !(i % 2)); sizes[d] = Math.max(...x) - Math.min(...x); } return sizes[d]; }
+
+const ready = D.countries.filter(c => foodsOf(c.id).length).sort((a, b) => a.name.localeCompare(b.name));
+const option = c => `<option value="${c.id}">${esc(c.name)}</option>`;
+$("country").innerHTML = `<optgroup label="With a new forecast">${ready.filter(c => c.live).map(option).join("")}</optgroup><optgroup label="Past record only">${ready.filter(c => !c.live).map(option).join("")}</optgroup>`;
+$("country").onchange = e => choose(e.target.value);
+$("food").onchange = e => { now.f = foodsOf(now.c)[+e.target.value]; markets(); };
+$("market").onchange = e => { now.r = +e.target.value; card(); };
+$("layer").onchange = () => { draw(); tell(now.c); };
+$("lastmonth").textContent = month(D.final["final years"][1]);
+$("table").innerHTML = `<table><thead><tr><th>Country</th><th>Warning of a 10% jump</th><th class="n">Error cut</th><th class="n">90% range</th><th>Expected price</th><th class="n">Error cut</th></tr></thead><tbody>${[...D.countries].sort((a, b) => a.name.localeCompare(b.name)).map(c => `<tr><td>${esc(c.name)}</td>${["chance", "middle"].map(k => `<td>${WORDS[k][c[k].v]}</td><td class="n">${c[k].g === null || !c[k].m ? "" : c[k].g + "%"}</td>${k === "chance" ? `<td class="n">${c[k].l === null ? "" : c[k].l + " to " + c[k].h}</td>` : ""}`).join("")}</tr>`).join("")}</tbody></table>`;
+const lead = D.foods.filter(f => f.t && f.r.length > 2).map(f => { const mean = k => f.r.reduce((a, r) => a + r[k], 0) / f.r.length; return {f, p: mean(10), u: mean(11)}; }).sort((a, b) => (b.p - b.u) - (a.p - a.u)).slice(0, 12);
+$("top").innerHTML = `<table><thead><tr><th>Country</th><th>Food</th><th class="n">Markets</th><th class="n">Chance of 10%</th><th class="n">Usual</th></tr></thead><tbody>${lead.map(({f, p, u}) => `<tr><td>${esc(by[f.c].name)}</td><td><a href="#look" data-go="${D.foods.indexOf(f)}">${esc(f.f)}</a></td><td class="n">${f.r.length}</td><td class="n">${Math.round(p)}%</td><td class="n">${Math.round(u)}%</td></tr>`).join("")}</tbody></table>`;
+document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", () => { const f = D.foods[+a.dataset.go]; choose(f.c); now.f = f; $("food").value = foodsOf(f.c).indexOf(f); markets(); }));
+{
+  const W = 340, H = 236, x = v => 40 + v * 290, y = v => 200 - v * 190;
+  $("honest").innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="max-width:27rem" role="img" aria-label="What we said against what happened. The numbers are in the table below.">${[0, .25, .5, .75, 1].map(v => `<line x1="40" x2="330" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="35" y="${y(v) + 4}" text-anchor="end">${v * 100}%</text><text x="${x(v)}" y="216" text-anchor="middle">${v * 100}%</text>`).join("")}<line x1="${x(0)}" y1="${y(0)}" x2="${x(1)}" y2="${y(1)}" stroke="var(--soft)" stroke-dasharray="3 3"/>${D.calibration.map(b => `<circle cx="${x(b.said)}" cy="${y(b.happened)}" r="5" fill="var(--mark)" stroke="var(--back)" stroke-width="2"><title>Said ${Math.round(100 * b.said)}%, happened ${Math.round(100 * b.happened)}%, ${Math.round(100 * b.share)}% of forecasts</title></circle>`).join("")}<text x="185" y="232" text-anchor="middle">chance we said</text><text x="44" y="12">jumps that came</text></svg>
+<details><summary>The same as a table</summary><div class="wide"><table><thead><tr><th>We said</th><th class="n">Average said</th><th class="n">Happened</th><th class="n">Share of forecasts</th></tr></thead><tbody>${D.calibration.map(b => `<tr><td>${Math.round(100 * b.from)} to ${Math.round(100 * b.to)}%</td><td class="n">${Math.round(100 * b.said)}%</td><td class="n">${Math.round(100 * b.happened)}%</td><td class="n">${Math.round(100 * b.share)}%</td></tr>`).join("")}</tbody></table></div></details>`;
+}
+{
+  const first = (lead.find(e => e.f.r.length >= 10) || lead[0] || {f: foodsOf(ready[0].id)[0]}).f;
+  choose(first.c); now.f = first; $("food").value = foodsOf(first.c).indexOf(first); markets();
+}
+</script>
+</body>
+</html>
