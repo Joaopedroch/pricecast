@@ -26,6 +26,10 @@ The next test is on record below, made on 2026-12-27 from public data through No
 
 The newer v2 model disagrees. It gives no warning for any of the five foods. [Compare both São Paulo forecasts and repeat the v2 test](docs/sao-paulo-v2.md).
 
+## Beyond Brazil
+
+Does a simple method beat "the price will stay the same" elsewhere? In a test on countries the model had never seen, it did in **16 of 40**, lost in 5, and removed only **2.5%** of the average miss. Local crops with a strong season were the most predictable. [Read the test and score 5,958 forecasts for early 2027](docs/world-staples.md).
+
 ## Try it in your city
 
 1. **Choose a basket.** List five staples, their quantities, currency, location and public price sources. Keep the product sizes and units consistent.

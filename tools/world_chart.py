@@ -28,7 +28,7 @@ NAMES = dict(pair.split("=") for pair in (
     "UGA=Uganda|UKR=Ukraine|VNM=Viet Nam|YEM=Yemen|ZAF=South Africa|ZMB=Zambia|ZWE=Zimbabwe").split("|"))
 
 
-def draw(rows, mean, low=-30, high=40):
+def draw(rows, mean, low=-20, high=22):
     rows = sorted(rows, key=lambda r: -float(r["gain"]))
     left, right, top, step, width = 138, 404, 108, 19, 420
     bottom = top + step * len(rows)
@@ -52,7 +52,7 @@ def draw(rows, mean, low=-30, high=40):
         out.append(f'<circle cx="{place + 5}" cy="79" r="5" fill="{COLORS[verdict]}"/>')
         out.append(f'<text x="{place + 15}" y="83.5" fill="#191919">{text}: {count}</text>')
         place += 48 + 7 * len(text)
-    for value in range(low, high + 1, 10):
+    for value in range(-20, high + 1, 10):
         zero = value == 0
         out.append(f'<line x1="{x(value):.1f}" x2="{x(value):.1f}" y1="{top - 6}" y2="{bottom}" '
                    f'stroke="{"#666666" if zero else "#e7e7e7"}" stroke-width="1"/>')
@@ -70,7 +70,7 @@ def draw(rows, mean, low=-30, high=40):
                    f'stroke-width="1"><title>{name}: {value:+.1f}%, {r["verdict"]}</title></circle>')
     out.append(f'<text x="12" y="{bottom + 36}" fill="#191919">Mean of countries: {mean["gain"]:+.1f}% '
                f'({mean["low"]:+.1f} to {mean["high"]:+.1f}).</text>')
-    out.append(f'<text x="12" y="{bottom + 53}" fill="#666666">Lines that leave the frame are cut. Data: WFP, CC BY-IGO.</text>')
+    out.append(f'<text x="12" y="{bottom + 53}" fill="#666666">No line: under 36 months, no verdict. Data: WFP, CC BY-IGO.</text>')
     out.append("</svg>")
     return "\n".join(out) + "\n"
 

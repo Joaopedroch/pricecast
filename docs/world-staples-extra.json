@@ -1,0 +1,123 @@
+{
+ "warnings": {
+  "0.1": {
+   "warnings": 17654,
+   "right": 10859
+  },
+  "0.05": {
+   "warnings": 67864,
+   "right": 34252
+  },
+  "forecasts": 455179,
+  "jumps": 107998
+ },
+ "local, seasonal and moving": {
+  "0": {
+   "gain": -5.4826,
+   "low": -9.2782,
+   "high": -2.7478,
+   "se": 2.0684,
+   "countries": 30,
+   "share of forecasts": 0.2045
+  },
+  "1": {
+   "gain": -0.3851,
+   "low": -2.7103,
+   "high": 1.6387,
+   "se": 1.3171,
+   "countries": 34,
+   "share of forecasts": 0.244
+  },
+  "2": {
+   "gain": 3.4233,
+   "low": 1.4761,
+   "high": 4.9145,
+   "se": 1.0569,
+   "countries": 30,
+   "share of forecasts": 0.2577
+  },
+  "3": {
+   "gain": 8.7927,
+   "low": 6.449,
+   "high": 10.8835,
+   "se": 1.3163,
+   "countries": 30,
+   "share of forecasts": 0.2938
+  }
+ },
+ "periods": {
+  "2012 to 2019": {
+   "gain": 0.5768,
+   "low": -13.2559,
+   "high": 3.3915,
+   "se": 6.7585,
+   "countries": 37,
+   "median": 2.3051,
+   "above zero": 21
+  },
+  "2020 to 2026": {
+   "gain": 3.2221,
+   "low": 1.3237,
+   "high": 4.945,
+   "se": 1.1155,
+   "countries": 33,
+   "median": 2.915,
+   "above zero": 26
+  }
+ },
+ "without": {
+  "usual season": {
+   "gain": 0.5215,
+   "low": -0.9014,
+   "high": 1.7121,
+   "se": 0.8349
+  },
+  "recent moves of the food and of all foods": {
+   "gain": 1.9948,
+   "low": 0.2025,
+   "high": 3.6197,
+   "se": 1.0543
+  },
+  "recent moves of the market itself": {
+   "gain": 1.9301,
+   "low": 0.0681,
+   "high": 3.5943,
+   "se": 1.0778
+  },
+  "distance from other markets and from the past year": {
+   "gain": 2.3912,
+   "low": 0.723,
+   "high": 3.8484,
+   "se": 0.9497
+  },
+  "exchange rate": {
+   "gain": 2.4264,
+   "low": 0.6149,
+   "high": 3.9897,
+   "se": 1.0196
+  }
+ },
+ "wholesale": {
+  "gain": 7.1875,
+  "low": 4.8558,
+  "high": 9.3139,
+  "se": 1.4063,
+  "countries": [
+   "BFA",
+   "BTN",
+   "CHN",
+   "CMR",
+   "ECU",
+   "ETH",
+   "HND",
+   "KEN",
+   "NER",
+   "NGA",
+   "PHL",
+   "SDN",
+   "SLV",
+   "TZA",
+   "UGA"
+  ]
+ }
+}

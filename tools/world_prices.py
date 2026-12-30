@@ -47,10 +47,12 @@ def fetch(folder=FOLDER, first=2005):
         time.sleep(1)
 
 
-def read(folder=FOLDER):
+def read(folder=FOLDER, first=2005):
     """Return one row per price: actual or aggregate prices of staple foods, no forecasts."""
     parts = []
     for path in sorted(folder.glob("[0-9][0-9][0-9][0-9].csv")):
+        if int(path.stem) < first:
+            continue
         rows = pd.read_csv(path, low_memory=False, keep_default_na=False, na_values=[""])
         rows = rows.rename(columns={"countryiso3": "iso3"})
         rows = rows[rows["category"].isin(CATEGORIES) & (rows["priceflag"] != "forecast")]
@@ -61,8 +63,8 @@ def read(folder=FOLDER):
     return pd.concat(parts, ignore_index=True)
 
 
-def choose(rows):
-    """Keep long series, one price type per country, and drop national averages of listed markets."""
+def choose(rows, kinds=("Retail", "Wholesale")):
+    """Keep long series, the first of `kinds` a country has, and drop national averages of listed markets."""
     size = rows.groupby(KEYS)["month"].transform("nunique")
     rows = rows[size >= MIN_MONTHS]
     national = rows["market"].str.contains("national average", case=False)
@@ -71,7 +73,7 @@ def choose(rows):
     count = rows.drop_duplicates(KEYS).groupby(["iso3", "pricetype"]).size()
     kept = []
     for iso3 in sorted(rows["iso3"].unique()):
-        for kind in ("Retail", "Wholesale"):
+        for kind in kinds:
             if count.get((iso3, kind), 0) >= MIN_SERIES:
                 kept.append(rows[(rows["iso3"] == iso3) & (rows["pricetype"] == kind)])
                 break
@@ -147,9 +149,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("command", choices=["fetch", "build"])
     parser.add_argument("--folder", type=Path, default=FOLDER)
+    parser.add_argument("--first", type=int, default=2005, help="first year to save")
     args = parser.parse_args(argv)
     if args.command == "fetch":
-        fetch(args.folder)
+        fetch(args.folder, args.first)
         return
     series, months, x, _, changes = build(args.folder)
     print(f"{series['iso3'].nunique()} countries, {len(series)} series, {months[0]} to {months[-1]}")

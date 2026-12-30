@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import world_chart as chart
 import world_prices as prices
 import world_staples as tool
 
@@ -135,6 +136,13 @@ class Score(unittest.TestCase):
             "Maize flour": False, "Oil (groundnut)": False, "Rice": False, "Beans (niebe)": True,
         }.items():
             self.assertEqual(tool.is_local(name), answer, name)
+
+    def test_chart_shows_every_country(self):
+        row = {"iso3": "NER", "gain": "5", "low": "1", "high": "9", "verdict": "beats"}
+        other = {"iso3": "BTN", "gain": "-3", "low": "", "high": "", "verdict": "too short"}
+        image = chart.draw([other, row], {"gain": 1.0, "low": 0.5, "high": 1.5})
+        self.assertLess(image.index(">Niger<"), image.index(">Bhutan<"))
+        self.assertIn("beats: 1", image)
 
 
 if __name__ == "__main__":

@@ -3,6 +3,7 @@
 split     list the development and test countries
 develop   choose the method on the development half and save it
 test      score the saved method on the test half
+explore   extra looks chosen after the test
 forecast  write the dated forecasts and the prices they start from
 known     turn newer price files into the prices file that score_forecasts.py reads
 
@@ -19,7 +20,8 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from world_prices import FOLDER, median_rows, read, steps  # noqa: E402
+from world_prices import FOLDER, choose, median_rows, read, steps  # noqa: E402
+from world_prices import table as table_of  # noqa: E402
 
 SEED = 20261230
 AHEAD = 3
@@ -506,6 +508,64 @@ def test(data, choice, countries, train_countries, cross=False):
     return out, by_country
 
 
+GROUPS = {
+    "usual season": ["season", "season_still"],
+    "recent moves of the food and of all foods": ["food_1", "food_3", "all_3", "all_12"],
+    "recent moves of the market itself": ["own_1", "own_3", "own_12", "own_3_still"],
+    "distance from other markets and from the past year": ["gap", "level"],
+    "exchange rate": ["rate_3"],
+}
+
+
+def explore(data, choice, countries, wholesale):
+    """Extra looks at the test half, chosen after its result was known."""
+    series, months = data[0], data[1]
+    train, rows = collect(data, choice["develop"]), collect(data, countries)
+    guesses, _ = frozen_guesses(choice, train, rows, months)
+    keep = scored(rows, months)
+    loss = losses(rows, guesses)
+    out = {}
+    move, guess = np.exp(rows["y"][keep]) - 1, np.exp(guesses["pooled"][keep]) - 1
+    jump = move >= 0.0999999
+    out["warnings"] = {
+        str(cut): {"warnings": int((guess >= cut).sum()), "right": int((jump & (guess >= cut)).sum())}
+        for cut in (0.10, 0.05)}
+    out["warnings"].update(forecasts=int(len(jump)), jumps=int(jump.sum()))
+    cuts, local = choice["cuts"], series["commodity"].map(is_local).to_numpy()[rows["i"]]
+    count = (local.astype(int) + (rows["swing"] > cuts["swing"]) + (rows["still"] <= cuts["still"]))
+    known = keep & np.isfinite(rows["swing"]) & np.isfinite(rows["still"])
+    out["local, seasonal and moving"] = {}
+    for n in range(4):
+        t = monthly(rows, loss, known & (count == n))
+        ok = np.isfinite(t["today"]).sum(axis=1) >= 24
+        out["local, seasonal and moving"][str(n)] = {
+            **world(t["today"][ok], t["pooled"][ok]), "countries": int(ok.sum()),
+            "share of forecasts": float((count[known] == n).mean())}
+    out["periods"] = {}
+    for name, side in {"2012 to 2019": rows["t"] < months.index("2020-01"),
+                       "2020 to 2026": rows["t"] >= months.index("2020-01")}.items():
+        t = monthly(rows, loss, keep & side)
+        ok = np.isfinite(t["today"]).sum(axis=1) >= 24
+        each = gain(t["today"][ok], t["pooled"][ok])
+        out["periods"][name] = {**world(t["today"][ok], t["pooled"][ok]), "countries": int(ok.sum()),
+                                "median": float(np.median(each)), "above zero": int((each > 0).sum())}
+    out["without"] = {}
+    for name, names in GROUPS.items():
+        a, b = ({**r, **{n: np.zeros(len(r["t"])) for n in names}} for r in (train, rows))
+        guess, _ = pooled(a, b, months, choice["absolute"])
+        t = monthly(rows, losses(rows, {"today": guesses["today"], "less": guess}), keep)
+        out["without"][name] = world(t["today"], t["less"])
+    names = [c for c in countries if (wholesale[0]["iso3"] == c).any()]
+    rows = collect(wholesale, names)
+    z = months.index(FIRST)
+    names = [c for n, c in enumerate(names) if len(np.unique(rows["t"][(rows["c"] == n) & (rows["t"] >= z)])) >= 24]
+    rows = collect(wholesale, names)
+    guesses, _ = frozen_guesses(choice, train, rows, months)
+    t = monthly(rows, losses(rows, guesses), scored(rows, months))
+    out["wholesale"] = {**world(t["today"], t["pooled"]), "countries": names}
+    return out
+
+
 def label(row):
     return (f"{row.iso3} | {row.market} | {row.commodity} | {row.unit} | {row.currency}"
             f" | {row.pricetype} | {row.market_id}-{row.commodity_id}")
@@ -566,6 +626,7 @@ FORECAST = Path("forecasts/world-2027/forecasts.csv")
 KNOWN = Path("forecasts/world-2027/known-prices.csv")
 TARGETS = ["2027-01", "2027-02", "2027-03"]
 CHOICE, RESULT = Path("docs/world-staples-method.json"), Path("docs/world-staples-results.json")
+EXTRA = Path("docs/world-staples-extra.json")
 TABLE = Path("docs/world-staples-countries.csv")
 
 
@@ -580,7 +641,7 @@ def save(path, value):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("command", choices=["split", "develop", "test", "forecast", "known"])
+    parser.add_argument("command", choices=["split", "develop", "test", "explore", "forecast", "known"])
     parser.add_argument("--folder", type=Path, default=FOLDER)
     parser.add_argument("--day", help="date to write in the file, such as 2026-12-30")
     parser.add_argument("--output", type=Path, default=Path("prices/world-2027.csv"))
@@ -589,7 +650,7 @@ def main(argv=None):
         parser.error("give the date with --day, such as 2026-12-30")
     if args.command == "known":
         base = pd.read_csv(KNOWN, dtype=str, keep_default_na=False)
-        table = outcomes(read(args.folder), set(base["product"]), base, TARGETS, args.day)
+        table = outcomes(read(args.folder, int(TARGETS[0][:4])), set(base["product"]), base, TARGETS, args.day)
         table.to_csv(args.output, index=False, lineterminator="\n")
         print(f"{args.output}: {len(table) - len(base)} new prices for {', '.join(TARGETS)}")
         return
@@ -608,6 +669,10 @@ def main(argv=None):
         save(RESULT, result)
         by_country.round(2).to_csv(TABLE, index=False, lineterminator="\n")
         print(RESULT.read_text())
+    elif args.command == "explore":
+        rows = choose(read(args.folder), ("Wholesale",))
+        save(EXTRA, explore(data, json.loads(CHOICE.read_text()), second, table_of(rows)))
+        print(EXTRA.read_text())
     else:
         choice = json.loads(CHOICE.read_text())
         rows, known = forecast(data, choice, sorted(first + second), TARGETS, "2026-09")
