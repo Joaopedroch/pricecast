@@ -107,6 +107,13 @@ class History(Folder):
             repo.edit(replay.TARGET, "11.00", "12.50")
             self.assertEqual(board.main(["--repo", str(repo.folder), "check"]), 1)
 
+    def test_known_prices_are_not_counted_as_forecasts(self):
+        rows = "product,price\nRice,5.00\nBeans,7.00\n"
+        repo = self.repo({replay.TARGET: replay.FILE, "world-2027/known-prices.csv": rows})
+        with mock.patch("builtins.print") as said:
+            self.assertEqual(board.main(["--repo", str(repo.folder), "check"]), 0)
+        self.assertIn(" and 2 known prices kept beside them checked", said.call_args[0][0])
+
     def test_files_with_a_different_format_are_still_guarded(self):
         text = "made,state,expected,low\n2026-12-30,MS,0.80,-0.71\n"
         repo = self.repo({"tax.csv": text})
