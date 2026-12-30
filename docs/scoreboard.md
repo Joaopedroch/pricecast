@@ -128,7 +128,7 @@ Changes are measured from the last price known on the day of the forecast. In th
 No. Every committed row still has its first values.
 
 <details>
-<summary>The record: 18 files</summary>
+<summary>The record: 67 files</summary>
 
 | File | Rows | First commit | Committed | Joined | State |
 | --- | ---: | --- | --- | --- | --- |
@@ -150,5 +150,108 @@ No. Every committed row still has its first values.
 | [forecasts/sao-paulo-2027-02-v2.csv](../forecasts/sao-paulo-2027-02-v2.csv) | 5 | f16eb1f | 2026-12-29 | 2026-12-29 | 5 unchanged |
 | [forecasts/sao-paulo-2027-02.csv](../forecasts/sao-paulo-2027-02.csv) | 5 | 6b21eee | 2026-12-29 | 2026-12-29 | 5 unchanged |
 | [forecasts/vitoria-2027-02.csv](../forecasts/vitoria-2027-02.csv) | 6 | 7ef66c0 | 2026-12-29 | 2026-12-29 | 6 unchanged |
+| [forecasts/world-2027-03/afg.csv](../forecasts/world-2027-03/afg.csv) | 270 | 68d334c | 2026-12-30 | 2026-12-30 | 270 unchanged |
+| [forecasts/world-2027-03/arm.csv](../forecasts/world-2027-03/arm.csv) | 121 | 68d334c | 2026-12-30 | 2026-12-30 | 121 unchanged |
+| [forecasts/world-2027-03/bdi.csv](../forecasts/world-2027-03/bdi.csv) | 433 | 68d334c | 2026-12-30 | 2026-12-30 | 433 unchanged |
+| [forecasts/world-2027-03/ben.csv](../forecasts/world-2027-03/ben.csv) | 994 | 68d334c | 2026-12-30 | 2026-12-30 | 994 unchanged |
+| [forecasts/world-2027-03/bfa.csv](../forecasts/world-2027-03/bfa.csv) | 369 | 68d334c | 2026-12-30 | 2026-12-30 | 369 unchanged |
+| [forecasts/world-2027-03/bgd.csv](../forecasts/world-2027-03/bgd.csv) | 113 | 68d334c | 2026-12-30 | 2026-12-30 | 113 unchanged |
+| [forecasts/world-2027-03/bol.csv](../forecasts/world-2027-03/bol.csv) | 50 | 68d334c | 2026-12-30 | 2026-12-30 | 50 unchanged |
+| [forecasts/world-2027-03/caf.csv](../forecasts/world-2027-03/caf.csv) | 198 | 68d334c | 2026-12-30 | 2026-12-30 | 198 unchanged |
+| [forecasts/world-2027-03/civ.csv](../forecasts/world-2027-03/civ.csv) | 25 | 68d334c | 2026-12-30 | 2026-12-30 | 25 unchanged |
+| [forecasts/world-2027-03/cmr.csv](../forecasts/world-2027-03/cmr.csv) | 28 | 68d334c | 2026-12-30 | 2026-12-30 | 28 unchanged |
+| [forecasts/world-2027-03/cod.csv](../forecasts/world-2027-03/cod.csv) | 77 | 68d334c | 2026-12-30 | 2026-12-30 | 77 unchanged |
+| [forecasts/world-2027-03/cog.csv](../forecasts/world-2027-03/cog.csv) | 12 | 68d334c | 2026-12-30 | 2026-12-30 | 12 unchanged |
+| [forecasts/world-2027-03/dji.csv](../forecasts/world-2027-03/dji.csv) | 20 | 68d334c | 2026-12-30 | 2026-12-30 | 20 unchanged |
+| [forecasts/world-2027-03/egy.csv](../forecasts/world-2027-03/egy.csv) | 5 | 68d334c | 2026-12-30 | 2026-12-30 | 5 unchanged |
+| [forecasts/world-2027-03/eth.csv](../forecasts/world-2027-03/eth.csv) | 173 | 68d334c | 2026-12-30 | 2026-12-30 | 173 unchanged |
+| [forecasts/world-2027-03/gin.csv](../forecasts/world-2027-03/gin.csv) | 132 | 68d334c | 2026-12-30 | 2026-12-30 | 132 unchanged |
+| [forecasts/world-2027-03/gmb.csv](../forecasts/world-2027-03/gmb.csv) | 496 | 68d334c | 2026-12-30 | 2026-12-30 | 496 unchanged |
+| [forecasts/world-2027-03/idn.csv](../forecasts/world-2027-03/idn.csv) | 389 | 68d334c | 2026-12-30 | 2026-12-30 | 389 unchanged |
+| [forecasts/world-2027-03/irq.csv](../forecasts/world-2027-03/irq.csv) | 180 | 68d334c | 2026-12-30 | 2026-12-30 | 180 unchanged |
+| [forecasts/world-2027-03/jor.csv](../forecasts/world-2027-03/jor.csv) | 132 | 68d334c | 2026-12-30 | 2026-12-30 | 132 unchanged |
+| [forecasts/world-2027-03/kgz.csv](../forecasts/world-2027-03/kgz.csv) | 216 | 68d334c | 2026-12-30 | 2026-12-30 | 216 unchanged |
+| [forecasts/world-2027-03/khm.csv](../forecasts/world-2027-03/khm.csv) | 18 | 68d334c | 2026-12-30 | 2026-12-30 | 18 unchanged |
+| [forecasts/world-2027-03/lbn.csv](../forecasts/world-2027-03/lbn.csv) | 49 | 68d334c | 2026-12-30 | 2026-12-30 | 49 unchanged |
+| [forecasts/world-2027-03/lby.csv](../forecasts/world-2027-03/lby.csv) | 189 | 68d334c | 2026-12-30 | 2026-12-30 | 189 unchanged |
+| [forecasts/world-2027-03/lso.csv](../forecasts/world-2027-03/lso.csv) | 60 | 68d334c | 2026-12-30 | 2026-12-30 | 60 unchanged |
+| [forecasts/world-2027-03/mli.csv](../forecasts/world-2027-03/mli.csv) | 311 | 68d334c | 2026-12-30 | 2026-12-30 | 311 unchanged |
+| [forecasts/world-2027-03/mmr.csv](../forecasts/world-2027-03/mmr.csv) | 64 | 68d334c | 2026-12-30 | 2026-12-30 | 64 unchanged |
+| [forecasts/world-2027-03/mrt.csv](../forecasts/world-2027-03/mrt.csv) | 35 | 68d334c | 2026-12-30 | 2026-12-30 | 35 unchanged |
+| [forecasts/world-2027-03/mwi.csv](../forecasts/world-2027-03/mwi.csv) | 150 | 68d334c | 2026-12-30 | 2026-12-30 | 150 unchanged |
+| [forecasts/world-2027-03/ner.csv](../forecasts/world-2027-03/ner.csv) | 264 | 68d334c | 2026-12-30 | 2026-12-30 | 264 unchanged |
+| [forecasts/world-2027-03/nga.csv](../forecasts/world-2027-03/nga.csv) | 104 | 68d334c | 2026-12-30 | 2026-12-30 | 104 unchanged |
+| [forecasts/world-2027-03/npl.csv](../forecasts/world-2027-03/npl.csv) | 235 | 68d334c | 2026-12-30 | 2026-12-30 | 235 unchanged |
+| [forecasts/world-2027-03/pak.csv](../forecasts/world-2027-03/pak.csv) | 45 | 68d334c | 2026-12-30 | 2026-12-30 | 45 unchanged |
+| [forecasts/world-2027-03/phl.csv](../forecasts/world-2027-03/phl.csv) | 470 | 68d334c | 2026-12-30 | 2026-12-30 | 470 unchanged |
+| [forecasts/world-2027-03/sdn.csv](../forecasts/world-2027-03/sdn.csv) | 41 | 68d334c | 2026-12-30 | 2026-12-30 | 41 unchanged |
+| [forecasts/world-2027-03/sen.csv](../forecasts/world-2027-03/sen.csv) | 167 | 68d334c | 2026-12-30 | 2026-12-30 | 167 unchanged |
+| [forecasts/world-2027-03/sle.csv](../forecasts/world-2027-03/sle.csv) | 107 | 68d334c | 2026-12-30 | 2026-12-30 | 107 unchanged |
+| [forecasts/world-2027-03/slv.csv](../forecasts/world-2027-03/slv.csv) | 5 | 68d334c | 2026-12-30 | 2026-12-30 | 5 unchanged |
+| [forecasts/world-2027-03/ssd.csv](../forecasts/world-2027-03/ssd.csv) | 103 | 68d334c | 2026-12-30 | 2026-12-30 | 103 unchanged |
+| [forecasts/world-2027-03/swz.csv](../forecasts/world-2027-03/swz.csv) | 24 | 68d334c | 2026-12-30 | 2026-12-30 | 24 unchanged |
+| [forecasts/world-2027-03/tcd.csv](../forecasts/world-2027-03/tcd.csv) | 138 | 68d334c | 2026-12-30 | 2026-12-30 | 138 unchanged |
+| [forecasts/world-2027-03/tgo.csv](../forecasts/world-2027-03/tgo.csv) | 196 | 68d334c | 2026-12-30 | 2026-12-30 | 196 unchanged |
+| [forecasts/world-2027-03/tjk.csv](../forecasts/world-2027-03/tjk.csv) | 87 | 68d334c | 2026-12-30 | 2026-12-30 | 87 unchanged |
+| [forecasts/world-2027-03/tls.csv](../forecasts/world-2027-03/tls.csv) | 12 | 68d334c | 2026-12-30 | 2026-12-30 | 12 unchanged |
+| [forecasts/world-2027-03/uga.csv](../forecasts/world-2027-03/uga.csv) | 114 | 68d334c | 2026-12-30 | 2026-12-30 | 114 unchanged |
+| [forecasts/world-2027-03/ukr.csv](../forecasts/world-2027-03/ukr.csv) | 275 | 68d334c | 2026-12-30 | 2026-12-30 | 275 unchanged |
+| [forecasts/world-2027-03/yem.csv](../forecasts/world-2027-03/yem.csv) | 91 | 68d334c | 2026-12-30 | 2026-12-30 | 91 unchanged |
+| [forecasts/world-2027/forecasts.csv](../forecasts/world-2027/forecasts.csv) | 5958 | b8a1d47 | 2026-12-30 | 2026-12-30 | 5958 unchanged |
+| [forecasts/world-2027/known-prices.csv](../forecasts/world-2027/known-prices.csv) | 7524 | b8a1d47 | 2026-12-30 | 2026-12-30 | 7524 unchanged |
 
 </details>
+
+## Not counted
+
+| File | Forecasts | Why |
+| --- | --- | --- |
+| [forecasts/world-2027-03/afg.csv](../forecasts/world-2027-03/afg.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/arm.csv](../forecasts/world-2027-03/arm.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/bdi.csv](../forecasts/world-2027-03/bdi.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/ben.csv](../forecasts/world-2027-03/ben.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/bfa.csv](../forecasts/world-2027-03/bfa.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/bgd.csv](../forecasts/world-2027-03/bgd.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/bol.csv](../forecasts/world-2027-03/bol.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/caf.csv](../forecasts/world-2027-03/caf.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/civ.csv](../forecasts/world-2027-03/civ.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/cmr.csv](../forecasts/world-2027-03/cmr.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/cod.csv](../forecasts/world-2027-03/cod.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/cog.csv](../forecasts/world-2027-03/cog.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/dji.csv](../forecasts/world-2027-03/dji.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/egy.csv](../forecasts/world-2027-03/egy.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/eth.csv](../forecasts/world-2027-03/eth.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/gin.csv](../forecasts/world-2027-03/gin.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/gmb.csv](../forecasts/world-2027-03/gmb.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/idn.csv](../forecasts/world-2027-03/idn.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/irq.csv](../forecasts/world-2027-03/irq.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/jor.csv](../forecasts/world-2027-03/jor.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/kgz.csv](../forecasts/world-2027-03/kgz.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/khm.csv](../forecasts/world-2027-03/khm.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/lbn.csv](../forecasts/world-2027-03/lbn.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/lby.csv](../forecasts/world-2027-03/lby.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/lso.csv](../forecasts/world-2027-03/lso.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/mli.csv](../forecasts/world-2027-03/mli.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/mmr.csv](../forecasts/world-2027-03/mmr.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/mrt.csv](../forecasts/world-2027-03/mrt.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/mwi.csv](../forecasts/world-2027-03/mwi.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/ner.csv](../forecasts/world-2027-03/ner.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/nga.csv](../forecasts/world-2027-03/nga.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/npl.csv](../forecasts/world-2027-03/npl.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/pak.csv](../forecasts/world-2027-03/pak.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/phl.csv](../forecasts/world-2027-03/phl.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/sdn.csv](../forecasts/world-2027-03/sdn.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/sen.csv](../forecasts/world-2027-03/sen.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/sle.csv](../forecasts/world-2027-03/sle.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/slv.csv](../forecasts/world-2027-03/slv.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/ssd.csv](../forecasts/world-2027-03/ssd.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/swz.csv](../forecasts/world-2027-03/swz.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/tcd.csv](../forecasts/world-2027-03/tcd.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/tgo.csv](../forecasts/world-2027-03/tgo.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/tjk.csv](../forecasts/world-2027-03/tjk.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/tls.csv](../forecasts/world-2027-03/tls.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/uga.csv](../forecasts/world-2027-03/uga.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/ukr.csv](../forecasts/world-2027-03/ukr.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027-03/yem.csv](../forecasts/world-2027-03/yem.csv) | All | another format, scored by tools/world\_forecast.py |
+| [forecasts/world-2027/forecasts.csv](../forecasts/world-2027/forecasts.csv) | All | another format, scored by tools/score\_forecasts.py |
+| [forecasts/world-2027/known-prices.csv](../forecasts/world-2027/known-prices.csv) | All | no rule in tools/scoreboard\_sources.csv says where its prices are |
