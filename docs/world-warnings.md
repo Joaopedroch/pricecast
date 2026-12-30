@@ -97,13 +97,14 @@ The saving passes our test in 25 countries. It is largest in the Central African
 
 ## Forecasts on record
 
-[`forecasts/world-2027-03/`](../forecasts/world-2027-03) holds 7,787 forecasts for March 2027 in 47 countries, made on 2026-12-30. Each line has the middle price, both ranges, both chances and the usual rates. `chance_from` and `price_from` say whether the number comes from the model or from the plain guess. `model_price` and `model_prob_10pct` keep the model's own answer, so we can also check the places that did not pass. Of the 994 lines with `warning` set to `yes`, 152 are only a high usual rate in South Sudan, Sudan and Sierra Leone.
+[`forecasts/world-2027-03/`](../forecasts/world-2027-03) holds 7,787 forecasts for March 2027 in 47 countries, made on 2026-12-30. Each line has the middle price, both ranges, both chances and the usual rates. `chance_from` and `price_from` say whether the number comes from the model or from the plain guess. `model_price` and `model_prob_10pct` keep the model's own answer, so we can also check the places that did not pass. Of the 994 lines with `warning` set to `yes`, 152 are only a high usual rate, most of them in South Sudan and Sudan. Do not read them as warnings from the model.
 
 [The score page](world-warnings-score.md) holds the rule, written before any of these prices existed: which version of a price counts, when a month closes (1 July 2027 for March 2027), and what counts as success. It scores the lines from the model and the lines from the usual rate apart.
 
 From about May 2027, a first result can be filled in with:
 
 ```sh
+rm -f prices/world/2026.csv prices/world/2027.csv   # fetch keeps files it already has
 python tools/world_prices.py fetch && python tools/world_prices.py build
 python tools/world_forecast.py score
 ```
@@ -139,7 +140,7 @@ The sources change every week, so a later download gives slightly different numb
 - **A rise is measured from the latest published price,** which is up to three months old, not from today's shelf. See the table at the top for how much this matters.
 - **Usual rates look at the whole past.** Where inflation has just taken off, as in Bolivia, the usual rate is too low and part of the gap is general inflation.
 - **Prices come from places where the World Food Programme works.** Rich countries are almost absent, and Brazil is not here.
-- **We did not test what a warning does to a market.** If many buyers act on it, they can push prices up themselves. Large buyers should spread their orders and speak with local traders first.
+- **We did not test what a warning does to a market.** If many buyers act on it, they can push prices up themselves. Large buyers should follow their own market assessment before they act.
 
 ## Related tests here
 
