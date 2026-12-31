@@ -28,6 +28,8 @@ The next test is on record below, made on 2026-12-27 from public data through No
 
 The newer v2 model disagrees. It gives no warning for any of the five foods. [Compare both São Paulo forecasts and repeat the v2 test](docs/sao-paulo-v2.md).
 
+[Which city sees a grocery price spike first?](docs/city-routes.md) Among 16 Brazilian capitals, none stood out as an early warning for another. Together they helped, but mostly after the price had jumped in one of them.
+
 [How much of a state sales tax increase reaches grocery prices?](docs/icms-pass-through.md) A study of 16 areas failed a check designed to rule out other explanations. The team recorded a forecast for Campo Grande to test the idea in 2027.
 
 [How much of Brazil’s 2022 gasoline tax cut reached the pump?](docs/fuel-tax-pass-through.md) Across 27 states, larger cuts went with larger price drops. The size of the effect depends on how the study accounts for starting prices.

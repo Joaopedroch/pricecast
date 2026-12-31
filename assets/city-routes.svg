@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="526" viewBox="0 0 420 526" role="img" font-size="14" font-family="system-ui, sans-serif" fill="#191919"><title>Price jumps caught a month ahead, with only the city's own prices and with the average of the other 15 capitals. No capital had jumped yet: 9 and 12 of 97. Another capital had jumped, not this one: 25 and 62 of 108. This capital had already jumped: 57 and 72 of 90.</title><rect width="420" height="526" fill="#ffffff"/>
+<text x="16" y="28" font-size="18" font-weight="600">Other capitals help</text>
+<text x="16" y="51" font-size="18" font-weight="600">after the first one jumps</text>
+<text x="16" y="76" fill="#666666">Price jumps of 10% or more caught a month ahead.</text>
+<text x="16" y="95" fill="#666666">16 capitals, 5 foods, 2015 to November 2026.</text>
+<rect x="16" y="110" width="12" height="12" rx="3" fill="#8c8c8c"/><text x="34" y="121">Only the city’s own prices</text>
+<rect x="16" y="132" width="12" height="12" rx="3" fill="#257de0"/><text x="34" y="143">With the average of the other 15 capitals</text>
+<text x="16" y="180" font-weight="600">No capital had jumped yet</text>
+<rect x="16" y="192" width="296" height="16" rx="4" fill="#efeeea"/>
+<path d="M16 192h23.5a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-23.5z" fill="#8c8c8c"/>
+<text x="322" y="205" font-weight="600">9 of 97</text>
+<rect x="16" y="216" width="296" height="16" rx="4" fill="#efeeea"/>
+<path d="M16 216h32.6a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-32.6z" fill="#257de0"/>
+<text x="322" y="229" font-weight="600">12 of 97</text>
+<text x="16" y="280" font-weight="600">Another capital had jumped, not this one</text>
+<rect x="16" y="292" width="296" height="16" rx="4" fill="#efeeea"/>
+<path d="M16 292h64.5a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-64.5z" fill="#8c8c8c"/>
+<text x="322" y="305" font-weight="600">25 of 108</text>
+<rect x="16" y="316" width="296" height="16" rx="4" fill="#efeeea"/>
+<path d="M16 316h165.9a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-165.9z" fill="#257de0"/>
+<text x="322" y="329" font-weight="600">62 of 108</text>
+<text x="16" y="380" font-weight="600">This capital had already jumped</text>
+<rect x="16" y="392" width="296" height="16" rx="4" fill="#efeeea"/>
+<path d="M16 392h183.5a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-183.5z" fill="#8c8c8c"/>
+<text x="322" y="405" font-weight="600">57 of 90</text>
+<rect x="16" y="416" width="296" height="16" rx="4" fill="#efeeea"/>
+<path d="M16 416h232.8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-232.8z" fill="#257de0"/>
+<text x="322" y="429" font-weight="600">72 of 90</text>
+<text x="16" y="478" fill="#666666">“Yet” counts from the start of the same price shock.</text>
+<text x="16" y="497" fill="#666666">Both give a false alarm in 5% of the months</text>
+<text x="16" y="516" fill="#666666">without a jump: 555 each.</text>
+</svg>
