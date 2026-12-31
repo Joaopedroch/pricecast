@@ -6,7 +6,7 @@
 
 Does weather in Brazil's growing regions improve a price forecast that already uses past prices, farm prices and the season?
 
-The rules and features were written down before the tests ran. Claude Opus 5.6 repeated every test on 30 December 2026, checked the comparisons and wrote this page. The model used for the original scripts was not recorded.
+The rules and features were written down before the tests ran. Claude Opus 5.6 repeated every test on 30 December 2026, checked the comparisons and wrote this page. The model used for the original scripts was not recorded. Claude Sonnet 5.6 later wrote [the script](weather_test.py) that repeats the tests.
 
 ## Experiments
 
@@ -30,17 +30,31 @@ Weather did not clearly improve warnings of large price jumps either. No range f
 
 From December 2025 to November 2026, broad weather cut the miss on the five fresh foods from 10.27% to 8.96%. It was better in 10 of 12 months. Most of the gain came from potato and tomato.
 
-We do not count this as a finding. The same model lost to prices alone in 8 of the 11 earlier years, counted from December to November. One good year out of many comparisons can be luck. It is a reason to keep watching.
+We do not count this as a finding. The same model lost to prices alone in 8 of the 11 earlier years, counted from December to November, so the first year, 2015, has 11 months. [See every year](yearly-fresh-foods.csv). One good year out of many comparisons can be luck. It is a reason to keep watching.
 
 ### Why it may have failed
 
 These are explanations that fit the results. We did not test them separately.
 
-- **There are few harvests to learn from.** Most of these crops have about one main harvest a year. For the staples 6 months ahead, 7 of 9 crop calendar features changed direction between 2007 to 2014 and 2015 to 2025. A dry coffee flowering season went with lower prices in the first period and higher prices in the second.
+- **There are few harvests to learn from.** Most of these crops have about one main harvest a year. For the staples 6 months ahead, 7 of 9 crop calendar features changed direction between 2007 to 2014 and 2015 to 2025. A dry coffee flowering season went with lower prices in the first period and higher prices in the second. [See each correlation](crop-calendar-signs.csv). Some are close to zero, and coffee frost could not be measured.
 - **The weather grid is coarse.** NASA POWER gives one value for an area about 50 km wide. It never fell to 3 °C at our two Minas Gerais coffee points, not even in the July 2021 frost. The lowest value was 3.05 °C, so the frost feature was always zero.
 - **Prices may already include the weather.** Farm and shop prices can react before a three-month forecast is made.
 
 ## How to repeat it
+
+[weather_test.py](weather_test.py) writes the three tables in this folder. It does not repeat the jump warnings. Run these commands from the repository root:
+
+```sh
+pip install -r requirements-v2.txt
+python tools/dieese_forecast.py fetch sao-paulo --through 2026-11
+# Download the monthly prices file from the World Bank (link below) and
+# save it as prices/dieese-v2/worldbank-pink-sheet-2026-12.xlsx
+python docs/experiments/weather/weather_test.py fetch
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python docs/experiments/weather/weather_test.py
+git diff --stat docs/experiments/weather
+```
+
+The first `fetch` saves the Brazilian prices and exchange rates, not the World Bank file, which is on its [commodity markets page](https://www.worldbank.org/en/research/commodity-markets). Use Python 3.12, scikit-learn 1.10.0 and pandas 3.1.2 to compare numbers. The second `fetch` saves weather, vegetation and El Niño files. No raw data is stored in this repository. The vegetation download is slow. The tests took about 5 minutes on 8 cores. No output from `git diff` means you got the same numbers. Sources can be revised. On later downloads on 30 and 31 December 2026, four farm price rows that use vegetation moved by up to 0.06 points. The other rows and the two other tables did not change.
 
 **Sources**
 
@@ -69,7 +83,7 @@ These are explanations that fit the results. We did not test them separately.
 
 **Price model.** Own price changes over one and three months, distance from the five-year average, season, and farm or wholesale prices. The forecast averages a ridge regression per food, a random forest and boosted trees. It is refitted every month using only outcomes known by then. For staples in shops, the inputs are those of the [v2 model](../../brazil-capitals-v2.md).
 
-**Versions.** Python 3.12.13, scikit-learn 1.10.0, pandas 3.1.2 and NumPy 2.6.0. The ranges resample blocks of 6, 9 or 12 months for forecasts 3, 6 or 12 months ahead. The latest year has only 12 months, so its ranges resample single months and are a rough guide.
+**Versions.** Python 3.12.13, scikit-learn 1.10.0, pandas 3.1.2 and NumPy 2.6.0. The ranges resample blocks of 6, 9 or 12 months for forecasts 3, 6 or 12 months ahead, 20,000 times. Blocks wrap from the last month to the first. The latest year has only 12 months, so its ranges resample single months and are a rough guide.
 
 ## Recommendation
 
@@ -87,4 +101,7 @@ These results would justify another look:
 - Satellite vegetation covers 7 of the 18 points, because the download service was too slow for the rest. Tomato had no vegetation data for its own regions. Treat that test as incomplete.
 - Missing weather features removed 59 tomato forecasts from the crop calendar test, and forecasts made in July for potato, milk and rice from the broad test. An earlier draft averaged the two models over different forecasts. This page uses only forecasts that both models made.
 - Today's published weather and price files may include later corrections, so this is not exactly what a forecaster would have seen.
-- The scripts are not part of this record. The tables above list the inputs needed to rebuild the main test.
+- The script does not repeat the jump warnings, so this record cannot be used to check them.
+- Some features use data published after the forecast date. A vegetation reading is filed under the month its 16-day window starts, so it can reach into the next month. The El Niño values are today's version, and NOAA measures past years against averages that include later years. Both would be expected to favor the weather models, but we did not measure by how much.
+- The two models do not always train on the same months, because a month with a missing weather feature is dropped only from the weather model. Adding `--match-rows --out matched` to the last command gives both the same months. From 2015 to November 2025, no weather version then beat prices alone by more than 0.03 points, but the losses were mostly smaller, and several ranges that were below zero now include it. Fresh foods with broad weather lost in 6 of the 11 earlier years, not 8.
+- The shared price loader drops one month of the farm coffee price, April 2017, and repeats the month before. The farm tests treat that repeated price as observed.
