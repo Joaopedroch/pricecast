@@ -46,14 +46,15 @@ These are explanations that fit the results. We did not test them separately.
 
 ```sh
 pip install -r requirements-v2.txt
-python tools/dieese_forecast.py fetch sao-paulo
-# Save the World Bank monthly file as prices/dieese-v2/worldbank-pink-sheet-2026-12.xlsx
+python tools/dieese_forecast.py fetch sao-paulo --through 2026-11
+# Download the monthly prices file from the World Bank (link below) and
+# save it as prices/dieese-v2/worldbank-pink-sheet-2026-12.xlsx
 python docs/experiments/weather/weather_test.py fetch
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python docs/experiments/weather/weather_test.py
 git diff --stat docs/experiments/weather
 ```
 
-The first `fetch` saves prices and the second saves weather, vegetation and El Niño files. No raw data is stored in this repository. The vegetation download is slow. The tests took about 5 minutes on 8 cores. No output from `git diff` means you got the same numbers. Sources can be revised. On later downloads on 30 and 31 December 2026, four farm price rows that use vegetation moved by up to 0.06 points. The other rows and the two other tables did not change.
+The first `fetch` saves the Brazilian prices and exchange rates, not the World Bank file, which is on its [commodity markets page](https://www.worldbank.org/en/research/commodity-markets). Use Python 3.12, scikit-learn 1.10.0 and pandas 3.1.2 to compare numbers. The second `fetch` saves weather, vegetation and El Niño files. No raw data is stored in this repository. The vegetation download is slow. The tests took about 5 minutes on 8 cores. No output from `git diff` means you got the same numbers. Sources can be revised. On later downloads on 30 and 31 December 2026, four farm price rows that use vegetation moved by up to 0.06 points. The other rows and the two other tables did not change.
 
 **Sources**
 
@@ -101,3 +102,6 @@ These results would justify another look:
 - Missing weather features removed 59 tomato forecasts from the crop calendar test, and forecasts made in July for potato, milk and rice from the broad test. An earlier draft averaged the two models over different forecasts. This page uses only forecasts that both models made.
 - Today's published weather and price files may include later corrections, so this is not exactly what a forecaster would have seen.
 - The script does not repeat the jump warnings, so this record cannot be used to check them.
+- Some features use data published after the forecast date. A vegetation reading is filed under the month its 16-day window starts, so it can reach into the next month. The El Niño values are today's version, and NOAA measures past years against averages that include later years. Both would be expected to favor the weather models, but we did not measure by how much.
+- The two models do not always train on the same months, because a month with a missing weather feature is dropped only from the weather model. Adding `--match-rows --out matched` to the last command gives both the same months. From 2015 to November 2025, no weather version then beat prices alone by more than 0.03 points, but the losses were mostly smaller, and several ranges that were below zero now include it. Fresh foods with broad weather lost in 6 of the 11 earlier years, not 8.
+- The shared price loader drops one month of the farm coffee price, April 2017, and repeats the month before. The farm tests treat that repeated price as observed.

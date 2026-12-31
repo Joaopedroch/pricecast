@@ -64,16 +64,27 @@ WEIGHTS = {
 }
 
 
-def get_json(url):
+def download(url):
     for wait in (2, 5, 10, None):
         try:
-            request = Request(url, headers={"User-Agent": "pricecast", "Accept": "application/json"})
+            request = Request(url, headers={"User-Agent": "pricecast"})
             with urlopen(request, timeout=90) as response:
-                return json.load(response)
+                return response.read()
         except Exception as error:
             if wait is None:
                 raise SystemExit(f"error: no data from {url}: {error}")
             time.sleep(wait)
+
+
+def get_json(url):
+    return json.loads(download(url))
+
+
+def save(path, data):
+    """Write through a temporary file, so an interrupted fetch leaves nothing that looks complete."""
+    part = path.with_name(path.name + ".part")
+    part.write_bytes(data)
+    part.replace(path)
 
 
 def fetch(folder):
@@ -86,7 +97,7 @@ def fetch(folder):
                 "&parameters=PRECTOTCORR,T2M,T2M_MIN,T2M_MAX,GWETROOT,ALLSKY_SFC_SW_DWN"
                 f"&latitude={lat}&longitude={lon}&start=20040101&end=20261130"
             )
-            path.write_text(json.dumps({"parameter": answer["properties"]["parameter"]}))
+            save(path, json.dumps({"parameter": answer["properties"]["parameter"]}).encode())
         print("ok", path.name, flush=True)
     base = "https://modis.ornl.gov/rst/api/v1/MOD13Q1/"
     for hub, (km, start) in NDVI.items():
@@ -108,12 +119,11 @@ def fetch(folder):
 
             with ThreadPoolExecutor(8) as pool:
                 parts = pool.map(pull, [dates[i : i + 10] for i in range(0, len(dates), 10)])
-                path.write_text(json.dumps(sorted(row for part in parts for row in part)))
+                save(path, json.dumps(sorted(row for part in parts for row in part)).encode())
         print("ok", path.name, flush=True)
     path = folder / "oni.txt"
     if not path.exists():
-        with urlopen("https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt", timeout=90) as response:
-            path.write_bytes(response.read())
+        save(path, download("https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt"))
     print("ok", path.name)
 
 
@@ -147,13 +157,19 @@ def load_weather(folder):
             "soil": g.GWETROOT.mean(),
             "solar": g.ALLSKY_SFC_SW_DWN.mean(),
         }).reindex(full)
+        if weather[hub].temp.isna().any():
+            raise SystemExit(f"error: power_{hub}.json does not cover every month. Delete it and fetch again.")
         if hub in NDVI:
             n = pd.DataFrame(json.loads((folder / f"ndvi_{hub}.json").read_text()), columns=["d", "v"]).dropna()
+            if n.empty or n.d.max() < "2026-11":
+                raise SystemExit(f"error: ndvi_{hub}.json ends early. Delete it and fetch again.")
             green[hub] = n.v.groupby(pd.to_datetime(n.d).dt.to_period("M")).mean().reindex(full).ffill(limit=2)
     oni = pd.read_csv(folder / "oni.txt", sep=r"\s+")
     middle = dict(zip("DJF JFM FMA MAM AMJ MJJ JJA JAS ASO SON OND NDJ".split(), range(1, 13)))
     months = pd.PeriodIndex([f"{y}-{middle[s]:02}" for s, y in zip(oni.SEAS, oni.YR)], freq="M")
     nino = pd.Series(oni.ANOM.values, index=months).shift(2, freq="M").reindex(full)
+    if nino.isna().any():
+        raise SystemExit("error: oni.txt does not cover every month. Delete it and fetch again.")
     return weather, green, nino
 
 
@@ -284,12 +300,14 @@ def crop_features(idx, weather):
     return {f: pd.DataFrame({"bio1": a, "bio2": b}, index=full).reindex(idx) for f, (a, b) in features.items()}
 
 
-def forecast_month(i, prices, inputs, target, ahead, penalty):
+def forecast_month(i, prices, inputs, target, ahead, penalty, match=None):
     """Average a ridge per food, a pooled forest and pooled boosted trees, using only known outcomes."""
     warnings.filterwarnings("ignore")
     rows, train, now = [], [], []
     for food, x in inputs.items():
         t = x.assign(y=target[food]).iloc[: i - ahead + 1].dropna()
+        if match is not None:  # train only on months where the other model's inputs are complete too
+            t = t[match[food].loc[t.index].notna().all(axis=1)]
         keep = [c for c in x if t[c].std() > 1e-9]
         price = prices[food]
         rows.append({
@@ -310,11 +328,11 @@ def forecast_month(i, prices, inputs, target, ahead, penalty):
     return rows
 
 
-def backtest(prices, inputs, ahead, penalty):
+def backtest(prices, inputs, ahead, penalty, match=None):
     target = {f: np.log(prices[f]).shift(-ahead) - np.log(prices[f]) for f in inputs}
     idx = next(iter(prices.values())).index
     months = [i for i in range(len(idx) - ahead) if idx[i + ahead].year >= 2015]
-    nested = Parallel(n_jobs=-1)(delayed(forecast_month)(i, prices, inputs, target, ahead, penalty) for i in months)
+    nested = Parallel(n_jobs=-1)(delayed(forecast_month)(i, prices, inputs, target, ahead, penalty, match) for i in months)
     return pd.DataFrame([row for month in nested for row in month])
 
 
@@ -354,7 +372,11 @@ def main(argv=None):
     parser.add_argument("--data-dir", type=Path, default=Path("prices/dieese-v2"), help="Price files")
     parser.add_argument("--weather-dir", type=Path, default=Path("prices/weather"), help="Weather files")
     parser.add_argument("--out", type=Path, default=HERE, help="Folder for the three CSV files")
+    parser.add_argument("--match-rows", action="store_true",
+                        help="Train the price model on the same months as the weather model. Needs --out")
     args = parser.parse_args(argv)
+    if args.match_rows and args.out == HERE:
+        parser.error("--match-rows needs --out, so the published tables are not overwritten")
     if args.cmd == "fetch":
         return fetch(args.weather_dir)
 
@@ -399,11 +421,12 @@ def main(argv=None):
         ("Parana farm price: coffee soy cattle rice sugar", STAPLES, farm, at_farm, 6),
     ):
         inputs = {f: base[f] for f in foods}
-        plain = backtest(prices, inputs, ahead, 25.0)
+        plain = None if args.match_rows else backtest(prices, inputs, ahead, 25.0)
         pairs = {}
         for label, extra in (("vegetation", [veg]), ("weather", [wx]), ("weather and vegetation", [wx, veg])):
             added = {f: inputs[f].join([e[f] for e in extra]) for f in foods}
-            pairs[label] = compare(plain, backtest(prices, added, ahead, 25.0))
+            alone = backtest(prices, inputs, ahead, 25.0, added) if args.match_rows else plain
+            pairs[label] = compare(alone, backtest(prices, added, ahead, 25.0))
             print("done:", label, "-", target, flush=True)
         results = {label: [] for label in pairs}
         for label, both in pairs.items():
@@ -427,7 +450,8 @@ def main(argv=None):
     ):
         inputs = {f: base[f] for f in foods}
         added = {f: inputs[f].join(crop[f]) for f in foods}
-        both = compare(backtest(prices, inputs, ahead, penalty), backtest(prices, added, ahead, penalty))
+        alone = backtest(prices, inputs, ahead, penalty, added if args.match_rows else None)
+        both = compare(alone, backtest(prices, added, ahead, penalty))
         add("crop calendar", target, ahead, "two crop calendar features", both)
         print("done: crop calendar -", target, ahead, flush=True)
 
