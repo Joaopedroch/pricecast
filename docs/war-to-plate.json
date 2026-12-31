@@ -87,7 +87,7 @@
    "every": "month",
    "source": "World Bank, Commodity Price Data (Pink Sheet), Brent crude, monthly mean",
    "url": "https://www.worldbank.org/en/research/commodity-markets",
-   "terms": "CC BY 4.0",
+   "terms": "CC BY 4.0 by default. We found no other label on this dataset.",
    "woke": "2026-03",
    "normal": {
     "low": 62.7,
@@ -117,7 +117,7 @@
    "every": "week",
    "source": "ANP, weekly fuel price survey, diesel S10, mean pump price",
    "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/serie-historica-do-levantamento-de-precos",
-   "terms": "ANP portal: nonprofit reproduction with a clear credit.",
+   "terms": "ANP portal: nonprofit reproduction with a clear credit. The site's footer says CC BY-ND 3.0. Decree 8,777 of 2016, article 4, says data published by the federal government is free to use. Whether a chart and a table count as a derivative is not settled.",
    "woke": "2026-03-08",
    "normal": {
     "low": 6.02,
@@ -191,7 +191,7 @@
    "every": "month",
    "source": "Comex Stat, Ministry of Development, Industry, Trade and Services, product code 31021010, price at the port of origin (FOB)",
    "url": "https://comexstat.mdic.gov.br/",
-   "terms": "Data published by the federal government is free to use (Decree 8,777 of 2016, article 4). Changed here: value divided by weight.",
+   "terms": "Data published by the federal government is free to use (Decree 8,777 of 2016, article 4). The site's footer says CC BY-ND 3.0. Whether a chart and a table count as a derivative is not settled. Changed here: value divided by weight.",
    "woke": "2026-03",
    "normal": {
     "low": 369.0,

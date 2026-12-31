@@ -339,6 +339,12 @@ class Claims(unittest.TestCase):
             self.assertNotIn(found, rest)
         self.assertIn("you cannot repeat it from here", after)
 
+    def test_every_source_with_two_answers_on_its_terms_shows_both(self):
+        for text in (section("Sources"), read(DATA)):
+            self.assertEqual(text.count("CC BY-ND 3.0"), 2)  # The footers of ANP and Comex Stat.
+            self.assertIn("CC BY 4.0 by default", text)
+            self.assertIn("not settled", text)
+
     def test_no_local_path_or_mail_address_is_published(self):
         kept = [PLAN, TEXT, PAGE, DATA, *(p for p in FROZEN.rglob("*") if p.is_file() and p.suffix != ".pyc"), ROOT / "tools/war_page.py", ROOT / "tools/war_to_plate.py", ROOT / "tools/war_page_template.html"]
         for path in kept:
