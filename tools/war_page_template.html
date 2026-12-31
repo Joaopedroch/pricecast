@@ -12,7 +12,7 @@
 body { margin: 0; background: var(--back); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
 main { max-width: 76rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
 a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
-h1, h2, h3, p, figure { margin: 0; }
+h1, h2, p, figure { margin: 0; }
 h1 { font-size: 1.65rem; line-height: 1.14; letter-spacing: -.022em; text-wrap: balance; }
 h1 span { display: block; }
 :focus-visible { outline: 3px solid var(--awake); outline-offset: 3px; border-radius: 3px; }
@@ -62,7 +62,7 @@ html:not(.js) .play, html:not(.js) .axis input { display: none; }
 .zero { stroke: var(--ink); stroke-width: 1.5; }
 .hatch { stroke: var(--asleep); stroke-width: 1.4; }
 .box { fill: url(#hatch); stroke: var(--ink); stroke-width: 1.5; }
-.unknown { fill: var(--ink); stroke: var(--back); stroke-width: 7; paint-order: stroke; stroke-linejoin: round; font: 700 2.4rem/1 system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+.unknown { fill: var(--ink); stroke: var(--back); stroke-width: 7; paint-order: stroke; stroke-linejoin: round; font: 700 4.2rem/1 system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
 
 .note { position: absolute; font-size: .78rem; line-height: 1.15; white-space: nowrap; transform: translateY(-50%); }
 .note.right { right: .5rem; color: var(--soft); }
@@ -97,7 +97,7 @@ html:not(.js) .axis { height: 2.4rem; padding-top: .2rem; }
 figcaption { font-size: .92rem; margin-top: .3rem; text-wrap: pretty; }
 
 .notes { display: grid; gap: 1.4rem 3rem; margin-top: 2.6rem; }
-.notes h3 { font-size: 1rem; margin-bottom: .2rem; }
+.notes h2 { font-size: 1rem; margin-bottom: .2rem; }
 .small { font-size: .85rem; color: var(--soft); margin-top: 1.6rem; overflow-wrap: anywhere; }
 details { margin-top: 2rem; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
 summary { padding: .8rem 0; font-weight: 650; cursor: pointer; }
@@ -120,6 +120,7 @@ thead th, thead td { color: var(--soft); }
   .lane .head { padding: 1rem 1rem 0 0; }
   .plot { height: 6rem; }
   #food .plot { height: 10.5rem; }
+  .unknown { font-size: 5.2rem; }
   .note { font-size: .82rem; }
   .note.scale { display: block; left: calc(100% + .7rem); color: var(--soft); font-variant-numeric: tabular-nums; }
   .y2025 { visibility: visible; }
@@ -139,7 +140,7 @@ thead th, thead td { color: var(--soft); }
 <main>
 <header>
 <h1 id="title"><span>The war reached the pump in a week.</span> <span>The plate? We cannot tell.</span></h1>
-<p>Ships almost stopped at Hormuz on 1 March 2026. Diesel in Brazil jumped in the next week’s pump survey. If the shock reached the plate, it was less than {{LIMIT}} of road by April to June. A slow arrival would look like no arrival. Cents are centavos of a real.</p>
+<p>From 1 March 2026, a day after the Iran war began, ships almost stopped at the Strait of Hormuz, the way out for about a fifth of the world’s oil. Diesel in Brazil jumped in the next week’s pump survey. If the shock reached the plate, it was less than {{LIMIT}} of road by April to June. A slow arrival would look like no arrival.</p>
 </header>
 <figure id="year" aria-labelledby="title" aria-describedby="story">
 <p class="sr" id="story">{{STORY}}</p>
@@ -148,19 +149,19 @@ thead th, thead td { color: var(--soft); }
 {{LANES}}
 </div>
 <div class="axis"><div aria-hidden="true">{{TICKS}}</div><input type="range" min="0" max="56" value="56" step="1" aria-label="Week" aria-valuetext="{{YEAR}}"></div>
-<figcaption>Both answers fit inside the boxes. Truck freight was not tested. Oil and fertilizer are monthly averages, so their dots cannot show the day.</figcaption>
+<figcaption>Each lane has its own scale. Each box is the range the test leaves open. A taller box means we know less, not that prices rose more. “Nothing arrived” and “all the fuel cost arrived” both fit inside. Truck freight was not tested. Oil and fertilizer are monthly averages, so their dots cannot show the day.</figcaption>
 </figure>
 <section class="notes">
-<div><h3>How we looked for it</h3><p>If dearer diesel reaches the shop, food that travels farther should rise more than food that travels less. We compared 9 foods in 16 regions of Brazil, before and after diesel rose R$ 1.15 a litre. <a href="{{REPO}}docs/war-to-plate-plan.md">The plan</a> was frozen first. By their own account, its authors had seen no food price after February 2026.</p></div>
-<div><h3>Why we cannot tell</h3><p>Zero is inside both boxes. So is the cost of all the extra fuel, {{LOW}} to {{HIGH}} cents. If the full round-trip fuel cost had arrived, this test would have said so only 29 times in 100.</p></div>
-<div><h3>What we did not prove</h3><p>That the war moved oil, diesel and fertilizer is our reading of the dates and sizes. No test here proves it. No person has checked these results yet. <a href="{{REPO}}docs/war-to-plate.md">Read the study</a> for the failed checks and the limits.</p></div>
+<div><h2>How we looked for it</h2><p>If dearer diesel reaches the shop, food that travels farther should rise more than food that travels less. We compared 9 foods in 16 regions of Brazil, before and after diesel rose R$ 1.15 a litre. By our own account, <a href="{{REPO}}docs/war-to-plate-plan.md">the plan</a> was frozen before the test ran, and its authors had seen no food price after February 2026.</p></div>
+<div><h2>Why we cannot tell</h2><p>A kilo of rice costs R$ 4.45. The extra diesel to carry it is 3 to 9 cents. Ordinary price moves are far bigger than that. Zero is inside both boxes, and so is the cost of all the extra fuel, {{LOW}} to {{HIGH}} cents for each 1,000 km. Each end of a box is a one-sided 95% limit. If the full round-trip fuel cost had arrived, this test would have said so only 29 times in 100. September to November is a second test and cannot change the answer.</p></div>
+<div><h2>What we did not prove</h2><p>That the war moved oil, diesel and fertilizer is our reading of the dates and sizes. No test here proves it. No person has checked these results yet. <a href="{{REPO}}docs/war-to-plate.md">Read the study</a> for the failed checks and the limits.</p></div>
 </section>
 <details><summary>All the numbers</summary>
 <div class="tables">
 {{TABLES}}
 </div>
 </details>
-<p class="small">{{SOURCES}} Read on 31 December 2026. Weekly means and prices per tonne are our arithmetic.</p>
+<p class="small">{{SOURCES}} Start of the war and share of oil: <a href="https://www.brookings.edu/articles/from-chokepoint-to-crisis-the-strait-of-hormuz-and-global-oil-markets/">Brookings</a>. Read on 31 December 2026. Weekly means and prices per tonne are our arithmetic.</p>
 </main>
 <script>
 (() => {
@@ -178,7 +179,7 @@ thead th, thead td { color: var(--soft); }
     date.textContent = week ? week[1] : year;
     if (!glance) {
       kept = slider.value = at;
-      slider.setAttribute('aria-valuetext', week ? week[1] + '. ' + week[2].map(([value, rest], i) => `${names[i]}: ${value} ${rest}`.trim()).join('. ') : year);
+      slider.setAttribute('aria-valuetext', week ? week[1] + '. ' + week[2].map(([value, rest], i) => `${names[i]}: ${value}${rest && (/\d$/.test(value) ? ' ' : ', ') + rest}`).join('. ') : year);
     }
     if (!week) { lanes.forEach(lane => lane.classList.remove('up', 'value')); return; }
     figure.style.setProperty('--x', 100 * (7 * at + 2.5) / DAYS + '%');  // The middle day of the week.

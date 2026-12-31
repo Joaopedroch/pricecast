@@ -24,14 +24,16 @@ START, END = date(2025, 12, 1), date(2027, 1, 1)
 DAYS = (END - START).days
 YEAR = "December 2025 to December 2026"
 CENTS = "cents a kilo for each 1,000 km"
+NOTHING, ALL = "if nothing arrived", "if all the fuel cost arrived"  # Never without the "if": nobody knows which.
+SHOCK = date(2026, 3, 1)  # The first day outside the normal range in the first lane.
 THEMES = {
     "light": {
         "back": "#ffffff", "ink": "#14181d", "soft": "#5a626b", "hair": "#e6e9ec", "band": "#e8ebee",
-        "asleep": "#767e87", "awake": "#1a66d0", "fuel": "#d5e4fa",
+        "asleep": "#767e87", "awake": "#1a66d0", "fuel": "#f4e9d3",
     },
     "dark": {
         "back": "#14171b", "ink": "#eef0f2", "soft": "#a5adb6", "hair": "#262b31", "band": "#2a2f36",
-        "asleep": "#939ba5", "awake": "#62a4ff", "fuel": "#1d3657",
+        "asleep": "#939ba5", "awake": "#62a4ff", "fuel": "#40361f",
     },
 }
 
@@ -157,8 +159,8 @@ def boxes(food):
         f'<line class="zero" x2="100%" y1="{y(0)}%" y2="{y(0)}%"/>'
     ]
     notes = [
-        f'<span class="note left" style="top:{(y(low) + y(high)) / 2:.1f}%">all the fuel arrived</span>',
-        f'<span class="note left under" style="top:{y(0)}%">nothing arrived</span>',
+        f'<span class="note left" style="top:{(y(low) + y(high)) / 2:.1f}%">{ALL}</span>',
+        f'<span class="note left under" style="top:{y(0)}%">{NOTHING}</span>',
     ]
     for box in food["boxes"]:
         first, last = percent(span(box["from"])[0]), percent(span(box["to"])[1])
@@ -195,8 +197,10 @@ def moment(lane, start):
     """What one lane shows in one week. A month's average belongs to the week whose middle day falls in it."""
     middle = date.fromisoformat(start) + timedelta(3)
     if "boxes" in lane:
+        if middle < SHOCK:
+            return {"value": "Before the shock", "rest": "", "up": False}
         now = next((box for box in lane["boxes"] if box["from"] <= f"{middle:%Y-%m}" <= box["to"]), None)
-        rest = f"{signed(now['low'])} to {signed(now['high'])} {CENTS}" if now else CENTS + " of road"
+        rest = f"{signed(now['low'])} to {signed(now['high'])} {CENTS}" if now else "not tested in these weeks"
         return {"value": "We cannot tell", "rest": rest, "up": False}
     key = start if lane["every"] == "week" else f"{middle:%Y-%m}"
     if key not in lane["series"]:
@@ -273,8 +277,8 @@ def tables(data):
         pair("By month", ["Month", "Brent oil, US$ a barrel", "Urea bought by Brazil, US$ a tonne"], "oil", "fertilizer", month, (1, 1)),
         table(
             "Food in the shop", ["Months", "Range, " + CENTS + " of road"],
-            ("If nothing arrived, and if all the fuel did", [f"{nothing}, and {low} to {high}"]),
-            [(months(box["from"], box["to"]), [f"{signed(box['low'])} to {signed(box['high'])}"]) for box in food["boxes"]],
+            (f"{NOTHING}, and {ALL}".capitalize(), [f"{nothing}, and {low} to {high}"]),
+            [(f"{months(box['from'], box['to'])}, {box['test'].split(',')[0]}", [f"{signed(box['low'])} to {signed(box['high'])}"]) for box in food["boxes"]],
         ),
     ])
 
@@ -288,8 +292,8 @@ def story(data):
         f"Five lanes share one time line, {YEAR}. Ships through Hormuz leave their normal range in the week of "
         f"{day(lane['ships']['woke'])}. Oil and fertilizer leave theirs in {month(lane['oil']['woke'])}, and fertilizer is back "
         f"inside from July. Diesel at the pump in Brazil leaves its range in the week of {day(lane['diesel']['woke'])}. "
-        f"Food in the shop has no line, only two ranges: {ranges}, in {CENTS} of road. Zero, for nothing arrived, and "
-        f"{low} to {high}, for all the fuel arrived, are inside both. So we cannot tell."
+        f"Food in the shop has no line, only two ranges: {ranges}, in {CENTS} of road. The second is a "
+        f"second test and cannot change the answer. Zero, {NOTHING}, and {low} to {high}, {ALL}, are inside both. So we cannot tell."
     )
 
 
@@ -310,7 +314,7 @@ def page(data):
     tokens = {name: "".join(f"--{key}:{value};" for key, value in theme.items()) for name, theme in THEMES.items()}
     slim = [[one["start"], one["date"], [[x["value"], x["rest"], x["up"], x.get("y")] for x in one["lanes"]]] for one in weeks(data)]
     parts = {
-        "LIGHT": tokens["light"], "DARK": tokens["dark"], "YEAR": YEAR, "LIMIT": f"{food['boxes'][0]['high']} {CENTS}",
+        "LIGHT": tokens["light"], "DARK": tokens["dark"], "YEAR": YEAR, "LIMIT": f"{food['boxes'][0]['high']} {CENTS.replace('cents', 'cents (centavos of a real)')}",
         "STORY": escape(story(data)), "LANES": rows(data), "TICKS": ticks(), "TABLES": tables(data), "SOURCES": sources(data),
         "LOW": str(food["all_the_fuel"][0]), "HIGH": str(food["all_the_fuel"][1]), "REPO": REPO, "DAYS": str(DAYS),
         "WEEKS": json.dumps(slim, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),

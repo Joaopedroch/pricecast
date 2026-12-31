@@ -11,7 +11,7 @@ A slow arrival would look like no arrival.
 "Cents" are centavos, hundredths of a Brazilian real.
 **No person has checked these results yet.**
 
-<a href="war-to-plate.html"><picture><source media="(max-width: 600px)" srcset="../assets/war-to-plate-phone.png"><img src="../assets/war-to-plate.png" width="100%" alt="Five lanes on one time line, December 2025 to December 2026. Ships leave their normal range on 1 March, oil and fertilizer in March, and diesel one week after the ships. Food has no line, only two hatched boxes with a question mark. &quot;Nothing arrived&quot; and &quot;all the fuel arrived&quot; are inside both."></picture></a>
+<a href="war-to-plate.html"><picture><source media="(max-width: 600px)" srcset="../assets/war-to-plate-phone.png"><img src="../assets/war-to-plate.png" width="100%" alt="Five lanes on one time line, December 2025 to December 2026. Ships leave their normal range on 1 March, oil and fertilizer in March, and diesel one week after the ships. Food has no line, only two hatched boxes with a question mark. &quot;Nothing arrived&quot; and &quot;all the fuel cost arrived&quot; are inside both."></picture></a>
 
 [war-to-plate.html](war-to-plate.html) is the same picture with a needle to drag through the year.
 GitHub shows only the source of an HTML page.

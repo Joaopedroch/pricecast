@@ -82,7 +82,7 @@
   },
   {
    "id": "oil",
-   "name": "Oil",
+   "name": "Oil price",
    "unit": "a barrel",
    "every": "month",
    "source": "World Bank, Commodity Price Data (Pink Sheet), Brent crude, monthly mean",
@@ -186,7 +186,7 @@
   },
   {
    "id": "fertilizer",
-   "name": "Fertilizer bought by Brazil",
+   "name": "Fertilizer price paid by Brazil",
    "unit": "a tonne of urea",
    "every": "month",
    "source": "Comex Stat, Ministry of Development, Industry, Trade and Services, product code 31021010, price at the port of origin (FOB)",

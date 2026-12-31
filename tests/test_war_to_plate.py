@@ -208,8 +208,13 @@ class Picture(unittest.TestCase):
         # The week of 29 March has its middle day in April, so it shows the April averages.
         self.assertEqual([found["2026-03-29"]["lanes"][i]["value"] for i in (1, 3)], ["US$ 120.4", "US$ 574.7"])
         self.assertEqual(found["2026-12-06"]["lanes"][1]["value"], "Not published yet")
-        for week in weeks:
-            self.assertEqual(week["lanes"][-1]["value"], "We cannot tell")
+
+    def test_the_food_lane_says_what_was_tested_in_each_week(self):
+        food = {week["start"]: (week["lanes"][-1]["value"], week["lanes"][-1]["rest"]) for week in picture.weeks(self.data)}
+        self.assertEqual({food[week] for week in food if week < "2026-03-01"}, {("Before the shock", "")})
+        self.assertEqual({value for week, (value, _) in food.items() if week >= "2026-03-01"}, {"We cannot tell"})
+        for week, rest in (("2026-03-15", "not tested in these weeks"), ("2026-05-10", "-3.1 to +7.9 "), ("2026-07-19", "not tested in these weeks"), ("2026-10-11", "-4.4 to +10.7 ")):
+            self.assertTrue(food[week][1].startswith(rest), week)
 
     def test_each_lane_shows_its_normal_range(self):
         # Lowest and highest of the 52 weeks or 12 months before, from the finished analysis.
@@ -223,7 +228,7 @@ class Picture(unittest.TestCase):
         self.assertNotIn('class="wake"', lane)
         self.assertEqual(len(re.findall(r">\?<", lane)), 2)
         text = words(lane)
-        for number in ("-3.1", "+7.9", "-4.4", "+10.7", "nothing arrived", "all the fuel arrived"):
+        for number in ("-3.1", "+7.9", "-4.4", "+10.7", "if nothing arrived", "if all the fuel cost arrived"):
             self.assertIn(number, text)
 
     def test_the_tables_hold_every_number_in_the_data(self):
@@ -235,12 +240,18 @@ class Picture(unittest.TestCase):
         rows = dict(re.findall(r'<tr><th scope="row">([^<]*)</th>((?:<td>[^<]*</td>)+)</tr>', self.html))
         self.assertEqual(rows["8 March 2026"], "<td>1.4</td><td>6.89</td>")
         self.assertEqual(rows["July 2026"], "<td>83.4</td><td>418.3</td>")
-        self.assertEqual(rows["April to June 2026"], "<td>-3.1 to +7.9</td>")
+        self.assertEqual(rows["April to June 2026, main test"], "<td>-3.1 to +7.9</td>")
+        self.assertEqual(rows["September to November 2026, second test"], "<td>-4.4 to +10.7</td>")
 
     def test_the_page_asks_the_network_for_nothing(self):
         outside = re.sub(r"<a [^>]*>", "", self.html)
         self.assertEqual(re.findall(r"https?://[^\s\"'<]+", outside), [])
         self.assertNotRegex(self.html, r"@import|url\((?!#)|\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|<(iframe|object|embed|link)\b")
+
+    def test_blue_only_marks_a_value_outside_its_normal_range(self):
+        for name, tokens in picture.THEMES.items():
+            blue = {key for key, colour in tokens.items() if int(colour[5:7], 16) - int(colour[1:3], 16) > 24}
+            self.assertEqual(blue, {"awake"}, name)
 
     def test_lines_and_words_keep_enough_contrast_in_both_themes(self):
         for name, tokens in picture.THEMES.items():
@@ -314,6 +325,14 @@ class Claims(unittest.TestCase):
             PLAN_HASH, RESULT_HASH, "15:55:28 UTC", "29 times in 100", "-3.1 to +7.9", "salt", "national price moves",
             "not a blind test", "No person has checked these results yet", "one-sided 95% limit",
             "already on disk 20 minutes before the freeze", "had opened files with 2026 food prices",
+        ):
+            self.assertIn(needed, text)
+
+    def test_the_page_says_how_to_read_a_box(self):
+        text = words(read(PAGE))
+        for needed in (
+            "Strait of Hormuz", "Iran war", "A taller box means we know less, not that prices rose more", "Each lane has its own scale",
+            "one-sided 95% limit", "September to November is a second test and cannot change the answer", "29 times in 100", "own account",
         ):
             self.assertIn(needed, text)
 
@@ -412,7 +431,7 @@ class Browser(unittest.TestCase):
 
     def test_the_keyboard_walks_the_shock_from_lane_to_lane(self):
         page = self.open(place="#2026-02-22")
-        self.assertEqual(self.values(page), ["92.7", "US$ 71.1", "R$ 6.09", "US$ 406.9", "We cannot tell"])
+        self.assertEqual(self.values(page), ["92.7", "US$ 71.1", "R$ 6.09", "US$ 406.9", "Before the shock"])
         self.assertEqual(page.locator(".lane.up").count(), 0)
         slider = self.slider(page)
         page.keyboard.press("Tab")
@@ -425,12 +444,13 @@ class Browser(unittest.TestCase):
         page.keyboard.press("ArrowRight")
         self.assertEqual(page.locator(".lane.up").count(), 4)
         spoken = slider.get_attribute("aria-valuetext")
-        for part in ("8 to 14 March 2026", "Ships through Hormuz: 1.4 a day", "Diesel at the pump in Brazil: R$ 6.89 a litre", "Food in the shop: We cannot tell"):
+        for part in ("8 to 14 March 2026", "Ships through Hormuz: 1.4 a day", "Diesel at the pump in Brazil: R$ 6.89 a litre", "Food in the shop: We cannot tell, not tested in these weeks"):
             self.assertIn(part, spoken)
         page.keyboard.press("End")
         self.assertTrue(page.get_by_text("December 2025 to December 2026", exact=True).is_visible())
         page.keyboard.press("Home")
         self.assertTrue(page.get_by_text("30 November to 6 December 2025", exact=True).is_visible())
+        self.assertTrue(slider.get_attribute("aria-valuetext").endswith("Food in the shop: Before the shock"))
 
     def test_dragging_across_the_lanes_scrubs(self):
         page = self.open()
@@ -517,6 +537,7 @@ class Browser(unittest.TestCase):
             self.assertIn(part, label)
         self.assertEqual(page.locator("svg:not([aria-hidden=true], [aria-hidden=true] svg)").count(), 0)
         self.assertEqual(page.locator("table caption").count(), 3)
+        self.assertEqual(page.get_by_role("heading", level=2).count(), 8)  # Five lanes and three notes, all under the title.
 
 
 if __name__ == "__main__":
