@@ -101,3 +101,20 @@ The intervals for a country and for each check are not success rules.
 ## What goes on record
 
 If the idea succeeds, forecasts from the method. If only the retrained model meets 2 and 4, forecasts from that model. If neither, none. They go in a new folder with their scoring rule. No forecast already on record is touched.
+
+## Added after the source check, before any score was seen
+
+Written on 31 December 2026. Models for the years up to 2022 were already training. No error had been computed or read.
+
+**Dated versions of the World Bank file exist.** Its catalogue keeps 113 of them, from 6 June 2023 to 14 December 2026, free and without a login. We found none before June 2023 in the places we could reach. The Internet Archive was not reachable. The current file does rewrite the past: between the versions of June 2023 and December 2024, 81% of the estimates for the same months up to 2022 moved by more than 1%, and 31% by more than 10%.
+
+So the World Bank's numbers cannot be used to choose or train anything. They can be compared fairly from June 2023 on:
+
+- For each forecast month, take the last version dated at least four days before the end of that month. Never a later one.
+- Match a market and food only when their own observed price in that version follows ours up to a constant (12 or more shared months, typical gap under 1%), looking only at months published by then.
+- Their estimate of the current price is our latest published price plus their move from that month to the forecast month, both read from the same version.
+- **Comparison A:** average error of the unchanged price, our estimate and theirs, on the same prices.
+- **Comparison B:** their move put in place of ours in "estimate then forecast, replaced", which was trained on real prices and needs no new training.
+- These comparisons are reported whatever they show. They are not part of the success rule, because they cover fewer countries and months.
+
+**Delays.** The change log of the Humanitarian Data Exchange shows how late each country's prices really were in past years. We will compare it with the single delay used here and report the difference. Its dates for 2023 are known to be wrong for many countries.
