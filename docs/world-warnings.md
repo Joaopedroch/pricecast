@@ -147,6 +147,7 @@ The sources change every week, so a later download gives slightly different numb
 ## Related tests here
 
 - [Can a simple method beat "no change" outside Brazil?](world-staples.md) asks which prices are predictable, with a simple equation tested on whole countries it never saw. It found a smaller gain in the middle price (2.5%), and that local crops with a strong season hold most of it. Its horizon is shorter and its model has fewer inputs, which may explain the difference from our 5.6%.
+- [If we estimate today's price first, do warnings get better?](current-price.md) No, not better than simple retraining.
 - [What a price warning is worth to a family](warning-worth.md) in Brazil.
 - [The scoreboard](scoreboard.md) of this project's forecasts, with its check of the git history.
 

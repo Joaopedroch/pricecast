@@ -1,0 +1,196 @@
+{
+ "countries by delay": {
+  "0": 1,
+  "1": 22,
+  "2": 22,
+  "3": 40
+ },
+ "forecasts": 408147,
+ "estimate over the unchanged price": {
+  "gain": 3.0014883903017955,
+  "low": 2.006817581982636,
+  "high": 3.8889314046267702,
+  "median": 2.461445392434042,
+  "countries": 52,
+  "above zero": 42,
+  "together": 3.4957601334833943,
+  "together range": [
+   2.4552421169201093,
+   4.554235562980558
+  ]
+ },
+ "gain": {
+  "estimate added over usual rate": {
+   "gain": 5.551280272114914,
+   "low": 3.743518895713745,
+   "high": 7.73512925521981,
+   "median": 5.073782626578394,
+   "countries": 52,
+   "above zero": 48,
+   "together": 5.544874204453398,
+   "together range": [
+    3.438711143417259,
+    8.085662510337848
+   ]
+  },
+  "estimate added over current": {
+   "gain": 7.163802132840731,
+   "low": 5.293506890842894,
+   "high": 9.986288090712243,
+   "median": 7.065696300628044,
+   "countries": 52,
+   "above zero": 46,
+   "together": 6.4490011592702405,
+   "together range": [
+    4.240493136076332,
+    8.81738197376167
+   ]
+  },
+  "estimate added over current, rescaled": {
+   "gain": 2.849873855649671,
+   "low": 1.5339888285431251,
+   "high": 4.389346519187224,
+   "median": 1.871224705000446,
+   "countries": 52,
+   "above zero": 40,
+   "together": 2.7566746978873513,
+   "together range": [
+    1.225421790743877,
+    4.334010242378582
+   ]
+  },
+  "estimate added over retrained, extra inputs": {
+   "gain": -0.006628506276837514,
+   "low": -0.5302950311238794,
+   "high": 0.47661773673485713,
+   "median": -0.07365402161682022,
+   "countries": 52,
+   "above zero": 22,
+   "together": -0.03062449677697643,
+   "together range": [
+    -0.528694810684186,
+    0.43937187104748027
+   ]
+  },
+  "retrained, extra inputs over usual rate": {
+   "gain": 5.545215564933761,
+   "low": 3.6470522825453173,
+   "high": 7.831934163057688,
+   "median": 4.989273878531424,
+   "countries": 52,
+   "above zero": 46,
+   "together": 5.573791755553847,
+   "together range": [
+    3.276652418562169,
+    8.395489261751603
+   ]
+  },
+  "retrained, extra inputs over current": {
+   "gain": 7.144027976340583,
+   "low": 5.044960895230766,
+   "high": 10.209017327651448,
+   "median": 7.329734376201491,
+   "countries": 52,
+   "above zero": 44,
+   "together": 6.477641910809028,
+   "together range": [
+    3.9322637561930054,
+    9.142613733831993
+   ]
+  },
+  "retrained, extra inputs over current, rescaled": {
+   "gain": 2.86414091358293,
+   "low": 1.7071435293945378,
+   "high": 4.347456029419274,
+   "median": 2.2341318215552795,
+   "countries": 52,
+   "above zero": 42,
+   "together": 2.7864458596418507,
+   "together range": [
+    1.5007647390744527,
+    4.177171332436084
+   ]
+  },
+  "retrained, extra inputs over estimate added": {
+   "gain": -0.009300109605919137,
+   "low": -0.5561383615635893,
+   "high": 0.496552486790465,
+   "median": 0.07359894920105359,
+   "countries": 52,
+   "above zero": 30,
+   "together": 0.030615121050225902,
+   "together range": [
+    -0.44131086808869013,
+    0.5259143275606947
+   ]
+  }
+ },
+ "warnings": {
+  "usual rate": {
+   "warnings": 52543,
+   "share warned": 0.13042708497267685,
+   "right": 0.3891282796820617,
+   "caught": 0.23233012779145076,
+   "already up 10%": 0.2752482589067197,
+   "usual share of rises": 0.21845150984861386
+  },
+  "current": {
+   "warnings": 52817,
+   "share warned": 0.13042666559470562,
+   "right": 0.44133838091750505,
+   "caught": 0.2635014674969594,
+   "already up 10%": 0.4125813986660913,
+   "usual share of rises": 0.21845150984861386
+  },
+  "current, rescaled": {
+   "warnings": 53266,
+   "share warned": 0.13042703337072717,
+   "right": 0.44723745407043525,
+   "caught": 0.2670242672486333,
+   "already up 10%": 0.38722148849674776,
+   "usual share of rises": 0.21845150984861386
+  },
+  "retrained, extra inputs": {
+   "warnings": 53525,
+   "share warned": 0.13043018724700914,
+   "right": 0.48165010090702787,
+   "caught": 0.2875773799520988,
+   "already up 10%": 0.34118567653867804,
+   "usual share of rises": 0.21845150984861386
+  },
+  "estimate added": {
+   "warnings": 53841,
+   "share warned": 0.13051163086801043,
+   "right": 0.4770301809876975,
+   "caught": 0.28499682578120494,
+   "already up 10%": 0.3407947892488375,
+   "usual share of rises": 0.21845150984861386
+  }
+ },
+ "warnings against the current system": {
+  "retrained, extra inputs": {
+   "right": 4.031171998952293,
+   "right range": [
+    1.757273986851144,
+    6.274370554271346
+   ],
+   "caught": 2.4075912455139443,
+   "caught range": [
+    -0.30355234768600814,
+    5.329886896629417
+   ]
+  },
+  "estimate added": {
+   "right": 3.569180007019251,
+   "right range": [
+    1.187130550013832,
+    5.7232158806855
+   ],
+   "caught": 2.1495358284245527,
+   "caught range": [
+    -1.2277278114289276,
+    5.480255337502325
+   ]
+  }
+ }
+}

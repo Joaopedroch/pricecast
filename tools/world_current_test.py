@@ -155,8 +155,21 @@ def scrambled(data, picked):
     return wc.fit_method(data, picked["method"], "final", picked, y=np.where(np.isfinite(y), y >= wc.RISE, np.nan))
 
 
+def perfect(data):
+    """The model that learned from real current prices, given the real current price. Nobody can have this in time."""
+    rows = data.span("final", data.end) & np.isfinite(data.later)
+    return wc.refit(wc.in_place(data, data.gap), data.risen, data.end, rows, wc.AT_NOW, "trees")
+
+
+def unmoved(data):
+    """The same model, told that the price has not moved since the latest month."""
+    rows = data.span("final", data.end) & np.isfinite(data.later)
+    return wc.refit(wc.in_place(data, data.gap), data.risen, data.end, rows, wc.AT_NOW, "trees", given=wc.in_place(data, np.zeros(len(data.t))))
+
+
 def checks(data, picked, only=None):
-    jobs = {"scrambled": lambda: scrambled(data, picked), **{f"unseen {k}": lambda k=k: unseen(data, picked, k) for k in range(FOLDS)}}
+    jobs = {"scrambled": lambda: scrambled(data, picked), "perfect": lambda: perfect(data), "unmoved": lambda: unmoved(data),
+            **{f"unseen {k}": lambda k=k: unseen(data, picked, k) for k in range(FOLDS)}}
     for name, job in jobs.items():
         if only in (None, name):
             w.cached(data.folder, f"now check {name}", job)
@@ -192,6 +205,66 @@ def unseen_table(data):
     for k in range(FOLDS):
         part = np.load(w.store(data.folder, f"now check unseen {k}")).astype(float)
         out = np.where(np.isfinite(part), part, out)
+    return out
+
+
+def stale(data, values, months):
+    """For each forecast, the one made for the same price a number of months earlier. Unlike `moved`, never a later one."""
+    table = wt.dense(data, values, data.end)
+    before = data.end - months
+    return np.where(before >= 0, table[data.rows["i"], np.maximum(before, 0)], np.nan)
+
+
+def others(data, least=2):
+    """Mean move since the latest month in the other markets of the same country and food, where there are two or more."""
+    cells = pd.DataFrame({"cell": w.group_ids(data.c, data.t, data.rows["food"]), "gap": data.gap}).groupby("cell")["gap"]
+    count = cells.transform("count").to_numpy() - np.isfinite(data.gap)
+    total = cells.transform("sum").to_numpy() - np.nan_to_num(data.gap)
+    return np.where((count >= least) & np.isfinite(data.gap), total / np.maximum(count, 1), np.nan)
+
+
+def split(view, move, outcome, said, weight, keep):
+    """Warnings that were right where the price had not yet risen 10%, and where it had."""
+    known = np.isfinite(move[keep]) & np.isfinite(outcome[keep])
+    part = copy.copy(view)
+    part.y = outcome
+    low, high = said & known & (move[keep] < wc.RISE), said & known & (move[keep] >= wc.RISE)
+    right = lambda mine: float(weight[mine & (outcome[keep] >= wc.RISE)].sum() / weight[mine].sum())
+    return {"warnings": int((low | high).sum()), "right, not yet up 10%": right(low), "right, already up 10%": right(high),
+            "difference": difference(part, low, high, weight, keep)}
+
+
+def looks(data, view, guesses, picked, keep, said, weight, softer):
+    """Looks added after the main result. They change no verdict."""
+    usual, method = guesses["usual rate"], guesses[picked["method"]]
+    season = data.rows["same3_10"].astype(float)
+    out = {"usual rate of the same season over the usual rate": w.world(*against(view, usual, season, keep)),
+           "method over the usual rate of the same season": w.world(*against(view, season, method, keep))}
+    for months in (12, 24, 18, 30):
+        old = stale(view, method, months)
+        rows = keep & np.isfinite(old)
+        out[f"{months} months old"] = {"old forecast over the usual rate": w.world(*against(view, usual, old, rows)),
+                                       "method over the usual rate": w.world(*against(view, usual, method, rows)),
+                                       "method over the old forecast": w.world(*against(view, old, method, rows))}
+    known = np.load(w.store(data.folder, "now check perfect")).astype(float)
+    late = keep & np.isfinite(known)
+    both = {"current": guesses["current"], "retrained": guesses[picked["retrained"]], "real price known": known}
+    table, given, there = warnings_table(view, both, late)
+    out["if today's price were known"] = {
+        "over the usual rate": w.world(*against(view, usual, known, late)),
+        "over the retrained model": w.world(*against(view, both["retrained"], known, late)), "warnings": table,
+        "warnings against the current system": difference(view, given["real price known"], given["current"], there, late),
+        "over the retrained model, prices smoothed over three months": w.world(*against(softer, both["retrained"], known, late & np.isfinite(softer.y)))}
+    still = np.load(w.store(data.folder, "now check unmoved")).astype(float)
+    out["estimate in place over the same model told of no move"] = w.world(*against(view, still, guesses["estimate in place"], keep & np.isfinite(still)))
+    # Does the move already seen in the market say anything about a warning? The first split can be fooled by one bad reading,
+    # because the same price ends the move already seen and starts the one still ahead. The others cannot, or much less.
+    given, soft = said["current"], softer.gap
+    out["warnings by the move already seen"] = {
+        "own price": split(view, view.gap, view.y, given, weight, keep),
+        "own price, outcome smoothed": split(view, view.gap, softer.y, given, weight, keep),
+        "own price, both smoothed": split(view, soft, softer.y, given, weight, keep),
+        "other markets for the same food": split(view, others(data), view.y, given, weight, keep)}
     return out
 
 
@@ -256,6 +329,8 @@ def report(folder):
         tests[f"one left out, over {base}"] = {"country": [min(left), max(left)], "year": years}
     out["tests"] = tests
 
+    out["looks after the result"] = looks(data, view, guesses, picked, keep, said, weight, softer)
+
     # Countries.
     full = data.countries[["iso3", "wait"]].rename(columns={"wait": "delay"})
     for label, base, guess in (("estimate", None, None), ("usual", "usual rate", method), ("current", "current, rescaled", method),
@@ -277,7 +352,7 @@ def report(folder):
     low = lambda s: s["low"] > 0
     points = out["warnings against the current system"]
     meets = lambda name: (all(low(out["gain"][f"{name} over {b}"]) for b in ("usual rate", "current", "current, rescaled")),
-                          points[name]["right"] >= LEAST_GAIN and points[name]["right range"][0] > 0)
+                          bool(points[name]["right"] >= LEAST_GAIN and points[name]["right range"][0] > 0))
     out["rule"] = {"1 the estimate beats the unchanged price": low(out["estimate"]["all"]),
                    "2 the method beats the usual rate and the current system": meets(method)[0],
                    "3 the method beats the retrained model": low(out["gain"][f"{method} over {retrained}"]),

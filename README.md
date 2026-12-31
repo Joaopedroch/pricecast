@@ -8,7 +8,7 @@ Imagine keeping today's receipt and predicting the total for the same basket thr
 
 PriceCast is an open [Tokens4Humanity](https://tokens4humanity.com/) research project on the cost of living. We're starting with groceries so anyone can check a forecast against the prices in their city.
 
-**Outside Brazil:** a 90-day warning beat the usual rate of price jumps in 33 of 53 countries, by a modest margin. [See where it works, where it does not, and 7,787 forecasts for March 2027](docs/world-warnings.md). [The scoreboard](docs/scoreboard.md) lists every forecast this project has on record and shows whether anyone changed it.
+**Outside Brazil:** a 90-day warning beat the usual rate of price jumps in 33 of 53 countries, by a modest margin. [See where it works, where it does not, and 7,787 forecasts for March 2027](docs/world-warnings.md). [The scoreboard](docs/scoreboard.md) lists every forecast this project has on record and shows whether anyone changed it. [Estimating today's price first](docs/current-price.md) did not make these warnings better than simply retraining the model.
 
 ## Five foods in São Paulo, Brazil
 

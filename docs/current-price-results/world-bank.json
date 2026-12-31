@@ -1,0 +1,191 @@
+{
+ "months": [
+  "2023-06",
+  "2026-11"
+ ],
+ "prices": 107174,
+ "prices with a newer survey in their file": 0.19679213242017654,
+ "prices whose latest month was surveyed in their file": 0.40678709388471085,
+ "of these, survey within 1% of ours": 0.900130742941028,
+ "all": {
+  "countries": 30,
+  "ours over the unchanged price": {
+   "gain": 2.8390034741675456,
+   "low": 1.5846472228469928,
+   "high": 4.212475791501939,
+   "median": 1.6994463207581023,
+   "countries": 30,
+   "above zero": 25,
+   "together": 3.1191175622086176,
+   "together range": [
+    1.6898248871084172,
+    4.740446450515116
+   ]
+  },
+  "theirs over the unchanged price": {
+   "gain": -25.40242935961379,
+   "low": -39.6817562810665,
+   "high": -14.147677430366446,
+   "median": -14.090023595431422,
+   "countries": 30,
+   "above zero": 3,
+   "together": -13.18880915015419,
+   "together range": [
+    -22.311722599887442,
+    -6.600478874536029
+   ]
+  },
+  "ours over theirs": {
+   "gain": 17.87845728518658,
+   "low": 12.578151691258725,
+   "high": 23.636852502166064,
+   "median": 14.3772557102746,
+   "countries": 30,
+   "above zero": 28,
+   "together": 14.407720016498281,
+   "together range": [
+    9.63014230800611,
+    20.373531934634116
+   ]
+  }
+ },
+ "same information: their file has our latest price and nothing newer": {
+  "countries": 11,
+  "ours over the unchanged price": {
+   "gain": 5.776389369947045,
+   "low": 2.6630255078454774,
+   "high": 8.960428927797507,
+   "median": 3.507312209305191,
+   "countries": 11,
+   "above zero": 11,
+   "together": 5.960716288614043,
+   "together range": [
+    2.622242665035435,
+    9.320914919338055
+   ]
+  },
+  "theirs over the unchanged price": {
+   "gain": -41.27139896642896,
+   "low": -77.47747289451192,
+   "high": -18.15681758495226,
+   "median": -30.606154742777637,
+   "countries": 11,
+   "above zero": 1,
+   "together": -28.41071520196654,
+   "together range": [
+    -55.63249863794557,
+    -6.812897987205198
+   ]
+  },
+  "ours over theirs": {
+   "gain": 26.931997014450875,
+   "low": 15.126806972311943,
+   "high": 38.2002931578633,
+   "median": 27.160576736003637,
+   "countries": 11,
+   "above zero": 10,
+   "together": 26.76679390541562,
+   "together range": [
+    13.338255988804963,
+    39.29999405732874
+   ]
+  }
+ },
+ "their file has our latest price, and may have a newer one": {
+  "countries": 14,
+  "ours over the unchanged price": {
+   "gain": 4.37362287171553,
+   "low": 1.991014929899629,
+   "high": 6.717341008432184,
+   "median": 2.412760247993911,
+   "countries": 14,
+   "above zero": 12,
+   "together": 4.348270461738535,
+   "together range": [
+    1.7511417198608936,
+    7.035046799522961
+   ]
+  },
+  "theirs over the unchanged price": {
+   "gain": -31.011535769087878,
+   "low": -56.08594495900673,
+   "high": -13.881434378494628,
+   "median": -25.48734352345059,
+   "countries": 14,
+   "above zero": 2,
+   "together": -20.959756953568398,
+   "together range": [
+    -40.91048738873825,
+    -5.9298632441027115
+   ]
+  },
+  "ours over theirs": {
+   "gain": 21.272088142269162,
+   "low": 11.864799418433412,
+   "high": 30.53488047026733,
+   "median": 24.14856166070562,
+   "countries": 14,
+   "above zero": 12,
+   "together": 20.922683752598527,
+   "together range": [
+    10.273485660874167,
+    31.960409314351452
+   ]
+  }
+ },
+ "warnings": {
+  "forecasts": 92119,
+  "theirs in place over the usual rate": {
+   "gain": 2.764943228959981,
+   "low": -0.6033320750148486,
+   "high": 5.801650761514939,
+   "median": 3.666460439287217,
+   "countries": 30,
+   "above zero": 19,
+   "together": 2.8085493546787688,
+   "together range": [
+    -0.2685613984971913,
+    5.82680867419152
+   ]
+  },
+  "ours in place over the usual rate": {
+   "gain": 4.760805917141226,
+   "low": 1.642470670431813,
+   "high": 7.844229490684591,
+   "median": 3.823033530221187,
+   "countries": 30,
+   "above zero": 19,
+   "together": 4.541172951028127,
+   "together range": [
+    1.5510424986794225,
+    7.374195290233138
+   ]
+  },
+  "theirs in place over ours in place": {
+   "gain": -2.179860707848485,
+   "low": -3.529992042505476,
+   "high": -1.0590231726230508,
+   "median": -1.4262751230058601,
+   "countries": 30,
+   "above zero": 6,
+   "together": -1.8150480682739722,
+   "together range": [
+    -3.046067766919649,
+    -0.7124600721129882
+   ]
+  },
+  "theirs in place over the retrained model": {
+   "gain": -3.9444952985778814,
+   "low": -5.857102453881766,
+   "high": -2.262553592977735,
+   "median": -3.7264406311976805,
+   "countries": 30,
+   "above zero": 4,
+   "together": -3.577449237686059,
+   "together range": [
+    -5.451925490371061,
+    -1.7896747745445427
+   ]
+  }
+ }
+}
