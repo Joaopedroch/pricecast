@@ -1,0 +1,141 @@
+<style>
+.picker { position: relative; display: block; min-width: 0; }
+.picker::after { content: ""; position: absolute; right: .9rem; top: 50%; width: .44rem; height: .44rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.picker:has([aria-expanded=true])::after { transform: translateY(-30%) rotate(225deg); }
+.picker input { display: block; width: 100%; min-width: 0; padding: .6rem 2.1rem .6rem .7rem; font: inherit; font-size: 1rem; color: inherit; background: var(--back); border: 1px solid var(--quiet); border-radius: .4rem; min-height: 2.8rem; text-overflow: ellipsis; cursor: pointer; }
+.picker input[aria-expanded=true] { cursor: text; }
+.picker input:disabled { cursor: default; opacity: .7; }
+.picker [role=listbox] { position: absolute; z-index: 5; top: calc(100% + .35rem); left: 0; width: 100%; max-height: min(17rem, 38dvh); overflow-y: auto; overscroll-behavior: contain; color: inherit; background: var(--back); border: 1px solid var(--quiet); border-radius: .45rem; box-shadow: 0 6px 22px #0002; padding: .25rem; font: .95rem/1.35 system-ui, sans-serif; text-align: left; }
+.picker [role=listbox] > div { padding: .72rem; overflow-wrap: anywhere; border-radius: .26rem; }
+.picker [role=option] { cursor: pointer; }
+.picker [aria-selected=true] { background: color-mix(in srgb, currentColor 12%, var(--back)); font-weight: 600; }
+@media (hover: hover) { .picker [role=option]:hover { background: color-mix(in srgb, currentColor 8%, var(--back)); } }
+</style>
+<script>
+// Embedded by both page generators so downloaded pages work offline.
+class Select {
+  constructor(input, onChange) {
+    this.input = input;
+    this.onChange = onChange;
+    const list = this.list = document.createElement("div");
+    list.id = input.id + "-options";
+    list.hidden = true;
+    list.setAttribute("role", "listbox");
+    list.setAttribute("aria-label", input.labels[0].textContent);
+    input.after(list);
+    input.setAttribute("role", "combobox");
+    input.setAttribute("aria-controls", list.id);
+    input.setAttribute("aria-autocomplete", "list");
+    input.setAttribute("aria-expanded", "false");
+    input.autocomplete = "off";
+    input.spellcheck = false;
+    input.addEventListener("focus", () => input.select());
+    input.addEventListener("click", () => {
+      if (list.hidden) this.open();
+    });
+    input.addEventListener("input", () => this.filter(input.value));
+    input.addEventListener("keydown", event => this.key(event));
+    input.addEventListener("blur", () => this.close());
+    // Keep focus on the combobox while clicking an option or scrolling the list.
+    list.addEventListener("mousedown", event => event.preventDefault());
+    list.addEventListener("click", event => {
+      const option = event.target.closest("[role=option]");
+      if (option) {
+        this.commit(+option.dataset.index);
+        if (event.pointerType === "touch") input.blur();
+      }
+    });
+  }
+
+  setOptions(options, value) {
+    this.options = options;
+    this.input.disabled = !options.length;
+    this.setValue(value);
+  }
+
+  setValue(value) {
+    this.value = value;
+    this.label = this.options.find(item => item.value === value)?.label ?? "No recent price";
+    this.close();
+  }
+
+  close() {
+    this.list.hidden = true;
+    this.input.value = this.label;
+    this.input.setAttribute("aria-expanded", "false");
+    this.input.removeAttribute("aria-activedescendant");
+  }
+
+  open() {
+    this.input.value = "";
+    this.input.placeholder = "Search…";
+    this.filter("");
+  }
+
+  filter(query) {
+    const fold = text => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+    const search = fold(query.trim());
+    this.matches = this.options.filter(item => fold(item.label).includes(search));
+    const list = this.list;
+    list.replaceChildren();
+    for (const [index, item] of this.matches.entries()) {
+      const option = document.createElement("div");
+      option.id = list.id + "-" + index;
+      option.dataset.index = index;
+      option.setAttribute("role", "option");
+      option.textContent = item.label;
+      list.append(option);
+    }
+    list.hidden = false;
+    this.input.setAttribute("aria-expanded", "true");
+    this.input.removeAttribute("aria-activedescendant");
+    if (!this.matches.length) {
+      const empty = document.createElement("div");
+      empty.setAttribute("role", "status");
+      empty.textContent = "No matches";
+      list.append(empty);
+      return;
+    }
+    this.highlight(search ? 0 : this.matches.findIndex(item => item.value === this.value));
+  }
+
+  highlight(index) {
+    const list = this.list;
+    list.querySelector('[aria-selected="true"]')?.removeAttribute("aria-selected");
+    this.active = Math.max(0, Math.min(index, this.matches.length - 1));
+    const option = list.children[this.active];
+    option.setAttribute("aria-selected", "true");
+    this.input.setAttribute("aria-activedescendant", option.id);
+    const top = option.offsetTop, bottom = top + option.offsetHeight;
+    if (top < list.scrollTop) list.scrollTop = top;
+    if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
+  }
+
+  commit(index) {
+    const {value} = this.matches[index];
+    this.setValue(value);
+    this.onChange(value);
+    this.input.select();
+  }
+
+  key(event) {
+    if (event.isComposing) return;
+    const key = event.key;
+    if (this.list.hidden) {
+      if (!["ArrowDown", "ArrowUp", "Enter"].includes(key)) return;
+      event.preventDefault();
+      this.open();
+      return;
+    }
+    if (!["Escape", "Enter", "ArrowDown", "ArrowUp", "Home", "End"].includes(key)) return;
+    event.preventDefault();
+    if (key === "Escape") {
+      this.close();
+      this.input.select();
+    } else if (this.matches.length) {
+      if (key === "Enter") this.commit(this.active);
+      else this.highlight({ArrowDown: this.active + 1, ArrowUp: this.active - 1, Home: 0, End: this.matches.length - 1}[key]);
+    }
+  }
+}
+</script>

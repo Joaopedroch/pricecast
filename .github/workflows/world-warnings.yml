@@ -1,0 +1,45 @@
+# Monthly 90-day food price warnings: fetch, forecast, commit and score.
+# Not active: it runs only when a maintainer starts it by hand. To turn it on, remove the
+# "#" from the two schedule lines. It needs no secrets, only the token GitHub gives each run.
+name: World food price warnings
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "17 6 28 * *"
+permissions:
+  contents: write
+concurrency:
+  group: world-warnings
+jobs:
+  forecast:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      OMP_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0 # the score reads the first version of every forecast from git
+      - name: Install
+        run: |
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install -r requirements-v2.txt
+      - name: Fetch the prices and the drivers (about 900 MB)
+        run: |
+          /tmp/venv/bin/python tools/world_prices.py fetch
+          /tmp/venv/bin/python tools/world_inputs.py fetch
+      - name: Build, score the past and forecast
+        run: |
+          /tmp/venv/bin/python tools/world_prices.py build
+          /tmp/venv/bin/python tools/world_inputs.py build
+          /tmp/venv/bin/python tools/world_forecast.py score
+          /tmp/venv/bin/python tools/world_forecast.py make
+          /tmp/venv/bin/python tools/world_page.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add forecasts docs/world-warnings.html docs/world-warnings-score.md docs/world-warnings-results
+          if git diff --cached --quiet; then echo "Nothing new this month"; exit 0; fi
+          git commit -m "Record the 90-day food price warnings made on $(date -u +%F)"
+          git push

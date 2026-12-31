@@ -1,6 +1,6 @@
 # Score a price forecast
 
-[`tools/score_forecasts.py`](../tools/score_forecasts.py) checks dated forecasts against published prices. It compares each one with two simple guesses: the latest known price and the price in the same month last year. It also counts the price jumps you caught, missed or announced by mistake. It needs Python 3.11 or later and no packages.
+[`tools/score_forecasts.py`](../tools/score_forecasts.py) checks dated forecasts against published prices. It compares each one with two simple guesses: the latest known price and the price in the same month last year. It also counts the price jumps you caught, missed or announced by mistake. It needs Python 3.11 or later and no packages. To score every forecast on record at once, use [the scoreboard](scoreboard-guide.md).
 
 ```sh
 python tools/score_forecasts.py prices.csv forecasts.csv

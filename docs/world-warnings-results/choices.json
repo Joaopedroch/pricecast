@@ -1,0 +1,69 @@
+{
+ "10": {
+  "method": "trees, all",
+  "against": "usual rate",
+  "development": {
+   "gain": 9.474112572658964,
+   "low": 7.971083774317263,
+   "high": 11.075477392231344,
+   "median": 9.106027085863033,
+   "countries": 82,
+   "above zero": 78,
+   "together": 9.839061553854522,
+   "together range": [
+    8.101599484773304,
+    11.558433591417254
+   ]
+  }
+ },
+ "25": {
+  "method": "trees, prices",
+  "against": "usual rate, recent",
+  "development": {
+   "gain": -22.751549095738127,
+   "low": -76.64645947821721,
+   "high": 7.4435059375820245,
+   "median": 7.389964822722539,
+   "countries": 82,
+   "above zero": 68,
+   "together": 6.7071041887201925,
+   "together range": [
+    4.130600168790995,
+    9.530613669454011
+   ]
+  }
+ },
+ "middle": {
+  "method": "trees, all",
+  "against": "no change",
+  "development": {
+   "gain": 5.807616920867988,
+   "low": 4.1509906847191855,
+   "high": 7.461620071002388,
+   "median": 5.55208439183223,
+   "countries": 82,
+   "above zero": 72,
+   "together": 6.42710514484508,
+   "together range": [
+    4.982008020706782,
+    7.9069618826115855
+   ]
+  }
+ },
+ "ranges": {
+  "method": "trees, all",
+  "development": {
+   "gain": 13.972083961578308,
+   "low": 12.706139207349173,
+   "high": 15.481918849052258,
+   "median": 13.651778516677542,
+   "countries": 82,
+   "above zero": 81,
+   "together": 13.680448232085851,
+   "together range": [
+    11.968489159290941,
+    15.41365768101533
+   ]
+  }
+ }
+}

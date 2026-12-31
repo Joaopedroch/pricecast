@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 518" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">What buying ahead saves a family of four in a year</title>
+<desc id="d">Every price known in advance: 32.0 reais, 23.4 to 43.3. Every 10% rise known in advance: 22.6 reais, 13.4 to 34.7. PriceCast v2 forecast: 11.1 reais, 5.4 to 19.3. PriceCast v2 warning: 14.9 reais, 7.5 to 25.9. Change seen in all capitals: 1.4 reais, -4.5 to 8.6. Usual change of the season: 6.2 reais, -0.2 to 15.4. Cupboard always full: 4.8 reais, -0.7 to 12.8. Stock up when cheap: -5.3 reais, -10.7 to -0.5.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="30" font-size="18" font-weight="bold" fill="#1a1a1a">What buying ahead saves a family of four</text>
+<text x="24" y="52" font-size="14" fill="#444">Reais a year: rice, oil, sugar and coffee. Bars: 90% range</text>
+<line x1="24.0" x2="24.0" y1="66" y2="446" stroke="#e2e2e2"/>
+<text x="24.0" y="464" font-size="13" text-anchor="middle" fill="#444">−20</text>
+<line x1="82.9" x2="82.9" y1="66" y2="446" stroke="#e2e2e2"/>
+<text x="82.9" y="464" font-size="13" text-anchor="middle" fill="#444">−10</text>
+<line x1="141.7" x2="141.7" y1="66" y2="446" stroke="#1a1a1a"/>
+<text x="141.7" y="464" font-size="13" text-anchor="middle" fill="#444">0</text>
+<line x1="200.6" x2="200.6" y1="66" y2="446" stroke="#e2e2e2"/>
+<text x="200.6" y="464" font-size="13" text-anchor="middle" fill="#444">10</text>
+<line x1="259.4" x2="259.4" y1="66" y2="446" stroke="#e2e2e2"/>
+<text x="259.4" y="464" font-size="13" text-anchor="middle" fill="#444">20</text>
+<line x1="318.3" x2="318.3" y1="66" y2="446" stroke="#e2e2e2"/>
+<text x="318.3" y="464" font-size="13" text-anchor="middle" fill="#444">30</text>
+<line x1="377.1" x2="377.1" y1="66" y2="446" stroke="#e2e2e2"/>
+<text x="377.1" y="464" font-size="13" text-anchor="middle" fill="#444">40</text>
+<line x1="436.0" x2="436.0" y1="66" y2="446" stroke="#e2e2e2"/>
+<text x="436.0" y="464" font-size="13" text-anchor="middle" fill="#444">50</text>
+<text x="24" y="84" font-size="14" fill="#1a1a1a" stroke="#fff" stroke-width="4" paint-order="stroke">Every price known in advance: <tspan font-weight="bold">32</tspan></text>
+<line x1="279.4" x2="396.6" y1="99" y2="99" stroke="#1f5f8b" stroke-width="4" stroke-opacity="0.45"/>
+<circle cx="330.1" cy="99" r="6" fill="#1f5f8b"/>
+<text x="24" y="130" font-size="14" fill="#1a1a1a" stroke="#fff" stroke-width="4" paint-order="stroke">Every 10% rise known in advance: <tspan font-weight="bold">23</tspan></text>
+<line x1="220.6" x2="345.9" y1="145" y2="145" stroke="#1f5f8b" stroke-width="4" stroke-opacity="0.45"/>
+<circle cx="274.7" cy="145" r="6" fill="#1f5f8b"/>
+<text x="24" y="176" font-size="14" fill="#1a1a1a" stroke="#fff" stroke-width="4" paint-order="stroke">PriceCast v2 forecast: <tspan font-weight="bold">11</tspan></text>
+<line x1="173.5" x2="255.3" y1="191" y2="191" stroke="#c4501b" stroke-width="4" stroke-opacity="0.45"/>
+<circle cx="207.0" cy="191" r="6" fill="#c4501b"/>
+<text x="24" y="222" font-size="14" fill="#1a1a1a" stroke="#fff" stroke-width="4" paint-order="stroke">PriceCast v2 warning: <tspan font-weight="bold">15</tspan></text>
+<line x1="185.9" x2="294.2" y1="237" y2="237" stroke="#c4501b" stroke-width="4" stroke-opacity="0.45"/>
+<circle cx="229.4" cy="237" r="6" fill="#c4501b"/>
+<text x="24" y="268" font-size="14" fill="#1a1a1a" stroke="#fff" stroke-width="4" paint-order="stroke">Change seen in all capitals: <tspan font-weight="bold">1</tspan></text>
+<line x1="115.2" x2="192.3" y1="283" y2="283" stroke="#6b6b6b" stroke-width="4" stroke-opacity="0.45"/>
+<circle cx="150.0" cy="283" r="6" fill="#6b6b6b"/>
+<text x="24" y="314" font-size="14" fill="#1a1a1a" stroke="#fff" stroke-width="4" paint-order="stroke">Usual change of the season: <tspan font-weight="bold">6</tspan></text>
+<line x1="140.5" x2="232.4" y1="329" y2="329" stroke="#6b6b6b" stroke-width="4" stroke-opacity="0.45"/>
+<circle cx="178.2" cy="329" r="6" fill="#6b6b6b"/>
+<text x="24" y="360" font-size="14" fill="#1a1a1a" stroke="#fff" stroke-width="4" paint-order="stroke">Cupboard always full: <tspan font-weight="bold">5</tspan></text>
+<line x1="137.6" x2="217.1" y1="375" y2="375" stroke="#6b6b6b" stroke-width="4" stroke-opacity="0.45"/>
+<circle cx="170.0" cy="375" r="6" fill="#6b6b6b"/>
+<text x="24" y="406" font-size="14" fill="#1a1a1a" stroke="#fff" stroke-width="4" paint-order="stroke">Stock up when cheap: <tspan font-weight="bold">−5</tspan></text>
+<line x1="78.7" x2="138.8" y1="421" y2="421" stroke="#6b6b6b" stroke-width="4" stroke-opacity="0.45"/>
+<circle cx="110.5" cy="421" r="6" fill="#6b6b6b"/>
+<text x="24" y="490" font-size="14" fill="#1a1a1a">Off this chart: the cheapest swaps with the same</text>
+<text x="24" y="508" font-size="14" fill="#1a1a1a">calories and protein save about 362 reais a year.</text>
+</svg>

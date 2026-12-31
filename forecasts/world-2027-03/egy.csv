@@ -1,0 +1,6 @@
+made,month,product,price,warning,prob_jump_10pct,prob_jump_25pct,usual_10pct,usual_25pct,q05,q25,q50,q75,q95,price_from,chance_from,model_price,model_prob_10pct,latest_month,latest_price,currency
+2026-12-30,2027-03,"Beans (fava, dry), KG, Cairo (national average)",58.3,no,0.313,0.067,0.313,0.067,53.32,58.3,58.3,70.27,88.99,no change,usual rate,63.37,0.482,2026-10,58.3,EGP
+2026-12-30,2027-03,"Lentils, KG, Cairo (national average)",66.9,no,0.249,0.110,0.249,0.110,59.86,66.9,66.9,78.82,95.56,no change,usual rate,71.17,0.473,2026-10,66.9,EGP
+2026-12-30,2027-03,"Oil (cotton), 800 G, Cairo (national average)",66.4,no,0.325,0.088,0.325,0.088,61.62,66.4,66.4,78.57,93.85,no change,usual rate,71.38,0.392,2026-10,66.4,EGP
+2026-12-30,2027-03,"Rice, KG, Cairo (national average)",29.7,no,0.306,0.067,0.306,0.067,26.87,29.7,29.7,34.7,43.44,no change,usual rate,31.8,0.369,2026-10,29.7,EGP
+2026-12-30,2027-03,"Wheat flour (unpacked, 72%), KG, Cairo (national average)",24.2,no,0.365,0.045,0.365,0.045,22.56,24.2,24.2,27.55,34.45,no change,usual rate,25.17,0.336,2026-10,24.2,EGP

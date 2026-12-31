@@ -1,0 +1,86 @@
+iso3,wait,ahead,live,base,months_10,gain_10,low_10,high_10,p_10,before_10,verdict_10,months_25,gain_25,low_25,high_25,p_25,before_25,verdict_25,months_middle,gain_middle,low_middle,high_middle,p_middle,before_middle,verdict_middle,gain_10_real,verdict_10_real,gain_middle_real,verdict_middle_real
+AFG,0,3,True,2026-12,48,0.959,-3.354,5.273,0.686,5.277,not shown,48,-7.562,-21.261,6.137,0.330,-8.266,not shown,48,-1.702,-5.456,2.052,0.418,-1.365,not shown,-0.085,not shown,1.310,not shown
+AGO,1,4,False,,0,,,,,-2.248,not tested,0,,,,,-0.721,not tested,0,,,,,33.009,not tested,,not tested,,not tested
+ARM,1,4,True,2026-11,47,16.018,6.562,25.473,0.015,9.227,works,47,26.079,15.120,37.038,0.003,8.213,works,47,9.740,4.840,14.640,0.007,6.297,works,16.761,works,12.719,works
+BDI,3,6,True,2026-09,46,19.598,14.014,25.183,0.000,21.636,works,46,16.650,9.067,24.234,0.004,18.178,works,46,18.058,15.362,20.753,0.000,13.582,works,23.952,works,23.282,works
+BEN,1,4,True,2026-11,47,11.079,7.806,14.352,0.000,10.875,works,47,8.105,3.534,12.676,0.012,8.124,works,47,4.328,1.282,7.374,0.031,4.855,works,10.746,works,5.537,works
+BFA,1,4,True,2026-11,47,10.731,3.662,17.801,0.024,21.056,works,47,9.266,3.755,14.777,0.015,14.498,works,47,9.570,4.478,14.662,0.009,16.075,works,12.525,works,10.109,works
+BGD,1,4,True,2026-11,47,3.539,-2.186,9.264,0.280,8.954,not shown,47,3.181,-7.290,13.652,0.582,7.121,not shown,47,-1.743,-6.318,2.832,0.493,6.064,not shown,7.065,not shown,6.643,works
+BOL,2,5,True,2026-10,46,9.524,2.371,16.676,0.040,4.758,works,46,8.201,1.653,14.749,0.049,3.542,works,46,4.271,-0.183,8.725,0.112,0.088,not shown,9.053,works,4.476,works
+BTN,1,4,False,,16,12.243,,,,4.165,not tested,16,-0.799,,,,-256.335,not tested,16,6.451,,,,-6.336,not tested,11.141,not tested,9.646,not tested
+CAF,1,4,True,2026-11,47,29.426,24.204,34.649,0.000,16.790,works,47,24.871,20.882,28.859,0.000,17.253,works,47,19.446,15.717,23.175,0.000,8.564,works,31.787,works,25.043,works
+CHN,1,4,False,,0,,,,,-6.419,not tested,0,,,,,-2200.821,not tested,0,,,,,-2.459,not tested,,not tested,,not tested
+CIV,1,4,True,2026-11,45,9.466,2.773,16.159,0.032,11.935,works,45,3.740,-4.423,11.903,0.414,4.790,not shown,45,5.768,1.680,9.856,0.032,5.984,works,13.421,works,9.704,works
+CMR,3,6,True,2026-09,45,10.540,2.552,18.528,0.041,16.636,works,45,14.912,8.343,21.482,0.004,14.198,works,45,3.914,-0.418,8.246,0.131,7.515,not shown,11.368,works,6.890,works
+COD,3,6,True,2026-09,38,10.994,4.468,17.519,0.017,6.875,works,38,11.099,1.981,20.217,0.056,8.453,works,38,5.504,3.992,7.017,0.000,5.708,works,,not tested,,not tested
+COG,3,6,True,2026-09,33,0.799,-5.536,7.135,0.810,10.721,not shown,33,1.620,-9.090,12.329,0.773,8.344,not shown,33,1.009,-1.498,3.516,0.452,5.559,not shown,1.861,not shown,5.584,works
+COL,1,4,False,,42,18.419,12.812,24.026,0.001,9.282,works,42,19.581,12.220,26.941,0.002,8.543,works,42,5.912,4.525,7.299,0.000,3.581,works,20.101,works,10.916,works
+CPV,1,4,False,,0,,,,,5.140,not tested,0,,,,,2.223,not tested,0,,,,,1.672,not tested,,not tested,,not tested
+DJI,3,6,True,2026-09,40,19.278,10.711,27.845,0.005,5.732,works,40,15.572,5.665,25.479,0.022,7.352,works,40,1.373,-1.388,4.134,0.371,-0.681,not shown,16.422,works,4.969,works
+DOM,1,4,False,,0,,,,,1.062,not tested,0,,,,,13.170,not tested,0,,,,,0.105,not tested,,not tested,,not tested
+ECU,1,4,False,,0,,,,,22.419,not tested,0,,,,,25.601,not tested,0,,,,,9.720,not tested,,not tested,,not tested
+EGY,2,5,True,2026-10,44,21.850,0.227,43.474,0.097,6.066,not shown,44,23.108,-3.118,49.335,0.139,10.337,not shown,44,6.839,0.498,13.180,0.080,5.968,not shown,15.327,not shown,18.153,works
+ETH,1,4,True,2026-11,45,1.768,-3.096,6.631,0.513,6.851,not shown,45,7.750,3.867,11.634,0.007,7.125,works,45,4.843,0.553,9.132,0.069,8.299,not shown,4.679,works,1.343,not shown
+GHA,1,4,False,,7,2.818,,,,7.700,not tested,7,-6.759,,,,6.781,not tested,7,4.603,,,,7.255,not tested,2.941,not tested,2.623,not tested
+GIN,2,5,True,2026-10,46,4.474,-1.727,10.674,0.214,15.358,not shown,46,4.976,-2.879,12.831,0.270,10.979,not shown,46,1.839,-1.863,5.541,0.377,5.915,not shown,5.355,not shown,5.141,works
+GMB,3,6,True,2026-09,45,6.516,-3.654,16.686,0.265,5.111,not shown,45,14.934,3.208,26.660,0.047,7.428,works,45,-1.840,-3.483,-0.196,0.071,2.564,not shown,9.203,not shown,7.310,works
+GNB,3,6,True,2026-09,26,16.553,11.537,21.569,0.002,15.457,works,26,17.991,10.869,25.113,0.006,9.337,works,26,3.692,1.597,5.787,0.020,2.413,works,15.550,works,8.235,works
+GTM,1,4,False,,0,,,,,,not tested,0,,,,,,not tested,0,,,,,,not tested,,not tested,,not tested
+HND,1,4,False,,0,,,,,10.754,not tested,0,,,,,10.136,not tested,0,,,,,17.974,not tested,,not tested,,not tested
+HTI,1,4,False,,23,10.897,,,,6.535,not tested,23,22.356,,,,0.479,not tested,23,-0.099,,,,3.731,not tested,12.423,not tested,12.810,not tested
+IDN,1,4,True,2026-11,47,2.633,-3.561,8.827,0.447,8.145,not shown,47,0.815,-7.290,8.920,0.855,5.722,not shown,47,3.969,-0.482,8.420,0.135,4.547,not shown,3.864,not shown,-0.772,not shown
+IND,1,4,False,,7,17.159,,,,4.397,not tested,7,33.316,,,,8.358,not tested,7,6.020,,,,4.691,not tested,19.921,not tested,11.683,not tested
+IRQ,1,4,True,2026-11,45,7.924,4.663,11.185,0.003,4.626,works,45,13.174,9.588,16.760,0.000,8.384,works,45,-0.740,-3.003,1.523,0.555,-1.771,not shown,9.017,works,0.441,not shown
+JOR,1,4,True,2026-11,47,2.927,-8.291,14.144,0.636,9.943,not shown,47,9.505,-15.361,34.371,0.492,17.748,not shown,47,4.083,-4.370,12.537,0.390,2.846,not shown,2.718,not shown,3.204,not shown
+JPN,1,4,False,,0,,,,,15.758,not tested,0,,,,,17.962,not tested,0,,,,,0.341,not tested,,not tested,,not tested
+KAZ,1,4,False,,0,,,,,10.429,not tested,0,,,,,7.304,not tested,0,,,,,18.663,not tested,,not tested,,not tested
+KEN,1,4,False,,0,,,,,12.115,not tested,0,,,,,4.999,not tested,0,,,,,0.923,not tested,,not tested,,not tested
+KGZ,1,4,True,2026-11,47,2.070,-1.770,5.910,0.341,10.315,not shown,47,11.780,4.826,18.734,0.015,13.267,works,47,0.210,-5.370,5.791,0.945,5.745,not shown,-0.250,not shown,5.380,not shown
+KHM,3,6,True,2026-09,37,33.849,23.424,44.275,0.001,2.272,works,37,8.317,-13.475,30.108,0.486,-7.455,not shown,37,4.949,-0.048,9.947,0.102,8.514,not shown,28.120,works,9.794,works
+LAO,1,4,False,,44,16.811,8.613,25.008,0.006,14.687,works,44,22.627,3.948,41.306,0.055,5.926,works,44,6.308,-0.852,13.468,0.139,0.187,not shown,12.355,works,7.885,works
+LBN,2,5,True,2026-10,46,23.257,-5.418,51.931,0.169,18.908,not shown,46,39.744,-6.339,85.826,0.146,-2.284,not shown,46,-5.138,-18.419,8.143,0.486,7.006,not shown,8.866,not shown,9.502,not shown
+LBR,1,4,False,,29,9.619,2.415,16.823,0.047,11.863,works,29,12.138,2.982,21.295,0.048,5.291,works,29,9.619,3.845,15.393,0.024,5.545,works,13.595,works,11.708,works
+LBY,1,4,True,2026-11,29,9.985,6.799,13.170,0.003,6.715,works,29,7.852,5.327,10.377,0.003,5.605,works,29,4.047,0.949,7.145,0.050,1.642,not shown,9.298,works,4.170,works
+LKA,1,4,False,,0,,,,,11.341,not tested,0,,,,,-531.777,not tested,0,,,,,0.422,not tested,,not tested,,not tested
+LSO,2,5,True,2026-10,46,5.850,-6.035,17.735,0.381,8.898,not shown,46,9.232,-18.425,36.889,0.547,4.570,not shown,46,6.775,1.384,12.167,0.049,9.292,not shown,7.038,not shown,13.877,works
+MDA,1,4,False,,0,,,,,16.065,not tested,0,,,,,13.554,not tested,0,,,,,7.414,not tested,,not tested,,not tested
+MDG,1,4,False,,43,17.682,10.233,25.130,0.003,13.701,works,43,19.197,8.661,29.733,0.011,10.648,works,43,11.229,5.195,17.263,0.010,5.975,works,18.922,works,12.873,works
+MEX,1,4,False,,0,,,,,1.305,not tested,0,,,,,3.838,not tested,0,,,,,1.967,not tested,,not tested,,not tested
+MLI,2,5,True,2026-10,44,13.759,7.246,20.273,0.005,20.362,works,44,14.859,-2.741,32.459,0.154,10.638,not shown,44,10.252,5.297,15.207,0.006,10.541,works,11.989,works,12.924,works
+MMR,1,4,True,2026-11,45,9.374,4.781,13.967,0.006,11.254,works,45,11.544,2.584,20.504,0.045,4.114,works,45,6.329,3.433,9.226,0.004,4.044,works,,not tested,,not tested
+MNG,1,4,False,,0,,,,,10.976,not tested,0,,,,,2.613,not tested,0,,,,,9.770,not tested,,not tested,,not tested
+MOZ,1,4,False,,13,6.026,,,,14.887,not tested,13,17.818,,,,15.224,not tested,13,7.754,,,,8.624,not tested,5.070,not tested,7.003,not tested
+MRT,2,5,True,2026-10,46,8.904,4.203,13.605,0.009,8.985,works,46,14.264,3.910,24.617,0.035,6.123,works,46,2.234,-0.395,4.862,0.151,2.741,not shown,9.013,works,5.013,works
+MWI,1,4,True,2026-11,33,6.064,-6.912,19.041,0.388,14.063,not shown,33,4.980,-10.401,20.361,0.542,8.491,not shown,33,9.308,1.309,17.306,0.066,12.940,not shown,-6.986,not shown,-9.009,not shown
+NAM,1,4,False,,0,,,,,6.337,not tested,0,,,,,6.361,not tested,0,,,,,1.153,not tested,,not tested,,not tested
+NER,1,4,True,2026-11,47,17.502,6.545,28.458,0.019,20.681,works,47,8.378,-3.653,20.409,0.229,18.598,not shown,47,18.637,10.222,27.051,0.004,21.991,works,13.043,not shown,22.153,works
+NGA,1,4,True,2026-11,44,11.329,0.682,21.977,0.083,7.136,not shown,44,7.339,-5.676,20.353,0.320,4.628,not shown,44,5.158,-5.724,16.040,0.398,2.767,not shown,3.058,not shown,2.874,not shown
+NIC,1,4,False,,0,,,,,8.333,not tested,0,,,,,15.749,not tested,0,,,,,5.039,not tested,,not tested,,not tested
+NPL,1,4,True,2026-11,43,11.767,7.837,15.698,0.001,8.258,works,43,14.770,9.542,19.997,0.001,8.499,works,43,5.813,2.864,8.761,0.007,5.051,works,13.651,works,9.480,works
+PAK,2,5,True,2026-10,46,13.063,7.796,18.330,0.002,11.065,works,46,17.134,-3.340,37.608,0.157,-1.598,not shown,46,2.028,-1.474,5.530,0.309,6.470,not shown,10.156,works,5.569,works
+PAN,1,4,False,,0,,,,,10.497,not tested,0,,,,,-7.843,not tested,0,,,,,-0.066,not tested,,not tested,,not tested
+PER,1,4,False,,0,,,,,6.938,not tested,0,,,,,20.858,not tested,0,,,,,5.268,not tested,,not tested,,not tested
+PHL,1,4,True,2026-11,47,7.672,4.139,11.205,0.005,7.978,works,47,7.088,4.295,9.882,0.002,9.359,works,47,7.425,4.744,10.107,0.001,9.529,works,7.033,works,7.287,works
+PRY,1,4,False,,0,,,,,14.651,not tested,0,,,,,10.809,not tested,0,,,,,3.889,not tested,,not tested,,not tested
+PSE,1,4,False,,0,,,,,3.376,not tested,0,,,,,5.873,not tested,0,,,,,-1.685,not tested,,not tested,,not tested
+RUS,1,4,False,,0,,,,,16.601,not tested,0,,,,,1.708,not tested,0,,,,,8.684,not tested,,not tested,,not tested
+RWA,1,4,False,,44,14.167,8.762,19.571,0.002,12.964,works,44,15.965,11.218,20.711,0.000,11.392,works,44,9.786,5.692,13.880,0.003,7.810,works,16.357,works,12.673,works
+SDN,1,4,True,2026-11,47,-2.785,-14.706,9.136,0.672,2.365,not shown,47,8.043,-5.362,21.447,0.293,-5.519,not shown,47,8.028,4.785,11.272,0.002,12.832,works,7.280,not shown,6.511,not shown
+SEN,2,5,True,2026-10,46,20.173,14.205,26.141,0.000,16.485,works,46,21.452,15.691,27.213,0.000,8.955,works,46,9.448,7.102,11.794,0.000,8.722,works,18.593,works,11.670,works
+SLE,3,6,True,2026-09,43,5.996,-3.644,15.636,0.277,5.613,not shown,43,5.217,-3.858,14.293,0.312,6.942,not shown,43,1.460,-2.129,5.049,0.465,4.471,not shown,5.542,not shown,3.964,not shown
+SLV,1,4,True,2026-11,2,-11.435,,,,2.476,not tested,2,53.212,,,,10.186,not tested,2,-9.915,,,,-3.240,not tested,,not tested,,not tested
+SOM,1,4,False,,0,,,,,6.238,not tested,0,,,,,5.456,not tested,0,,,,,1.854,not tested,,not tested,,not tested
+SSD,1,4,True,2026-11,47,10.137,3.797,16.476,0.019,-8.461,not shown,47,9.958,1.609,18.308,0.058,-10.190,not shown,47,14.733,9.892,19.574,0.001,2.583,works,-0.358,not shown,5.044,not shown
+SWZ,3,6,True,2026-09,39,17.460,9.234,25.686,0.006,9.661,works,39,7.042,-0.120,14.204,0.104,15.748,not shown,39,1.927,-0.468,4.322,0.169,5.300,not shown,18.601,works,11.165,works
+SYR,1,4,False,,40,4.839,-11.608,21.285,0.588,-5.825,not shown,40,10.516,-7.975,29.007,0.312,-1.046,not shown,40,-0.034,-6.678,6.611,0.992,-2.616,not shown,4.017,not shown,1.332,not shown
+TCD,2,5,True,2026-10,46,13.465,6.960,19.971,0.006,17.120,works,46,11.078,3.711,18.446,0.025,11.542,works,46,9.933,6.044,13.821,0.002,9.538,works,11.815,works,10.119,works
+TGO,1,4,True,2026-11,47,10.602,4.762,16.442,0.011,15.877,works,47,6.496,0.471,12.521,0.080,12.480,not shown,47,7.258,3.838,10.677,0.005,10.012,works,9.852,works,7.126,works
+TJK,0,3,True,2026-12,48,11.544,7.065,16.024,0.002,7.292,works,48,7.040,2.009,12.072,0.033,7.101,works,48,3.242,0.410,6.074,0.066,5.563,not shown,10.690,works,8.273,works
+TLS,3,6,True,2026-09,44,15.096,6.879,23.313,0.010,4.850,works,44,12.880,3.586,22.174,0.034,-6.520,not shown,44,2.706,-1.134,6.547,0.224,-2.118,not shown,17.431,works,4.865,works
+TUR,1,4,False,,0,,,,,4.335,not tested,0,,,,,-3.812,not tested,0,,,,,8.775,not tested,,not tested,,not tested
+TZA,1,4,False,,0,,,,,4.971,not tested,0,,,,,0.709,not tested,0,,,,,0.900,not tested,,not tested,,not tested
+UGA,2,5,True,2026-10,46,17.093,12.227,21.959,0.000,13.347,works,46,21.054,15.326,26.782,0.000,8.672,works,46,8.254,4.168,12.340,0.007,7.338,works,19.297,works,11.127,works
+UKR,2,5,True,2026-10,46,6.390,-1.576,14.357,0.173,24.726,not shown,46,14.646,7.766,21.526,0.005,19.765,works,46,8.124,3.198,13.051,0.017,12.904,works,4.106,not shown,3.398,not shown
+YEM,2,5,True,2026-10,44,1.429,-9.258,12.116,0.808,0.087,not shown,44,8.165,-6.520,22.850,0.327,-0.253,not shown,44,0.041,-8.688,8.770,0.993,3.525,not shown,,not tested,,not tested
+ZMB,1,4,False,,0,,,,,12.535,not tested,0,,,,,13.064,not tested,0,,,,,10.134,not tested,,not tested,,not tested
+ZWE,1,4,False,,0,,,,,18.328,not tested,0,,,,,5.150,not tested,0,,,,,8.321,not tested,,not tested,,not tested
