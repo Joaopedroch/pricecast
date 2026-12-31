@@ -30,6 +30,8 @@ The newer v2 model disagrees. It gives no warning for any of the five foods. [Co
 
 [How much of Brazil’s 2022 gasoline tax cut reached the pump?](docs/fuel-tax-pass-through.md) Across 27 states, larger cuts went with larger price drops. The size of the effect depends on how the study accounts for starting prices.
 
+[When coffee jumps in price, how long does it stay expensive?](docs/coffee-spikes.md) In 16 capitals since 1995, only 16 of 180 jumps were over within six months. That is about as rare as luck would make it.
+
 ## Try it in your city
 
 1. **Choose a basket.** List five staples, their quantities, currency, location and public price sources. Keep the product sizes and units consistent.

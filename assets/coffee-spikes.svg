@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 700" role="img" font-size="14" font-family="system-ui, sans-serif" fill="#191919"><title>Coffee in São Paulo: how long the price stayed high after three jumps</title><rect width="420" height="700" fill="#ffffff"/>
+<text x="16" y="28" font-size="18" font-weight="600">Coffee is slow to come back down</text>
+<text x="16" y="50" fill="#666666">São Paulo, change from the price before the jump</text>
+<text x="16" y="84" font-weight="600">1998-02. Fastest: first back in month 3</text>
+<rect x="58" y="206.5" width="346" height="19.5" fill="#e8f1fc"/>
+<line x1="58" y1="213.0" x2="404" y2="213.0" stroke="#e1e0d9"/>
+<text x="50" y="218.0" text-anchor="end" fill="#666666">0%</text>
+<line x1="58" y1="161.0" x2="404" y2="161.0" stroke="#e1e0d9"/>
+<text x="50" y="166.0" text-anchor="end" fill="#666666">+40%</text>
+<line x1="58" y1="109.0" x2="404" y2="109.0" stroke="#e1e0d9"/>
+<text x="50" y="114.0" text-anchor="end" fill="#666666">+80%</text>
+<polyline points="58.0,213.0 63.4,211.9 68.8,207.2 74.2,199.2 79.6,197.5 85.0,200.8 90.4,207.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" />
+<circle cx="90.4" cy="207.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="74.2" y="244" text-anchor="middle" fill="#666666">0</text>
+<text x="139.1" y="244" text-anchor="middle" fill="#666666">12</text>
+<text x="204.0" y="244" text-anchor="middle" fill="#666666">24</text>
+<text x="268.8" y="244" text-anchor="middle" fill="#666666">36</text>
+<text x="333.7" y="244" text-anchor="middle" fill="#666666">48</text>
+<text x="398.6" y="244" text-anchor="middle" fill="#666666">60</text>
+<text x="16" y="280" font-weight="600">2005-04. Slowest to end: month 60</text>
+<rect x="58" y="402.5" width="346" height="19.5" fill="#e8f1fc"/>
+<line x1="58" y1="409.0" x2="404" y2="409.0" stroke="#e1e0d9"/>
+<text x="50" y="414.0" text-anchor="end" fill="#666666">0%</text>
+<line x1="58" y1="357.0" x2="404" y2="357.0" stroke="#e1e0d9"/>
+<text x="50" y="362.0" text-anchor="end" fill="#666666">+40%</text>
+<line x1="58" y1="305.0" x2="404" y2="305.0" stroke="#e1e0d9"/>
+<text x="50" y="310.0" text-anchor="end" fill="#666666">+80%</text>
+<polyline points="58.0,409.0 63.4,405.6 68.8,397.6 74.2,395.7 79.6,395.6 85.0,395.7 90.4,396.3 95.8,391.5 101.2,379.7 106.7,373.2 112.1,378.3 117.5,380.4 122.9,383.7 128.3,383.5 133.7,386.9 139.1,391.0 144.5,397.6 149.9,398.0 155.3,401.8 160.7,399.7 166.1,398.4 171.5,396.7 176.9,393.9 182.3,391.4 187.8,386.8 193.2,377.6 198.6,368.0 204.0,368.2 209.4,367.6 214.8,366.5 220.2,370.3 225.6,370.5 231.0,372.1 236.4,373.2 241.8,377.7 247.2,372.9 252.6,374.6 258.0,376.6 263.4,375.8 268.8,378.0 274.2,377.9 279.7,376.6 285.1,375.5 290.5,376.6 295.9,376.4 301.3,375.6 306.7,375.3 312.1,370.4 317.5,368.8 322.9,367.4 328.3,394.9 333.7,395.7 339.1,396.8 344.5,401.0 349.9,399.9 355.3,397.4 360.8,398.8 366.2,398.5 371.6,399.2 377.0,400.2 382.4,400.5 387.8,400.1 393.2,401.4 398.6,403.0" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" />
+<circle cx="398.6" cy="403.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="199.2" y="351.6" text-anchor="middle" fill="#666666">new jump</text>
+<text x="328.3" y="353.4" text-anchor="middle" fill="#666666">survey changed</text>
+<text x="74.2" y="440" text-anchor="middle" fill="#666666">0</text>
+<text x="139.1" y="440" text-anchor="middle" fill="#666666">12</text>
+<text x="204.0" y="440" text-anchor="middle" fill="#666666">24</text>
+<text x="268.8" y="440" text-anchor="middle" fill="#666666">36</text>
+<text x="333.7" y="440" text-anchor="middle" fill="#666666">48</text>
+<text x="398.6" y="440" text-anchor="middle" fill="#666666">60</text>
+<text x="16" y="476" font-weight="600">2024-09. Latest: open after 26 months</text>
+<rect x="58" y="598.5" width="346" height="19.5" fill="#e8f1fc"/>
+<line x1="58" y1="605.0" x2="404" y2="605.0" stroke="#e1e0d9"/>
+<text x="50" y="610.0" text-anchor="end" fill="#666666">0%</text>
+<line x1="58" y1="553.0" x2="404" y2="553.0" stroke="#e1e0d9"/>
+<text x="50" y="558.0" text-anchor="end" fill="#666666">+40%</text>
+<line x1="58" y1="501.0" x2="404" y2="501.0" stroke="#e1e0d9"/>
+<text x="50" y="506.0" text-anchor="end" fill="#666666">+80%</text>
+<polyline points="58.0,605.0 63.4,600.4 68.8,594.2 74.2,590.2 79.6,585.6 85.0,579.3 90.4,572.4 95.8,562.2 101.2,550.7 106.7,543.5 112.1,523.9 117.5,506.0 122.9,499.5 128.3,506.5 133.7,511.4 139.1,512.3 144.5,513.4 149.9,518.9 155.3,520.8 160.7,518.4 166.1,524.9 171.5,521.9 176.9,529.1 182.3,536.5 187.8,541.8 193.2,547.3 198.6,550.0 204.0,551.4 209.4,550.9 214.8,556.9" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" />
+<circle cx="214.8" cy="556.9" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="74.2" y="636" text-anchor="middle" fill="#666666">0</text>
+<text x="139.1" y="636" text-anchor="middle" fill="#666666">12</text>
+<text x="204.0" y="636" text-anchor="middle" fill="#666666">24</text>
+<text x="268.8" y="636" text-anchor="middle" fill="#666666">36</text>
+<text x="333.7" y="636" text-anchor="middle" fill="#666666">48</text>
+<text x="398.6" y="636" text-anchor="middle" fill="#666666">60</text>
+<text x="16" y="660" fill="#666666">Months since the jump. Dot: first month back or latest.</text>
+<text x="16" y="680" fill="#666666">Blue: at most 5% above the old price. Data: DIEESE.</text>
+</svg>
