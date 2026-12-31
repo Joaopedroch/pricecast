@@ -23,6 +23,7 @@ QUIET = 3  # months without a warning that close a group of warnings
 RULES = {
     "warned": "After a warning",
     "drop": "After a price drop",
+    "rise": "After a price rise",
     "always": "Always ahead",
     "hindsight": "Perfect foresight",
 }
@@ -91,7 +92,7 @@ def chances(prices, forecasts, product, jump):
         due = shift(first, step)
         row = rows.get(due)
         chance = {"due": due, "price": paid.get(due), "buy": shift(due, -ahead), "always": True}
-        chance |= {"jump": None, "warned": False, "drop": False}
+        chance |= {"jump": None, "warned": False, "drop": False, "rise": False}
         if row and row["today"]:
             before = known(months, row["made"]).get(shift(row["today_month"], -1))
             chance |= {
@@ -99,6 +100,7 @@ def chances(prices, forecasts, product, jump):
                 "jump": row["jump"],
                 "warned": row["warned"],
                 "drop": before is not None and row["today"] < before,
+                "rise": before is not None and row["today"] > before,
             }
         output.append(chance)
     return output, paid
@@ -250,13 +252,16 @@ def compare(places, packs):
     lines = [
         "| Place | Warnings followed | Groups | Saved | Saved if a month late | Share of the bill"
         " | Worst year | Per purchase moved | Always ahead, saved | Per purchase moved"
-        " | After a drop, saved | Per purchase moved |",
-        "| --- |" + " ---: |" * 11,
+        " | After a drop, saved | Per purchase moved | After a rise, moved | Saved"
+        " | Saved if a month late | Per purchase moved |",
+        "| --- |" + " ---: |" * 15,
     ]
     sums, moves = defaultdict(Decimal), None
     for name, (plan, paid) in places.items():
         moved = {rule: replay(plan, paid, by(plan, rule), packs)[0] for rule in RULES}
-        late = replay(plan, paid, by(plan, "warned"), packs, LATE)[0]
+        late, late_rise = (
+            replay(plan, paid, by(plan, rule), packs, LATE)[0] for rule in ("warned", "rise")
+        )
         annual = [
             total([m for m in moved["warned"] if m["due"][:4] == year])
             for year in {c["due"][:4] for c in plan}
@@ -273,6 +278,10 @@ def compare(places, packs):
             "each always": each(moved["always"]),
             "drop": total(moved["drop"]),
             "each drop": each(moved["drop"]),
+            "moved rise": Decimal(len(moved["rise"])),
+            "rise": total(moved["rise"]),
+            "late rise": total(late_rise),
+            "each rise": each(moved["rise"]),
         }
         for key, value in row.items():
             sums[key] += value
@@ -293,6 +302,7 @@ def place(name, row):
     cells += [share(row["saved"], row["bill"])]
     names = ("worst", "each", "always", "each always", "drop", "each drop")
     cells += [money(row[name]) for name in names]
+    cells += [count(row["moved rise"]), *(money(row[name]) for name in ("rise", "late rise", "each rise"))]
     return f"| {name} | {' | '.join(cells)} |"
 
 
