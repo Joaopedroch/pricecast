@@ -44,6 +44,11 @@ def read(path):
     return path.read_text(encoding="utf-8")
 
 
+def plan():
+    """The frozen plan, without the note above it and the quote marks, as the study's `sed` command reads it."""
+    return "".join(re.findall(r"^> ?(.*\n)", read(PLAN), re.M))
+
+
 def words(html):
     """The text a reader sees, without scripts, styles and tags."""
     html = re.sub(r"<(script|style)\b.*?</\1>", " ", html, flags=re.S)
@@ -65,11 +70,12 @@ def official():
 
 class FrozenFiles(unittest.TestCase):
     def test_the_plan_is_the_one_frozen_before_the_run(self):
-        self.assertEqual(sha(PLAN), PLAN_HASH)
+        self.assertEqual(hashlib.sha256(plan().encode()).hexdigest(), PLAN_HASH)
+        self.assertEqual(war.plan(), plan())
         self.assertEqual(read(FROZEN / "plano-final.sha256").split(), [PLAN_HASH, "plano-final.md", "frozen", "2026-12-31T15:55:28Z"])
 
     def test_every_file_named_in_the_plan_is_here_unchanged(self):
-        named = dict(re.findall(r"^\| `([^`]+)` \| `([0-9a-f]{64})` \|$", read(PLAN), re.M))
+        named = dict(re.findall(r"^\| `([^`]+)` \| `([0-9a-f]{64})` \|$", plan(), re.M))
         self.assertEqual(len(named), 9)
         for name, expected in named.items():
             self.assertEqual(sha(FROZEN / name), expected, name)
@@ -91,7 +97,7 @@ class FrozenFiles(unittest.TestCase):
 
 class Repeat(unittest.TestCase):
     def test_addresses_and_hashes_come_from_the_plan(self):
-        inputs = war.inputs(read(PLAN))
+        inputs = war.inputs(plan())
         listed = {name: digest for digest, name in (line.split(None, 1) for line in read(FROZEN / "dados/SHA256SUMS").splitlines())}
         self.assertEqual(len(inputs), 20)  # The roads are asked for by the frozen 01_rotas.py.
         for name, (digest, address) in inputs.items():
@@ -139,17 +145,17 @@ class Numbers(unittest.TestCase):
             self.assertFalse(any(side[:first]), lane["id"])
 
     def test_the_series_match_the_chain_in_the_frozen_plan(self):
-        plan = read(PLAN)
+        text = plan()
         value = {name: lane["series"] for name, lane in self.lanes.items()}
-        self.assertIn("R$ 6.89 a litre, after 6.02 to 6.43. Peak 7.58 on 29 March and 5 April", plan)
+        self.assertIn("R$ 6.89 a litre, after 6.02 to 6.43. Peak 7.58 on 29 March and 5 April", text)
         self.assertEqual(value["diesel"]["2026-03-08"], 6.89)
         self.assertEqual([week for week, v in value["diesel"].items() if v == max(value["diesel"].values())], ["2026-03-29", "2026-04-05"])
         self.assertEqual((self.lanes["diesel"]["normal"]["low"], self.lanes["diesel"]["normal"]["high"]), (6.02, 6.43))
-        self.assertIn("US$ 104, after a year between 63 and 73", plan)
+        self.assertIn("US$ 104, after a year between 63 and 73", text)
         self.assertEqual([round(self.lanes["oil"][k][m]) for k, m in (("series", "2026-03"), ("normal", "low"), ("normal", "high"))], [104, 63, 73])
-        self.assertIn("US$ 492 a tonne, after 369 to 434. Then 575 in April, 586 in June, 418 in July", plan)
+        self.assertIn("US$ 492 a tonne, after 369 to 434. Then 575 in April, 586 in June, 418 in July", text)
         self.assertEqual([round(value["fertilizer"][f"2026-0{m}"]) for m in (3, 4, 6, 7)], [492, 575, 586, 418])
-        self.assertIn("3.2 a day. The lowest month of the year before was 55.5", plan)
+        self.assertIn("3.2 a day. The lowest month of the year before was 55.5", text)
         self.assertEqual(self.lanes["ships"]["month_means"], {"2026-02": 78.2, "2026-03": 3.2})
 
     def test_weeks_start_on_sunday_and_none_is_missing(self):

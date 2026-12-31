@@ -52,11 +52,12 @@ It was frozen on 31 December 2026 at 15:55:28 UTC.
 By their own account, its authors had seen no Brazilian food price after February 2026.
 Section 1 of the plan says who had seen what, including two headlines about rice seen by accident.
 
-```
-4faa1f1704175d05283ec82c370c726fc5948eeb7105862604d2b93ace2a91fd  docs/war-to-plate-plan.md
+This command gives its hash, `4faa1f1704175d05283ec82c370c726fc5948eeb7105862604d2b93ace2a91fd`:
+
+```sh
+sed -nE 's/^> ?//p' docs/war-to-plate-plan.md | shasum -a 256
 ```
 
-`shasum -a 256 docs/war-to-plate-plan.md` gives this hash.
 The plan was not published in advance, so you have only our word for the time.
 
 The official run was at 16:11 UTC.

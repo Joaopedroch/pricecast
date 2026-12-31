@@ -1,7 +1,7 @@
 # The frozen files
 
 These are the files of [the plan](../../war-to-plate-plan.md), byte for byte.
-The plan was written as `plano-final.md`, and the folders keep the names it uses.
+The plan was written as `plano-final.md`. Its page quotes it, and the folders here keep the names it uses.
 Do not edit them: their hashes are in section 9 of the plan.
 
 | File | What it is |

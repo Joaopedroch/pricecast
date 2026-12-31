@@ -50,6 +50,11 @@ FIRST_WEEK, LAST_WEEK = "2025-11-30", "2026-12-20"  # The first and last full we
 # --- Inputs -----------------------------------------------------------------
 
 
+def plan():
+    """The frozen plan. Its page quotes it line by line, below a short note."""
+    return "".join(re.findall(r"^> ?(.*\n)", PLAN.read_text(encoding="utf-8"), re.M))
+
+
 def inputs(plan):
     """Return {file: (sha256, address)} from section 10 of the plan. The roads are left to the frozen code."""
     found = re.findall(r"^(dados/\S+)\n  \S+  sha256 ([0-9a-f]{64})\n  (.+)$", plan, re.M)
@@ -77,7 +82,7 @@ def download(path, address, body=None):
 
 
 def fetch():
-    wanted = [(WORK / name, address, COMEX if "comexstat" in name else None) for name, (_, address) in inputs(PLAN.read_text(encoding="utf-8")).items()]
+    wanted = [(WORK / name, address, COMEX if "comexstat" in name else None) for name, (_, address) in inputs(plan()).items()]
     comex = next(address for _, address, body in wanted if body)
     wanted += [(HOME / "picture" / "ships.json", SHIPS, None), (HOME / "picture" / "urea-2025-12.json", comex, DECEMBER)]
     with ThreadPoolExecutor(4) as pool:
@@ -110,7 +115,7 @@ def lay_out(work):
     for name in ("scripts", "dados/final-tabelas"):
         shutil.rmtree(work / name, ignore_errors=True)
     shutil.copytree(FROZEN / "scripts", work / "scripts", ignore=shutil.ignore_patterns("__pycache__"))
-    shutil.copy(PLAN, work / "plano-final.md")
+    (work / "plano-final.md").write_text(plan(), encoding="utf-8")
     shutil.copy(FROZEN / "plano-final.sha256", work)
     shutil.copy(FROZEN / "dados" / "SHA256SUMS", work / "dados")
     for name in ("final-tabelas", "final-estradas"):
