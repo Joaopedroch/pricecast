@@ -234,6 +234,8 @@ def refit(data, y, month, rows, inputs, kind, chance=True, given=None, folds=Non
         for fold in np.unique(folds[mine]):
             ask = np.flatnonzero(mine & (folds == fold))
             learn = seen & (folds != fold) if folds.any() else seen
+            if not learn.any():
+                continue  # nothing published yet
             seed = int(data.months[-1][:4]) + 1 if year == "new" else int(year)
             at, weight = w.sample(data, learn, np.random.default_rng([w.SEED, seed, int(fold)]))
             model = w.Line(chance) if kind == "line" else w.Trees(chance)
