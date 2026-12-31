@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The war reached the pump in a week. The plate? We cannot tell. · PriceCast</title>
+<meta name="description" content="One time line from the ships at Hormuz to the food in Brazilian shops, December 2025 to December 2026.">
+<style>
+:root { color-scheme: light dark; --back:#ffffff;--ink:#14181d;--soft:#5a626b;--hair:#e6e9ec;--band:#e8ebee;--asleep:#767e87;--awake:#1a66d0;--fuel:#d5e4fa; --gutter: 0rem; --thumb: 26px; --x: 100%; --pace: 0ms; }
+@media (prefers-color-scheme: dark) { :root { --back:#14171b;--ink:#eef0f2;--soft:#a5adb6;--hair:#262b31;--band:#2a2f36;--asleep:#939ba5;--awake:#62a4ff;--fuel:#1d3657; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--back); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+main { max-width: 76rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+h1, h2, h3, p, figure { margin: 0; }
+h1 { font-size: 1.65rem; line-height: 1.14; letter-spacing: -.022em; text-wrap: balance; }
+h1 span { display: block; }
+:focus-visible { outline: 3px solid var(--awake); outline-offset: 3px; border-radius: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+header p { margin-top: .6rem; text-wrap: pretty; }
+
+/* The time line */
+.when { display: flex; align-items: center; gap: .7rem; min-height: 2.75rem; margin-top: .9rem; font-variant-numeric: tabular-nums; }
+.play { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: var(--ink); color: var(--back); cursor: pointer; transition: transform .15s; }
+.play:active { transform: scale(.96); }
+.play svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
+.play .bars, .playing .play .arrow { display: none; }
+.playing .play .bars { display: block; }
+html:not(.js) .play, html:not(.js) .axis input { display: none; }
+
+.lanes { touch-action: pan-y; }
+.js .lanes { cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+.lane .head { padding-top: .8rem; }
+.lane h2 { font-size: 1rem; line-height: 1.3; font-weight: 650; transition: color .3s; }
+.says { display: grid; font-size: .875rem; line-height: 1.35; font-variant-numeric: tabular-nums; text-wrap: balance; }
+.says > * { grid-area: 1 / 1; }
+.says span { color: var(--soft); }
+.says i { display: inline-block; font-style: normal; }
+#food .says b { display: block; }
+.says b { font-weight: 650; }
+.live { visibility: hidden; }
+.moment .live { visibility: visible; }
+.moment .still { visibility: hidden; }
+.moment .lane:not(.up):not(#food) h2 { color: var(--soft); }
+
+.plot { position: relative; height: 4.1rem; }
+#food .plot { height: 9.5rem; }
+.plot > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.plot path { fill: none; vector-effect: non-scaling-stroke; }
+.month { stroke: var(--hair); stroke-width: 1; }
+.start { stroke: var(--asleep); stroke-width: 1; }
+.band { fill: var(--band); }
+.asleep, .awake { stroke-linejoin: round; stroke-linecap: round; }
+.asleep { stroke: var(--asleep); stroke-width: 2; }
+.awake { stroke: var(--awake); stroke-width: 3; }
+.gap { stroke: var(--awake); stroke-width: 1.5; }
+.wake { fill: var(--awake); stroke: var(--back); stroke-width: 2; }
+.ring { fill: var(--awake); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.playing .up .ring { animation: ring 1.2s ease-out; }
+@keyframes ring { from { opacity: .45; } to { opacity: 0; transform: scale(4.5); } }
+.fuel { fill: var(--fuel); }
+.zero { stroke: var(--ink); stroke-width: 1.5; }
+.hatch { stroke: var(--asleep); stroke-width: 1.4; }
+.box { fill: url(#hatch); stroke: var(--ink); stroke-width: 1.5; }
+.unknown { fill: var(--ink); stroke: var(--back); stroke-width: 7; paint-order: stroke; stroke-linejoin: round; font: 700 2.4rem/1 system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+
+.note { position: absolute; font-size: .78rem; line-height: 1.15; white-space: nowrap; transform: translateY(-50%); }
+.note.right { right: .5rem; color: var(--soft); }
+.note.left { left: 0; max-width: 22.5%; padding-left: .3rem; white-space: normal; }
+.note.under { transform: translateY(.28rem); }
+.note.over { transform: translateY(calc(-100% - .2rem)); }
+.note.end { font-weight: 650; font-variant-numeric: tabular-nums; }
+.note.scale { display: none; }
+.note.before { margin-right: .5rem; }
+
+.veil, .needle, .now { position: absolute; visibility: hidden; pointer-events: none; }
+.veil { inset: 0 -1px 0 var(--x); background: var(--back); opacity: .8; }
+.needle { inset: 0 auto 0 var(--x); width: 1.5px; margin-left: -.75px; background: var(--ink); }
+.now { left: var(--x); top: var(--y, 50%); width: 11px; height: 11px; margin: -5.5px; border: 2px solid var(--back); border-radius: 50%; background: var(--asleep); }
+.up .now { background: var(--awake); }
+.moment .needle, .moment .value .now, .moment:not(.glance) .veil { visibility: visible; }
+.veil, .needle, .now { transition: left var(--pace) linear, top var(--pace) linear; }
+
+.axis { position: relative; height: 4rem; margin-left: var(--gutter); }
+.axis input { position: absolute; top: 0; left: calc(100% * 2.5 / 396 - var(--thumb) / 2); width: calc(100% * 392 / 396 + var(--thumb)); height: var(--thumb); margin: 0; background: none; appearance: none; -webkit-appearance: none; cursor: ew-resize; touch-action: none; }
+.axis input::-webkit-slider-runnable-track { height: var(--thumb); background: linear-gradient(var(--hair), var(--hair)) center / calc(100% - var(--thumb)) 2px no-repeat; }
+.axis input::-moz-range-track { height: 2px; background: var(--hair); }
+.axis input::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: var(--thumb); height: var(--thumb); border: 2px solid var(--ink); border-radius: 50%; background: var(--back); }
+.axis input::-moz-range-thumb { box-sizing: border-box; width: var(--thumb); height: var(--thumb); border: 2px solid var(--ink); border-radius: 50%; background: var(--back); }
+.axis span { position: absolute; top: 0; transform: translateX(-50%); font-size: .78rem; line-height: 1.3; text-align: center; color: var(--soft); }
+.js .axis span { top: calc(var(--thumb) + .1rem); }
+html:not(.js) .axis { height: 2.4rem; padding-top: .2rem; }
+.axis b { font-weight: 400; }
+.axis b + b { display: none; }
+.axis small { display: block; font-size: inherit; }
+.y2025 { visibility: hidden; }
+figcaption { font-size: .92rem; margin-top: .3rem; text-wrap: pretty; }
+
+.notes { display: grid; gap: 1.4rem 3rem; margin-top: 2.6rem; }
+.notes h3 { font-size: 1rem; margin-bottom: .2rem; }
+.small { font-size: .85rem; color: var(--soft); margin-top: 1.6rem; overflow-wrap: anywhere; }
+details { margin-top: 2rem; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+summary { padding: .8rem 0; font-weight: 650; cursor: pointer; }
+.tables { display: grid; gap: 2rem 3rem; align-items: start; padding-bottom: 1.5rem; }
+table { border-collapse: collapse; width: 100%; font-size: .85rem; line-height: 1.35; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 650; font-size: 1rem; padding-bottom: .3rem; }
+th, td { padding: .35rem 0 .35rem .8rem; border-bottom: 1px solid var(--hair); text-align: right; vertical-align: bottom; font-weight: 400; }
+th:first-child { text-align: left; padding-left: 0; }
+thead th, thead td { color: var(--soft); }
+
+@media (min-width: 60rem) {
+  :root { --gutter: 17rem; }
+  main { padding: 1.75rem 2rem 4rem; }
+  header { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; align-items: end; }
+  h1 { font-size: clamp(1.5rem, 2.5vw, 2rem); }
+  header p { margin: 0; }
+  figure { margin-right: 4.6rem; }
+  .when { margin-top: 1.1rem; }
+  .lane { display: grid; grid-template-columns: var(--gutter) minmax(0, 1fr); }
+  .lane .head { padding: 1rem 1rem 0 0; }
+  .plot { height: 6rem; }
+  #food .plot { height: 10.5rem; }
+  .note { font-size: .82rem; }
+  .note.scale { display: block; left: calc(100% + .7rem); color: var(--soft); font-variant-numeric: tabular-nums; }
+  .y2025 { visibility: visible; }
+  .axis b { display: none; }
+  .axis b + b { display: block; }
+  .axis span { font-size: .82rem; }
+  figcaption { margin-left: var(--gutter); }
+  .notes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tables { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }
+@media print { .play, .axis input { display: none !important; } }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<main>
+<header>
+<h1 id="title"><span>The war reached the pump in a week.</span> <span>The plate? We cannot tell.</span></h1>
+<p>Ships almost stopped at Hormuz on 1 March 2026. Diesel in Brazil jumped in the next week’s pump survey. If the shock reached the plate, it was less than 7.9 cents a kilo for each 1,000 km of road by April to June. A slow arrival would look like no arrival. Cents are centavos of a real.</p>
+</header>
+<figure id="year" aria-labelledby="title" aria-describedby="story">
+<p class="sr" id="story">Five lanes share one time line, December 2025 to December 2026. Ships through Hormuz leave their normal range in the week of 1 March 2026. Oil and fertilizer leave theirs in March 2026, and fertilizer is back inside from July. Diesel at the pump in Brazil leaves its range in the week of 8 March 2026. Food in the shop has no line, only two ranges: -3.1 to +7.9 for April to June 2026 and -4.4 to +10.7 for September to November 2026, in cents a kilo for each 1,000 km of road. Zero, for nothing arrived, and 1.9 to 5.5, for all the fuel arrived, are inside both. So we cannot tell.</p>
+<div class="when"><button class="play" type="button" aria-label="Play the year"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.8v12.4a.8.8 0 0 0 1.2.7l10-6.2a.8.8 0 0 0 0-1.4l-10-6.2A.8.8 0 0 0 4 1.8z"/></svg><svg class="bars" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.6v12H3zM9.4 2H13v12H9.4z"/></svg></button><p id="date">December 2025 to December 2026</p></div>
+<div class="lanes">
+<section class="lane" id="ships"><div class="head"><h2>Ships through Hormuz</h2><div class="says"><p class="still"><span><i>78 a day in February,</i> <i>3 in March</i></span></p><p class="live"><b></b> <span></span></p></div></div>
+<div class="plot"><svg aria-hidden="true"><rect class="band" width="100%" y="13.0%" height="42.44%"/><svg viewBox="0 0 396 100" preserveAspectRatio="none" width="100%" height="100%"><path class="month" d="M31 0V100M62 0V100M90 0V100M121 0V100M151 0V100M182 0V100M212 0V100M243 0V100M274 0V100M304 0V100M335 0V100M365 0V100"/><path class="start" d="M90 0V100"/><path class="asleep" d="M0 50.36V50.36H6V49.9H13V55.44H20V47.53H27V47.86H34V45.95H41V50.96H48V50.82H55V46.08H62V47.86H69V38.17H76V29.87H83V25.92H90"/><path class="awake" d="M90 25.92V83.64H97V86.08H104V85.62H111V84.96H118V83.44H125V83.9H132V81.14H139V84.43H146V79.16H153V86.14H160V83.05H167V83.97H174V85.02H181V83.77H188V85.22H195V79.55H202V67.89H209V72.31H216V76.06H223V82.85H230V84.56H237V83.51H244V83.31H251V83.9H258V83.9H265V84.43H272V84.96H279V83.71H286V84.3H293V84.96H300V85.48H307V83.97H314V84.76H321V84.63H328V83.97H335V84.63H342V85.42H349V85.09H356V86.08H363V85.09H370V84.43H377V84.76H384V85.42H391"/></svg><circle class="ring" cx="22.727%" cy="83.64%" r="5.5"/><circle class="wake" cx="22.727%" cy="83.64%" r="5.5"/></svg><span class="note before" style="right:77.273%;top:83.64%">1 March</span><span class="note right" style="top:34.2%">normal, the year before</span><i class="veil"></i><i class="needle"></i><i class="now"></i><span class="note scale" style="top:34.2%">48 to 112</span></div></section>
+<section class="lane" id="oil"><div class="head"><h2>Oil</h2><div class="says"><p class="still"><span><i>US$ 71 a barrel in February,</i> <i>104 in March</i></span></p><p class="live"><b></b> <span></span></p></div></div>
+<div class="plot"><svg aria-hidden="true"><rect class="band" width="100%" y="75.24%" height="11.76%"/><svg viewBox="0 0 396 100" preserveAspectRatio="none" width="100%" height="100%"><path class="month" d="M31 0V100M62 0V100M90 0V100M121 0V100M151 0V100M182 0V100M212 0V100M243 0V100M274 0V100M304 0V100M335 0V100M365 0V100"/><path class="start" d="M90 0V100"/><path class="asleep" d="M0 87.0V87.0H31V82.13H62V77.02H90"/><path class="awake" d="M90 77.02V38.3H121V18.46H151V33.79H182V60.04H212V62.41H243V53.5H274V22.74H304V13.0H335V48.28H365"/></svg><circle class="ring" cx="22.727%" cy="38.3%" r="5.5"/><circle class="wake" cx="22.727%" cy="38.3%" r="5.5"/></svg><i class="veil"></i><i class="needle"></i><i class="now"></i><span class="note scale" style="top:81.1%">63 to 73</span></div></section>
+<section class="lane" id="diesel"><div class="head"><h2>Diesel at the pump in Brazil</h2><div class="says"><p class="still"><span><i>R$ 6.15 a litre,</i> <i>a week later 6.89</i></span></p><p class="live"><b></b> <span></span></p></div></div>
+<div class="plot"><svg aria-hidden="true"><rect class="band" width="100%" y="67.55%" height="19.45%"/><svg viewBox="0 0 396 100" preserveAspectRatio="none" width="100%" height="100%"><path class="month" d="M31 0V100M62 0V100M90 0V100M121 0V100M151 0V100M182 0V100M212 0V100M243 0V100M274 0V100M304 0V100M335 0V100M365 0V100"/><path class="start" d="M90 0V100"/><path class="asleep" d="M0 84.63V84.63H6V84.63H13V84.15H20V84.15H27V84.63H34V82.26H41V82.26H48V82.26H55V82.73H62V82.26H69V82.73H76V83.21H83V83.68H90V80.83H97"/><path class="awake" d="M97 80.83V45.73H104V23.91H111V13.47H118V13.0H125V13.0H132V16.32H139V22.49H146V27.23H153V29.13H160V31.03H167V32.92H174V34.35H181V34.82H188V35.29H195V36.24H202V38.14H209V39.56H216V41.94H223V43.36H230V42.88H237V42.88H244V43.36H251V44.78H258V45.73H265V46.21H272V46.21H279V41.94H286V34.35H293V24.86H300V23.91H307V23.44H314V24.38H321V25.33H328V25.81H335V26.28H342V26.76H349V28.18H356V28.65H363V31.5H370V35.29H377V38.14H384V41.46H391"/><path class="gap" d="M90 45.73H97"/></svg><circle class="ring" cx="24.495%" cy="45.73%" r="5.5"/><circle class="wake" cx="24.495%" cy="45.73%" r="5.5"/></svg><span class="note before" style="right:77.273%;top:45.73%">1 week</span><i class="veil"></i><i class="needle"></i><i class="now"></i><span class="note scale" style="top:77.3%">6.02 to 6.43</span></div></section>
+<section class="lane" id="fertilizer"><div class="head"><h2>Fertilizer bought by Brazil</h2><div class="says"><p class="still"><span><i>US$ 407 a tonne of urea in February,</i> <i>492 in March</i></span></p><p class="live"><b></b> <span></span></p></div></div>
+<div class="plot"><svg aria-hidden="true"><rect class="band" width="100%" y="64.82%" height="22.18%"/><svg viewBox="0 0 396 100" preserveAspectRatio="none" width="100%" height="100%"><path class="month" d="M31 0V100M62 0V100M90 0V100M121 0V100M151 0V100M182 0V100M212 0V100M243 0V100M274 0V100M304 0V100M335 0V100M365 0V100"/><path class="start" d="M90 0V100"/><path class="asleep" d="M0 78.98V78.98H31V76.56H62V74.07H90M212 13.0V70.18H243V72.06H274V74.31H304V67.59H335V66.91H365"/><path class="awake" d="M90 74.07V45.1H121V16.82H151V17.74H182V13.0H212"/></svg><circle class="ring" cx="22.727%" cy="45.1%" r="5.5"/><circle class="wake" cx="22.727%" cy="45.1%" r="5.5"/></svg><i class="veil"></i><i class="needle"></i><i class="now"></i><span class="note scale" style="top:75.9%">369 to 434</span></div></section>
+<section class="lane" id="food"><div class="head"><h2>Food in the shop</h2><div class="says"><p class="still"><b>We cannot tell</b> <span><i>cents a kilo for each 1,000 km of road</i></span></p><p class="live"><b></b> <span></span></p></div></div>
+<div class="plot"><svg aria-hidden="true"><defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="hatch" d="M0 0V7"/></pattern></defs><rect class="fuel" width="100%" y="38.48%" height="17.65%"/><svg viewBox="0 0 396 100" preserveAspectRatio="none" width="100%" height="100%"><path class="month" d="M31 0V100M62 0V100M90 0V100M121 0V100M151 0V100M182 0V100M212 0V100M243 0V100M274 0V100M304 0V100M335 0V100M365 0V100"/><path class="start" d="M90 0V100"/></svg><line class="zero" x2="100%" y1="65.44%" y2="65.44%"/><rect class="box" x="30.556%" y="26.72%" width="22.979%" height="53.91%"/><text class="unknown" x="42.045%" y="53.67%">?</text><rect class="box" x="69.192%" y="13.0%" width="22.980%" height="74.00%"/><text class="unknown" x="80.682%" y="50.00%">?</text></svg><span class="note left" style="top:47.3%">all the fuel arrived</span><span class="note left under" style="top:65.44%">nothing arrived</span><span class="note end over" style="left:30.556%;top:26.72%">+7.9</span><span class="note end under" style="left:30.556%;top:80.63%">-3.1</span><span class="note end over" style="left:69.192%;top:13.0%">+10.7</span><span class="note end under" style="left:69.192%;top:87.0%">-4.4</span><i class="veil"></i><i class="needle"></i><i class="now"></i></div></section>
+</div>
+<div class="axis"><div aria-hidden="true"><span style="left:3.914%"><b>D</b><b>Dec</b><small class="y2025">2025</small></span><span style="left:11.742%"><b>J</b><b>Jan</b><small class="y2026">2026</small></span><span style="left:19.192%"><b>F</b><b>Feb</b></span><span style="left:26.641%"><b>M</b><b>Mar</b></span><span style="left:34.343%"><b>A</b><b>Apr</b></span><span style="left:42.045%"><b>M</b><b>May</b></span><span style="left:49.747%"><b>J</b><b>Jun</b></span><span style="left:57.449%"><b>J</b><b>Jul</b></span><span style="left:65.278%"><b>A</b><b>Aug</b></span><span style="left:72.98%"><b>S</b><b>Sep</b></span><span style="left:80.682%"><b>O</b><b>Oct</b></span><span style="left:88.384%"><b>N</b><b>Nov</b></span><span style="left:96.086%"><b>D</b><b>Dec</b></span></div><input type="range" min="0" max="56" value="56" step="1" aria-label="Week" aria-valuetext="December 2025 to December 2026"></div>
+<figcaption>Both answers fit inside the boxes. Truck freight was not tested. Oil and fertilizer are monthly averages, so their dots cannot show the day.</figcaption>
+</figure>
+<section class="notes">
+<div><h3>How we looked for it</h3><p>If dearer diesel reaches the shop, food that travels farther should rise more than food that travels less. We compared 9 foods in 16 regions of Brazil, before and after diesel rose R$ 1.15 a litre. <a href="https://github.com/Tokens4Humanity/pricecast/blob/main/docs/war-to-plate-plan.md">The plan</a> was frozen first. By their own account, its authors had seen no food price after February 2026.</p></div>
+<div><h3>Why we cannot tell</h3><p>Zero is inside both boxes. So is the cost of all the extra fuel, 1.9 to 5.5 cents. If the full round-trip fuel cost had arrived, this test would have said so only 29 times in 100.</p></div>
+<div><h3>What we did not prove</h3><p>That the war moved oil, diesel and fertilizer is our reading of the dates and sizes. No test here proves it. No person has checked these results yet. <a href="https://github.com/Tokens4Humanity/pricecast/blob/main/docs/war-to-plate.md">Read the study</a> for the failed checks and the limits.</p></div>
+</section>
+<details><summary>All the numbers</summary>
+<div class="tables">
+<table><caption>By week</caption>
+<thead><tr><th scope="col">Week from</th><th scope="col">Ships through Hormuz a day</th><th scope="col">Diesel, R$ a litre</th></tr><tr><th scope="row">Normal, the year before</th><td>47.9 to 112.3</td><td>6.02 to 6.43</td></tr></thead>
+<tbody>
+<tr><th scope="row">30 November 2025</th><td>55.6</td><td>6.07</td></tr>
+<tr><th scope="row">7 December 2025</th><td>56.3</td><td>6.07</td></tr>
+<tr><th scope="row">14 December 2025</th><td>47.9</td><td>6.08</td></tr>
+<tr><th scope="row">21 December 2025</th><td>59.9</td><td>6.08</td></tr>
+<tr><th scope="row">28 December 2025</th><td>59.4</td><td>6.07</td></tr>
+<tr><th scope="row">4 January 2026</th><td>62.3</td><td>6.12</td></tr>
+<tr><th scope="row">11 January 2026</th><td>54.7</td><td>6.12</td></tr>
+<tr><th scope="row">18 January 2026</th><td>54.9</td><td>6.12</td></tr>
+<tr><th scope="row">25 January 2026</th><td>62.1</td><td>6.11</td></tr>
+<tr><th scope="row">1 February 2026</th><td>59.4</td><td>6.12</td></tr>
+<tr><th scope="row">8 February 2026</th><td>74.1</td><td>6.11</td></tr>
+<tr><th scope="row">15 February 2026</th><td>86.7</td><td>6.10</td></tr>
+<tr><th scope="row">22 February 2026</th><td>92.7</td><td>6.09</td></tr>
+<tr><th scope="row">1 March 2026</th><td>5.1</td><td>6.15</td></tr>
+<tr><th scope="row">8 March 2026</th><td>1.4</td><td>6.89</td></tr>
+<tr><th scope="row">15 March 2026</th><td>2.1</td><td>7.35</td></tr>
+<tr><th scope="row">22 March 2026</th><td>3.1</td><td>7.57</td></tr>
+<tr><th scope="row">29 March 2026</th><td>5.4</td><td>7.58</td></tr>
+<tr><th scope="row">5 April 2026</th><td>4.7</td><td>7.58</td></tr>
+<tr><th scope="row">12 April 2026</th><td>8.9</td><td>7.51</td></tr>
+<tr><th scope="row">19 April 2026</th><td>3.9</td><td>7.38</td></tr>
+<tr><th scope="row">26 April 2026</th><td>11.9</td><td>7.28</td></tr>
+<tr><th scope="row">3 May 2026</th><td>1.3</td><td>7.24</td></tr>
+<tr><th scope="row">10 May 2026</th><td>6.0</td><td>7.20</td></tr>
+<tr><th scope="row">17 May 2026</th><td>4.6</td><td>7.16</td></tr>
+<tr><th scope="row">24 May 2026</th><td>3.0</td><td>7.13</td></tr>
+<tr><th scope="row">31 May 2026</th><td>4.9</td><td>7.12</td></tr>
+<tr><th scope="row">7 June 2026</th><td>2.7</td><td>7.11</td></tr>
+<tr><th scope="row">14 June 2026</th><td>11.3</td><td>7.09</td></tr>
+<tr><th scope="row">21 June 2026</th><td>29.0</td><td>7.05</td></tr>
+<tr><th scope="row">28 June 2026</th><td>22.3</td><td>7.02</td></tr>
+<tr><th scope="row">5 July 2026</th><td>16.6</td><td>6.97</td></tr>
+<tr><th scope="row">12 July 2026</th><td>6.3</td><td>6.94</td></tr>
+<tr><th scope="row">19 July 2026</th><td>3.7</td><td>6.95</td></tr>
+<tr><th scope="row">26 July 2026</th><td>5.3</td><td>6.95</td></tr>
+<tr><th scope="row">2 August 2026</th><td>5.6</td><td>6.94</td></tr>
+<tr><th scope="row">9 August 2026</th><td>4.7</td><td>6.91</td></tr>
+<tr><th scope="row">16 August 2026</th><td>4.7</td><td>6.89</td></tr>
+<tr><th scope="row">23 August 2026</th><td>3.9</td><td>6.88</td></tr>
+<tr><th scope="row">30 August 2026</th><td>3.1</td><td>6.88</td></tr>
+<tr><th scope="row">6 September 2026</th><td>5.0</td><td>6.97</td></tr>
+<tr><th scope="row">13 September 2026</th><td>4.1</td><td>7.13</td></tr>
+<tr><th scope="row">20 September 2026</th><td>3.1</td><td>7.33</td></tr>
+<tr><th scope="row">27 September 2026</th><td>2.3</td><td>7.35</td></tr>
+<tr><th scope="row">4 October 2026</th><td>4.6</td><td>7.36</td></tr>
+<tr><th scope="row">11 October 2026</th><td>3.4</td><td>7.34</td></tr>
+<tr><th scope="row">18 October 2026</th><td>3.6</td><td>7.32</td></tr>
+<tr><th scope="row">25 October 2026</th><td>4.6</td><td>7.31</td></tr>
+<tr><th scope="row">1 November 2026</th><td>3.6</td><td>7.30</td></tr>
+<tr><th scope="row">8 November 2026</th><td>2.4</td><td>7.29</td></tr>
+<tr><th scope="row">15 November 2026</th><td>2.9</td><td>7.26</td></tr>
+<tr><th scope="row">22 November 2026</th><td>1.4</td><td>7.25</td></tr>
+<tr><th scope="row">29 November 2026</th><td>2.9</td><td>7.19</td></tr>
+<tr><th scope="row">6 December 2026</th><td>3.9</td><td>7.11</td></tr>
+<tr><th scope="row">13 December 2026</th><td>3.4</td><td>7.05</td></tr>
+<tr><th scope="row">20 December 2026</th><td>2.4</td><td>6.98</td></tr>
+</tbody>
+</table>
+<table><caption>By month</caption>
+<thead><tr><th scope="col">Month</th><th scope="col">Brent oil, US$ a barrel</th><th scope="col">Urea bought by Brazil, US$ a tonne</th></tr><tr><th scope="row">Normal, the year before</th><td>62.7 to 72.6</td><td>369.0 to 434.0</td></tr></thead>
+<tbody>
+<tr><th scope="row">December 2025</th><td>62.7</td><td>392.5</td></tr>
+<tr><th scope="row">January 2026</th><td>66.8</td><td>399.6</td></tr>
+<tr><th scope="row">February 2026</th><td>71.1</td><td>406.9</td></tr>
+<tr><th scope="row">March 2026</th><td>103.7</td><td>491.8</td></tr>
+<tr><th scope="row">April 2026</th><td>120.4</td><td>574.7</td></tr>
+<tr><th scope="row">May 2026</th><td>107.5</td><td>572.0</td></tr>
+<tr><th scope="row">June 2026</th><td>85.4</td><td>585.9</td></tr>
+<tr><th scope="row">July 2026</th><td>83.4</td><td>418.3</td></tr>
+<tr><th scope="row">August 2026</th><td>90.9</td><td>412.8</td></tr>
+<tr><th scope="row">September 2026</th><td>116.8</td><td>406.2</td></tr>
+<tr><th scope="row">October 2026</th><td>125.0</td><td>425.9</td></tr>
+<tr><th scope="row">November 2026</th><td>95.3</td><td>427.9</td></tr>
+</tbody>
+</table>
+<table><caption>Food in the shop</caption>
+<thead><tr><th scope="col">Months</th><th scope="col">Range, cents a kilo for each 1,000 km of road</th></tr><tr><th scope="row">If nothing arrived, and if all the fuel did</th><td>0, and 1.9 to 5.5</td></tr></thead>
+<tbody>
+<tr><th scope="row">April to June 2026</th><td>-3.1 to +7.9</td></tr>
+<tr><th scope="row">September to November 2026</th><td>-4.4 to +10.7</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<p class="small">Ships: <a href="https://portwatch.imf.org/">International Monetary Fund</a>, PortWatch, Daily Chokepoints Data, Strait of Hormuz. Oil: <a href="https://www.worldbank.org/en/research/commodity-markets">World Bank</a>, Commodity Price Data (Pink Sheet), Brent crude, monthly mean. Diesel: <a href="https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/serie-historica-do-levantamento-de-precos">ANP</a>, weekly fuel price survey, diesel S10, mean pump price. Fertilizer: <a href="https://comexstat.mdic.gov.br/">Comex Stat</a>, Ministry of Development, Industry, Trade and Services, product code 31021010, price at the port of origin (FOB). Food: <a href="https://sidra.ibge.gov.br/tabela/7060">IBGE</a>, consumer prices (IPCA) for 9 foods in 16 regions, with diesel by state from ANP, road distances from OpenStreetMap contributors (ODbL) and price levels from Conab. Read on 31 December 2026. Weekly means and prices per tonne are our arithmetic.</p>
+</main>
+<script>
+(() => {
+  const WEEKS = [["2025-11-30","30 November to 6 December 2025",[["55.6","a day",false,50.36],["US$ 62.7","a barrel, December average",false,87.0],["R$ 6.07","a litre",false,84.63],["US$ 392.5","a tonne of urea, December average",false,78.98],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2025-12-07","7 to 13 December 2025",[["56.3","a day",false,49.9],["US$ 62.7","a barrel, December average",false,87.0],["R$ 6.07","a litre",false,84.63],["US$ 392.5","a tonne of urea, December average",false,78.98],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2025-12-14","14 to 20 December 2025",[["47.9","a day",false,55.44],["US$ 62.7","a barrel, December average",false,87.0],["R$ 6.08","a litre",false,84.15],["US$ 392.5","a tonne of urea, December average",false,78.98],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2025-12-21","21 to 27 December 2025",[["59.9","a day",false,47.53],["US$ 62.7","a barrel, December average",false,87.0],["R$ 6.08","a litre",false,84.15],["US$ 392.5","a tonne of urea, December average",false,78.98],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2025-12-28","28 December to 3 January 2026",[["59.4","a day",false,47.86],["US$ 62.7","a barrel, December average",false,87.0],["R$ 6.07","a litre",false,84.63],["US$ 392.5","a tonne of urea, December average",false,78.98],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2026-01-04","4 to 10 January 2026",[["62.3","a day",false,45.95],["US$ 66.8","a barrel, January average",false,82.13],["R$ 6.12","a litre",false,82.26],["US$ 399.6","a tonne of urea, January average",false,76.56],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2026-01-11","11 to 17 January 2026",[["54.7","a day",false,50.96],["US$ 66.8","a barrel, January average",false,82.13],["R$ 6.12","a litre",false,82.26],["US$ 399.6","a tonne of urea, January average",false,76.56],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2026-01-18","18 to 24 January 2026",[["54.9","a day",false,50.82],["US$ 66.8","a barrel, January average",false,82.13],["R$ 6.12","a litre",false,82.26],["US$ 399.6","a tonne of urea, January average",false,76.56],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2026-01-25","25 to 31 January 2026",[["62.1","a day",false,46.08],["US$ 66.8","a barrel, January average",false,82.13],["R$ 6.11","a litre",false,82.73],["US$ 399.6","a tonne of urea, January average",false,76.56],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2026-02-01","1 to 7 February 2026",[["59.4","a day",false,47.86],["US$ 71.1","a barrel, February average",false,77.02],["R$ 6.12","a litre",false,82.26],["US$ 406.9","a tonne of urea, February average",false,74.07],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2026-02-08","8 to 14 February 2026",[["74.1","a day",false,38.17],["US$ 71.1","a barrel, February average",false,77.02],["R$ 6.11","a litre",false,82.73],["US$ 406.9","a tonne of urea, February average",false,74.07],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2026-02-15","15 to 21 February 2026",[["86.7","a day",false,29.87],["US$ 71.1","a barrel, February average",false,77.02],["R$ 6.10","a litre",false,83.21],["US$ 406.9","a tonne of urea, February average",false,74.07],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2026-02-22","22 to 28 February 2026",[["92.7","a day",false,25.92],["US$ 71.1","a barrel, February average",false,77.02],["R$ 6.09","a litre",false,83.68],["US$ 406.9","a tonne of urea, February average",false,74.07],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2026-03-01","1 to 7 March 2026",[["5.1","a day",true,83.64],["US$ 103.7","a barrel, March average",true,38.3],["R$ 6.15","a litre",false,80.83],["US$ 491.8","a tonne of urea, March average",true,45.1],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2026-03-08","8 to 14 March 2026",[["1.4","a day",true,86.08],["US$ 103.7","a barrel, March average",true,38.3],["R$ 6.89","a litre",true,45.73],["US$ 491.8","a tonne of urea, March average",true,45.1],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2026-03-15","15 to 21 March 2026",[["2.1","a day",true,85.62],["US$ 103.7","a barrel, March average",true,38.3],["R$ 7.35","a litre",true,23.91],["US$ 491.8","a tonne of urea, March average",true,45.1],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2026-03-22","22 to 28 March 2026",[["3.1","a day",true,84.96],["US$ 103.7","a barrel, March average",true,38.3],["R$ 7.57","a litre",true,13.47],["US$ 491.8","a tonne of urea, March average",true,45.1],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2026-03-29","29 March to 4 April 2026",[["5.4","a day",true,83.44],["US$ 120.4","a barrel, April average",true,18.46],["R$ 7.58","a litre",true,13.0],["US$ 574.7","a tonne of urea, April average",true,16.82],["We cannot tell","-3.1 to +7.9 cents a kilo for each 1,000 km",false,null]]],["2026-04-05","5 to 11 April 2026",[["4.7","a day",true,83.9],["US$ 120.4","a barrel, April average",true,18.46],["R$ 7.58","a litre",true,13.0],["US$ 574.7","a tonne of urea, April average",true,16.82],["We cannot tell","-3.1 to +7.9 cents a kilo for each 1,000 km",false,null]]],["2026-04-12","12 to 18 April 2026",[["8.9","a day",true,81.14],["US$ 120.4","a barrel, April average",true,18.46],["R$ 7.51","a litre",true,16.32],["US$ 574.7","a tonne of urea, April average",true,16.82],["We cannot tell","-3.1 to +7.9 cents a kilo for each 1,000 km",false,null]]],["2026-04-19","19 to 25 April 2026",[["3.9","a day",true,84.43],["US$ 120.4","a barrel, April average",true,18.46],["R$ 7.38","a litre",true,22.49],["US$ 574.7","a tonne of urea, April average",true,16.82],["We cannot tell","-3.1 to +7.9 cents a kilo for each 1,000 km",false,null]]],["2026-04-26","26 April to 2 May 2026",[["11.9","a day",true,79.16],["US$ 120.4","a barrel, April average",true,18.46],["R$ 7.28","a litre",true,27.23],["US$ 574.7","a tonne of urea, April average",true,16.82],["We cannot tell","-3.1 to +7.9 cents a kilo for each 1,000 km",false,null]]],["2026-05-03","3 to 9 May 2026",[["1.3","a day",true,86.14],["US$ 107.5","a barrel, May average",true,33.79],["R$ 7.24","a litre",true,29.13],["US$ 572.0","a tonne of urea, May average",true,17.74],["We cannot tell","-3.1 to +7.9 cents a kilo for each 1,000 km",false,null]]],["2026-05-10","10 to 16 May 2026",[["6.0","a day",true,83.05],["US$ 107.5","a barrel, May average",true,33.79],["R$ 7.20","a litre",true,31.03],["US$ 572.0","a tonne of urea, May average",true,17.74],["We cannot tell","-3.1 to +7.9 cents a kilo for each 1,000 km",false,null]]],["2026-05-17","17 to 23 May 2026",[["4.6","a day",true,83.97],["US$ 107.5","a barrel, May average",true,33.79],["R$ 7.16","a litre",true,32.92],["US$ 572.0","a tonne of urea, May average",true,17.74],["We cannot tell","-3.1 to +7.9 cents a kilo for each 1,000 km",false,null]]],["2026-05-24","24 to 30 May 2026",[["3.0","a day",true,85.02],["US$ 107.5","a barrel, May average",true,33.79],["R$ 7.13","a litre",true,34.35],["US$ 572.0","a tonne of urea, May average",true,17.74],["We cannot tell","-3.1 to +7.9 cents a kilo for each 1,000 km",false,null]]],["2026-05-31","31 May to 6 June 2026",[["4.9","a day",true,83.77],["US$ 85.4","a barrel, June average",true,60.04],["R$ 7.12","a litre",true,34.82],["US$ 585.9","a tonne of urea, June average",true,13.0],["We cannot tell","-3.1 to +7.9 cents a kilo for each 1,000 km",false,null]]],["2026-06-07","7 to 13 June 2026",[["2.7","a day",true,85.22],["US$ 85.4","a barrel, June average",true,60.04],["R$ 7.11","a litre",true,35.29],["US$ 585.9","a tonne of urea, June average",true,13.0],["We cannot tell","-3.1 to +7.9 cents a kilo for each 1,000 km",false,null]]],["2026-06-14","14 to 20 June 2026",[["11.3","a day",true,79.55],["US$ 85.4","a barrel, June average",true,60.04],["R$ 7.09","a litre",true,36.24],["US$ 585.9","a tonne of urea, June average",true,13.0],["We cannot tell","-3.1 to +7.9 cents a kilo for each 1,000 km",false,null]]],["2026-06-21","21 to 27 June 2026",[["29.0","a day",true,67.89],["US$ 85.4","a barrel, June average",true,60.04],["R$ 7.05","a litre",true,38.14],["US$ 585.9","a tonne of urea, June average",true,13.0],["We cannot tell","-3.1 to +7.9 cents a kilo for each 1,000 km",false,null]]],["2026-06-28","28 June to 4 July 2026",[["22.3","a day",true,72.31],["US$ 83.4","a barrel, July average",true,62.41],["R$ 7.02","a litre",true,39.56],["US$ 418.3","a tonne of urea, July average",false,70.18],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2026-07-05","5 to 11 July 2026",[["16.6","a day",true,76.06],["US$ 83.4","a barrel, July average",true,62.41],["R$ 6.97","a litre",true,41.94],["US$ 418.3","a tonne of urea, July average",false,70.18],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2026-07-12","12 to 18 July 2026",[["6.3","a day",true,82.85],["US$ 83.4","a barrel, July average",true,62.41],["R$ 6.94","a litre",true,43.36],["US$ 418.3","a tonne of urea, July average",false,70.18],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2026-07-19","19 to 25 July 2026",[["3.7","a day",true,84.56],["US$ 83.4","a barrel, July average",true,62.41],["R$ 6.95","a litre",true,42.88],["US$ 418.3","a tonne of urea, July average",false,70.18],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2026-07-26","26 July to 1 August 2026",[["5.3","a day",true,83.51],["US$ 83.4","a barrel, July average",true,62.41],["R$ 6.95","a litre",true,42.88],["US$ 418.3","a tonne of urea, July average",false,70.18],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2026-08-02","2 to 8 August 2026",[["5.6","a day",true,83.31],["US$ 90.9","a barrel, August average",true,53.5],["R$ 6.94","a litre",true,43.36],["US$ 412.8","a tonne of urea, August average",false,72.06],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2026-08-09","9 to 15 August 2026",[["4.7","a day",true,83.9],["US$ 90.9","a barrel, August average",true,53.5],["R$ 6.91","a litre",true,44.78],["US$ 412.8","a tonne of urea, August average",false,72.06],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2026-08-16","16 to 22 August 2026",[["4.7","a day",true,83.9],["US$ 90.9","a barrel, August average",true,53.5],["R$ 6.89","a litre",true,45.73],["US$ 412.8","a tonne of urea, August average",false,72.06],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2026-08-23","23 to 29 August 2026",[["3.9","a day",true,84.43],["US$ 90.9","a barrel, August average",true,53.5],["R$ 6.88","a litre",true,46.21],["US$ 412.8","a tonne of urea, August average",false,72.06],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2026-08-30","30 August to 5 September 2026",[["3.1","a day",true,84.96],["US$ 116.8","a barrel, September average",true,22.74],["R$ 6.88","a litre",true,46.21],["US$ 406.2","a tonne of urea, September average",false,74.31],["We cannot tell","-4.4 to +10.7 cents a kilo for each 1,000 km",false,null]]],["2026-09-06","6 to 12 September 2026",[["5.0","a day",true,83.71],["US$ 116.8","a barrel, September average",true,22.74],["R$ 6.97","a litre",true,41.94],["US$ 406.2","a tonne of urea, September average",false,74.31],["We cannot tell","-4.4 to +10.7 cents a kilo for each 1,000 km",false,null]]],["2026-09-13","13 to 19 September 2026",[["4.1","a day",true,84.3],["US$ 116.8","a barrel, September average",true,22.74],["R$ 7.13","a litre",true,34.35],["US$ 406.2","a tonne of urea, September average",false,74.31],["We cannot tell","-4.4 to +10.7 cents a kilo for each 1,000 km",false,null]]],["2026-09-20","20 to 26 September 2026",[["3.1","a day",true,84.96],["US$ 116.8","a barrel, September average",true,22.74],["R$ 7.33","a litre",true,24.86],["US$ 406.2","a tonne of urea, September average",false,74.31],["We cannot tell","-4.4 to +10.7 cents a kilo for each 1,000 km",false,null]]],["2026-09-27","27 September to 3 October 2026",[["2.3","a day",true,85.48],["US$ 116.8","a barrel, September average",true,22.74],["R$ 7.35","a litre",true,23.91],["US$ 406.2","a tonne of urea, September average",false,74.31],["We cannot tell","-4.4 to +10.7 cents a kilo for each 1,000 km",false,null]]],["2026-10-04","4 to 10 October 2026",[["4.6","a day",true,83.97],["US$ 125.0","a barrel, October average",true,13.0],["R$ 7.36","a litre",true,23.44],["US$ 425.9","a tonne of urea, October average",false,67.59],["We cannot tell","-4.4 to +10.7 cents a kilo for each 1,000 km",false,null]]],["2026-10-11","11 to 17 October 2026",[["3.4","a day",true,84.76],["US$ 125.0","a barrel, October average",true,13.0],["R$ 7.34","a litre",true,24.38],["US$ 425.9","a tonne of urea, October average",false,67.59],["We cannot tell","-4.4 to +10.7 cents a kilo for each 1,000 km",false,null]]],["2026-10-18","18 to 24 October 2026",[["3.6","a day",true,84.63],["US$ 125.0","a barrel, October average",true,13.0],["R$ 7.32","a litre",true,25.33],["US$ 425.9","a tonne of urea, October average",false,67.59],["We cannot tell","-4.4 to +10.7 cents a kilo for each 1,000 km",false,null]]],["2026-10-25","25 to 31 October 2026",[["4.6","a day",true,83.97],["US$ 125.0","a barrel, October average",true,13.0],["R$ 7.31","a litre",true,25.81],["US$ 425.9","a tonne of urea, October average",false,67.59],["We cannot tell","-4.4 to +10.7 cents a kilo for each 1,000 km",false,null]]],["2026-11-01","1 to 7 November 2026",[["3.6","a day",true,84.63],["US$ 95.3","a barrel, November average",true,48.28],["R$ 7.30","a litre",true,26.28],["US$ 427.9","a tonne of urea, November average",false,66.91],["We cannot tell","-4.4 to +10.7 cents a kilo for each 1,000 km",false,null]]],["2026-11-08","8 to 14 November 2026",[["2.4","a day",true,85.42],["US$ 95.3","a barrel, November average",true,48.28],["R$ 7.29","a litre",true,26.76],["US$ 427.9","a tonne of urea, November average",false,66.91],["We cannot tell","-4.4 to +10.7 cents a kilo for each 1,000 km",false,null]]],["2026-11-15","15 to 21 November 2026",[["2.9","a day",true,85.09],["US$ 95.3","a barrel, November average",true,48.28],["R$ 7.26","a litre",true,28.18],["US$ 427.9","a tonne of urea, November average",false,66.91],["We cannot tell","-4.4 to +10.7 cents a kilo for each 1,000 km",false,null]]],["2026-11-22","22 to 28 November 2026",[["1.4","a day",true,86.08],["US$ 95.3","a barrel, November average",true,48.28],["R$ 7.25","a litre",true,28.65],["US$ 427.9","a tonne of urea, November average",false,66.91],["We cannot tell","-4.4 to +10.7 cents a kilo for each 1,000 km",false,null]]],["2026-11-29","29 November to 5 December 2026",[["2.9","a day",true,85.09],["Not published yet","",false,null],["R$ 7.19","a litre",true,31.5],["Not published yet","",false,null],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2026-12-06","6 to 12 December 2026",[["3.9","a day",true,84.43],["Not published yet","",false,null],["R$ 7.11","a litre",true,35.29],["Not published yet","",false,null],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2026-12-13","13 to 19 December 2026",[["3.4","a day",true,84.76],["Not published yet","",false,null],["R$ 7.05","a litre",true,38.14],["Not published yet","",false,null],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]],["2026-12-20","20 to 26 December 2026",[["2.4","a day",true,85.42],["Not published yet","",false,null],["R$ 6.98","a litre",true,41.46],["Not published yet","",false,null],["We cannot tell","cents a kilo for each 1,000 km of road",false,null]]]], DAYS = 396, LAST = WEEKS.length;
+  const figure = document.getElementById('year'), slider = figure.querySelector('input'), lanes = [...figure.querySelectorAll('.lane')];
+  const area = figure.querySelector('.lanes'), play = figure.querySelector('.play'), date = document.getElementById('date'), year = date.textContent;
+  const names = lanes.map(lane => lane.querySelector('h2').textContent);
+  let kept = LAST, timer = 0;
+
+  // `glance` follows the mouse without hiding the weeks after it.
+  function show(at, glance = false) {
+    const week = WEEKS[at];
+    figure.classList.toggle('moment', !!week);
+    figure.classList.toggle('glance', glance);
+    date.textContent = week ? week[1] : year;
+    if (!glance) {
+      kept = slider.value = at;
+      slider.setAttribute('aria-valuetext', week ? week[1] + '. ' + week[2].map(([value, rest], i) => `${names[i]}: ${value} ${rest}`.trim()).join('. ') : year);
+    }
+    if (!week) { lanes.forEach(lane => lane.classList.remove('up', 'value')); return; }
+    figure.style.setProperty('--x', 100 * (7 * at + 2.5) / DAYS + '%');  // The middle day of the week.
+    week[2].forEach(([value, rest, up, y], i) => {
+      const lane = lanes[i];
+      lane.querySelector('.live b').textContent = value;
+      lane.querySelector('.live span').replaceChildren(...rest.split(', ').flatMap((part, n, all) => {
+        const piece = document.createElement('i');  // Breaks after the comma.
+        piece.textContent = part + (n + 1 < all.length ? ',' : '');
+        return n ? [' ', piece] : [piece];
+      }));
+      lane.classList.toggle('up', up);
+      lane.classList.toggle('value', y !== null);
+      if (y !== null) lane.style.setProperty('--y', y + '%');
+    });
+  }
+  const keep = () => history.replaceState(null, '', kept < LAST ? '#' + WEEKS[kept][0] : location.pathname + location.search);
+
+  function stop() {
+    clearTimeout(timer);
+    timer = 0;
+    figure.classList.remove('playing');
+    figure.style.setProperty('--pace', '0ms');
+    play.setAttribute('aria-label', 'Play the year');
+  }
+  // The weeks from late February to early April pass slowly: that is when the shock moves.
+  function step(at) {
+    const pace = at > 11 && at < 19 ? 640 : 125;
+    figure.style.setProperty('--pace', pace + 'ms');
+    show(at);
+    timer = setTimeout(() => { if (at + 1 < LAST) step(at + 1); else { stop(); show(LAST); keep(); } }, at + 1 < LAST ? pace : 900);
+  }
+  play.addEventListener('click', () => {
+    if (timer) { stop(); keep(); return; }
+    figure.classList.add('playing');
+    play.setAttribute('aria-label', 'Pause');
+    step(kept + 1 < LAST ? kept : 0);
+  });
+  slider.addEventListener('input', () => { stop(); show(+slider.value); });
+  slider.addEventListener('change', keep);
+
+  const weekAt = event => {
+    const box = lanes[0].querySelector('.plot').getBoundingClientRect();
+    return Math.min(LAST - 1, Math.max(0, Math.floor(((event.clientX - box.left) / box.width * DAYS + 1) / 7)));
+  };
+  let from = null, moved = false;
+  area.addEventListener('pointerdown', event => {
+    if (event.button) return;
+    from = event.clientX;
+    moved = false;
+    if (event.pointerType === 'mouse') { area.setPointerCapture(event.pointerId); stop(); show(weekAt(event)); }
+  });
+  area.addEventListener('pointermove', event => {
+    if (from !== null) {
+      // A thumb that moves up or down scrolls the page. Only a sideways one gets here and scrubs.
+      if (!moved && event.pointerType !== 'mouse' && Math.abs(event.clientX - from) < 5) return;
+      moved = true;
+      stop();
+      show(weekAt(event));
+    } else if (event.pointerType === 'mouse' && !timer) show(weekAt(event), true);
+  });
+  area.addEventListener('pointerup', event => {
+    if (from === null) return;
+    from = null;
+    stop();
+    show(weekAt(event));
+    keep();
+  });
+  area.addEventListener('pointercancel', () => { from = null; });
+  area.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse' && from === null && !timer) show(kept); });
+
+  const open = () => { const at = WEEKS.findIndex(week => '#' + week[0] === location.hash); stop(); show(at < 0 ? LAST : at); };
+  addEventListener('hashchange', open);
+  open();
+})();
+</script>
+</body>
+</html>
