@@ -2,6 +2,7 @@
 
     python tools/war_to_plate.py fetch      download the inputs named in the plan
     python tools/war_to_plate.py test       run the frozen test on them, code unchanged
+    python tools/war_to_plate.py limits     compute the frozen limits and the odds of each answer again
     python tools/war_to_plate.py series     compute the numbers of the picture again
 
 The frozen code is in docs/experiments/war-to-plate/. It works in a folder under the home folder, so
@@ -132,12 +133,24 @@ def run_frozen(source, opening):
     exec(compile(ast.Module(start.body, []), str(source), "exec"), names)
 
 
-def test():
+def prepare(*scripts):
+    """Run frozen scripts of scripts/preparo/, unchanged."""
     lay_out(WORK)
     os.environ["HOME"] = str(HOME)
-    for script in ("01_rotas.py", "02_tabelas.py"):
+    for script in scripts:
         print(f"--- {script}", flush=True)
         subprocess.run([sys.executable, "-I", str(WORK / "scripts/preparo" / script)], check=True)
+
+
+def limits():
+    prepare("01_rotas.py", "02_tabelas.py", "03_desenho.py")
+    name = "scripts/teste-final/projeto.json"
+    same = json.loads((WORK / name).read_text()) == json.loads((FROZEN / name).read_text())
+    print("\nThe same limits as the frozen ones." if same else f"\nThese are not the frozen limits, which are in {(FROZEN / name).relative_to(ROOT)}.")
+
+
+def test():
+    prepare("01_rotas.py", "02_tabelas.py")
     found = differences(WORK)
     print("\n--- teste.py")
     for state in ("changed", "missing"):
@@ -220,8 +233,8 @@ def series():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("command", choices=["fetch", "test", "series"])
-    {"fetch": fetch, "test": test, "series": series}[parser.parse_args().command]()
+    parser.add_argument("command", choices=["fetch", "test", "limits", "series"])
+    {"fetch": fetch, "test": test, "limits": limits, "series": series}[parser.parse_args().command]()
 
 
 if __name__ == "__main__":

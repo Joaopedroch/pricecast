@@ -192,11 +192,13 @@ It needs macOS or Linux, Python 3.12, curl and two packages.
 pip install numpy==2.6.0 openpyxl==3.1.5
 python tools/war_to_plate.py fetch
 python tools/war_to_plate.py test
+python tools/war_to_plate.py limits
 python tools/war_to_plate.py series
 ```
 
 - `fetch` downloads about 25 MB from the addresses in the plan into `prices/`, which Git ignores.
 - `test` rebuilds the tables with the frozen scripts, names every file that differs from its frozen hash, and runs the frozen test. Only the check of the 56 hashes is replaced, because it also asks for the laws and studies the plan cites.
+- `limits` computes the frozen limits and the table of odds again, from prices before the war. It takes a minute or two.
 - `series` computes the numbers of the picture again and compares them with [war-to-plate.json](war-to-plate.json).
 - A second download on 31 December 2026 gave the same 34 files and the same numbers.
 - **Conab keeps only the last 12 months.** From January 2027 its file starts to lose the months before the war, and we may not publish our copy. The second survey and the base prices then need a copy saved earlier. The IBGE prices do not expire.
