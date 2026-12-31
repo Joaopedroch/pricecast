@@ -64,12 +64,12 @@ WEIGHTS = {
 }
 
 
-def download(url):
+def download(url, parse=bytes):
     for wait in (2, 5, 10, None):
         try:
             request = Request(url, headers={"User-Agent": "pricecast"})
             with urlopen(request, timeout=90) as response:
-                return response.read()
+                return parse(response.read())
         except Exception as error:
             if wait is None:
                 raise SystemExit(f"error: no data from {url}: {error}")
@@ -77,7 +77,7 @@ def download(url):
 
 
 def get_json(url):
-    return json.loads(download(url))
+    return download(url, json.loads)
 
 
 def save(path, data):
@@ -375,7 +375,7 @@ def main(argv=None):
     parser.add_argument("--match-rows", action="store_true",
                         help="Train the price model on the same months as the weather model. Needs --out")
     args = parser.parse_args(argv)
-    if args.match_rows and args.out == HERE:
+    if args.match_rows and args.out.resolve() == HERE:
         parser.error("--match-rows needs --out, so the published tables are not overwritten")
     if args.cmd == "fetch":
         return fetch(args.weather_dir)
