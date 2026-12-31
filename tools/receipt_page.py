@@ -261,6 +261,7 @@ def page(data):
         "held": data["held"], "published": published,
     }
     parts = {
+        "SELECT": TEMPLATE.with_name("searchable_select.html").read_text(encoding="utf-8"),
         "TITLE": escape(title), "FINDING": escape(finding, quote=False), "YEARS": data["years"],
         "HELD": data["held"], "TESTS": data["tests"],
         "MADE": f"{made.day} {made:%B %Y}",

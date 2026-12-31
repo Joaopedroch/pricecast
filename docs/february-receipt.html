@@ -49,10 +49,17 @@ h1 { font-size: clamp(1.6rem, 2.7vw, 2.15rem); line-height: 1.12; letter-spacing
 
 #receipt { position: absolute; z-index: 1; top: 22px; color: var(--print); transition: left var(--slide); }
 .sheet { position: absolute; inset: 0 0 auto; background: var(--paper); padding: 15px 18px 0; display: flex; flex-direction: column; }
-.head { display: flex; justify-content: space-between; align-items: center; gap: .6rem; }
+.head { display: flex; justify-content: space-between; align-items: center; gap: .6rem; min-height: 23px; }
 .head img { display: block; height: 23px; width: auto; }
-.head select { appearance: none; border: 0; border-radius: 0; margin: -6px -4px; padding: 7px 20px 6px 4px; min-width: 0; color: inherit; font: 700 15px/1.1 var(--mono); text-align: right; text-align-last: right; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2305403d' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 4px center; }
-.head option { color: #191919; background: #fff; }
+.head .picker { --back: var(--paper); --quiet: var(--dim); margin: -6px -4px; max-width: 13rem; }
+.head .picker::after { right: 6px; }
+.head .picker input { border: 0; min-height: 0; padding: 7px 22px 6px 4px; text-align: right; font: 700 16px/1.1 var(--mono); border-radius: 0; color-scheme: light; }
+.head .picker input[aria-expanded=true] { box-shadow: inset 0 -2px var(--wall); }
+.head .picker [role=listbox] { left: auto; right: 0; width: max(100%, 13rem); }
+@media (max-width: 389px) {
+  .head img { width: clamp(4.25rem, 100vw - 260px, 6.6rem); height: auto; }
+  .head .picker input[aria-expanded=false] { font-size: 14px; padding-left: 0; }
+}
 .banner { display: flex; justify-content: space-between; margin: 9px 0 0; padding: 5px 7px 4px; background: var(--print); color: #fff; font-weight: 700; }
 #items { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; margin: 4px 0; padding: 0; list-style: none; }
 #items li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; }
@@ -118,6 +125,148 @@ th:first-child, td:first-child { text-align: left; padding-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
+<style>
+.picker { position: relative; display: block; min-width: 0; }
+.picker::after { content: ""; position: absolute; right: .9rem; top: 50%; width: .44rem; height: .44rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.picker:has([aria-expanded=true])::after { transform: translateY(-30%) rotate(225deg); }
+.picker input { display: block; width: 100%; min-width: 0; padding: .6rem 2.1rem .6rem .7rem; font: inherit; font-size: 1rem; color: inherit; background: var(--back); border: 1px solid var(--quiet); border-radius: .4rem; min-height: 2.8rem; text-overflow: ellipsis; cursor: pointer; }
+.picker input[aria-expanded=true] { cursor: text; }
+.picker input:disabled { cursor: default; opacity: .7; }
+.picker [role=listbox] { position: absolute; z-index: 5; top: calc(100% + .35rem); left: 0; width: 100%; max-height: min(17rem, 38dvh); overflow-y: auto; overscroll-behavior: contain; color: inherit; background: var(--back); border: 1px solid var(--quiet); border-radius: .45rem; box-shadow: 0 6px 22px #0002; padding: .25rem; font: .95rem/1.35 system-ui, sans-serif; text-align: left; }
+.picker [role=listbox] > div { padding: .72rem; overflow-wrap: anywhere; border-radius: .26rem; }
+.picker [role=option] { cursor: pointer; }
+.picker [aria-selected=true] { background: color-mix(in srgb, currentColor 12%, var(--back)); font-weight: 600; }
+@media (hover: hover) { .picker [role=option]:hover { background: color-mix(in srgb, currentColor 8%, var(--back)); } }
+</style>
+<script>
+// Embedded by both page generators so downloaded pages work offline.
+class Select {
+  constructor(input, onChange) {
+    this.input = input;
+    this.onChange = onChange;
+    const list = this.list = document.createElement("div");
+    list.id = input.id + "-options";
+    list.hidden = true;
+    list.setAttribute("role", "listbox");
+    list.setAttribute("aria-label", input.labels[0].textContent);
+    input.after(list);
+    input.setAttribute("role", "combobox");
+    input.setAttribute("aria-controls", list.id);
+    input.setAttribute("aria-autocomplete", "list");
+    input.setAttribute("aria-expanded", "false");
+    input.autocomplete = "off";
+    input.spellcheck = false;
+    input.addEventListener("focus", () => input.select());
+    input.addEventListener("click", () => {
+      if (list.hidden) this.open();
+    });
+    input.addEventListener("input", () => this.filter(input.value));
+    input.addEventListener("keydown", event => this.key(event));
+    input.addEventListener("blur", () => this.close());
+    // Keep focus on the combobox while clicking an option or scrolling the list.
+    list.addEventListener("mousedown", event => event.preventDefault());
+    list.addEventListener("click", event => {
+      const option = event.target.closest("[role=option]");
+      if (option) {
+        this.commit(+option.dataset.index);
+        if (event.pointerType === "touch") input.blur();
+      }
+    });
+  }
+
+  setOptions(options, value) {
+    this.options = options;
+    this.input.disabled = !options.length;
+    this.setValue(value);
+  }
+
+  setValue(value) {
+    this.value = value;
+    this.label = this.options.find(item => item.value === value)?.label ?? "No recent price";
+    this.close();
+  }
+
+  close() {
+    this.list.hidden = true;
+    this.input.value = this.label;
+    this.input.setAttribute("aria-expanded", "false");
+    this.input.removeAttribute("aria-activedescendant");
+  }
+
+  open() {
+    this.input.value = "";
+    this.input.placeholder = "Search…";
+    this.filter("");
+  }
+
+  filter(query) {
+    const fold = text => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+    const search = fold(query.trim());
+    this.matches = this.options.filter(item => fold(item.label).includes(search));
+    const list = this.list;
+    list.replaceChildren();
+    for (const [index, item] of this.matches.entries()) {
+      const option = document.createElement("div");
+      option.id = list.id + "-" + index;
+      option.dataset.index = index;
+      option.setAttribute("role", "option");
+      option.textContent = item.label;
+      list.append(option);
+    }
+    list.hidden = false;
+    this.input.setAttribute("aria-expanded", "true");
+    this.input.removeAttribute("aria-activedescendant");
+    if (!this.matches.length) {
+      const empty = document.createElement("div");
+      empty.setAttribute("role", "status");
+      empty.textContent = "No matches";
+      list.append(empty);
+      return;
+    }
+    this.highlight(search ? 0 : this.matches.findIndex(item => item.value === this.value));
+  }
+
+  highlight(index) {
+    const list = this.list;
+    list.querySelector('[aria-selected="true"]')?.removeAttribute("aria-selected");
+    this.active = Math.max(0, Math.min(index, this.matches.length - 1));
+    const option = list.children[this.active];
+    option.setAttribute("aria-selected", "true");
+    this.input.setAttribute("aria-activedescendant", option.id);
+    const top = option.offsetTop, bottom = top + option.offsetHeight;
+    if (top < list.scrollTop) list.scrollTop = top;
+    if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
+  }
+
+  commit(index) {
+    const {value} = this.matches[index];
+    this.setValue(value);
+    this.onChange(value);
+    this.input.select();
+  }
+
+  key(event) {
+    if (event.isComposing) return;
+    const key = event.key;
+    if (this.list.hidden) {
+      if (!["ArrowDown", "ArrowUp", "Enter"].includes(key)) return;
+      event.preventDefault();
+      this.open();
+      return;
+    }
+    if (!["Escape", "Enter", "ArrowDown", "ArrowUp", "Home", "End"].includes(key)) return;
+    event.preventDefault();
+    if (key === "Escape") {
+      this.close();
+      this.input.select();
+    } else if (this.matches.length) {
+      if (key === "Enter") this.commit(this.active);
+      else this.highlight({ArrowDown: this.active + 1, ArrowUp: this.active - 1, Home: 0, End: this.matches.length - 1}[key]);
+    }
+  }
+}
+</script>
+
 </head>
 <body>
 <header class="top">
@@ -380,17 +529,19 @@ function layout() {
     return {wide: true, scale, small: scale, paper, gap, gutter, left: axis, strip: (W - 20 - axis - paper - gutter) / (count - 1) - gap, large: 4.4, fine: 2.6};
   }
   const tiny = W < 360, phone = W < 600, gap = 3, gutter = 76, x = tiny ? 8 : 12, paper = Math.min(372, W - x - gutter);
-  return {wide: false, tiny, scale: tiny ? .74 : phone ? .62 : .66, small: phone ? .15 : .22, paper, gap, gutter, left: gap / 2, x: phone ? x : (W - paper) / 2,
+  // Up to 379px, prices and units can wrap onto separate lines on the shortest receipt.
+  return {wide: false, tiny, scale: W < 380 ? .74 : phone ? .62 : .66, small: phone ? .15 : .22, paper, gap, gutter, left: gap / 2, x: phone ? x : (W - paper) / 2,
     strip: W / count - gap, room: tiny ? 108 : 92, large: (paper - (tiny ? 20 : 28)) / 74, fine: tiny ? 2.2 : 2.5};
 }
 
+let capital;
 function build() {
   L = layout();
   stage.classList.toggle("wide", L.wide);
   const ticks = L.wide ? [250, 500, 750, 1000].map(v => `<div class="tick" style="top:${RAIL + v * L.scale}px"><span>R$ ${v}</span></div>`).join("") : "";
   stage.innerHTML = `<div class="rail"></div>${ticks}
 <article id="receipt" aria-label="Receipt"><div class="sheet" id="sheet">
-<div class="head"><img src="${LOGO}" alt="PriceCast"><label class="sr" for="capital">Capital</label><select id="capital">${cities.map(c => `<option value="${c.id}">${c.name}</option>`).join("")}</select></div>
+<div class="head"><img src="${LOGO}" alt="PriceCast"><label class="sr" for="capital">Capital</label><div class="picker"><input id="capital" type="text"></div></div>
 <p class="banner"><span>FORECAST, NOT A PRICE</span><span>FEB 2027</span></p>
 <ul id="items"></ul>
 <div class="sum"><div class="label"><span id="name"></span><span>R$</span></div><div id="total"></div><div id="trust" aria-hidden="true"></div><span class="sr" id="spoken"></span></div>
@@ -402,7 +553,8 @@ function build() {
   $("edge").addEventListener("pointerdown", grab);
   $("edge").addEventListener("keydown", nudge);
   $("edge").addEventListener("blur", () => tear(null));
-  $("capital").addEventListener("change", e => choose(cities.find(c => c.id === e.target.value)));
+  capital = new Select($("capital"), id => choose(cities.find(c => c.id === id)));
+  capital.setOptions(cities.map(c => ({value: c.id, label: c.name})), open.id);
 }
 function strip(c) {
   const s = L.small, dot = (value, kind) => `<span class="dot ${kind}" style="top:${value * s}px"></span>`;
@@ -434,7 +586,7 @@ function place() {
 const published = (month, value, gap) => `<span>PUBLISHED, ${month}</span>` + (value ? number(solid(value), L.fine) + `<span class="sr">${money(value)}</span>` : `<span class="due">${gap}</span>`);
 function show(animated) {
   const c = open, s = L.scale, run = ++printing;
-  $("capital").value = c.id;
+  capital.setValue(c.id);
   $("sheet").style.height = c.low * s + .5 + "px";
   $("items").innerHTML = c.foods.map(f => `<li><span><b>${f.name.toUpperCase()}</b><span class="each">${f.each}</span></span><span class="amount"></span><span class="sr">R$ ${f.points[0][0].toFixed(2)} to ${f.points.at(-1)[0].toFixed(2)}</span>${f.warning ? `<span class="jump">${f.warning} CHANCE OF A 10% JUMP</span>` : ""}</li>`).join("")
     + `<li class="rest">+ ${c.others} FOODS, FORECAST ONLY IN THE TOTAL</li>`;

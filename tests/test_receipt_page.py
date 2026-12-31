@@ -243,10 +243,12 @@ COLLISIONS = """() => {
   const box = e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); };
   const own = e => [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim());
   const paper = document.querySelector('.sheet').getBoundingClientRect(), found = [];
+  const capital = document.querySelector('#capital');
+  if (capital.scrollWidth > capital.clientWidth) found.push('clipped city: ' + capital.value);
   const parts = [...document.querySelectorAll('#receipt *')]
-    .filter(e => !e.closest('.sr') && !e.closest('option') && (own(e) || e.matches('select, .number')) && getComputedStyle(e).visibility !== 'hidden')
+    .filter(e => !e.closest('.sr') && !e.closest('[role=listbox]') && (own(e) || e.matches('input, .number')) && getComputedStyle(e).visibility !== 'hidden')
     .map(e => ({name: e.textContent.trim().slice(0, 18) || e.className.baseVal || e.className, inside: !!e.closest('.sheet'),
-      b: e.matches('select, .number') ? e.getBoundingClientRect() : box(e)}));
+      b: e.matches('input, .number') ? e.getBoundingClientRect() : box(e)}));
   for (const [i, p] of parts.entries()) {
     if (p.b.left < -.5 || p.b.right > innerWidth + .5) found.push('off screen: ' + p.name);
     if (p.inside && (p.b.right > paper.right + .5 || p.b.bottom > paper.bottom + .5)) found.push('off paper: ' + p.name);
@@ -297,7 +299,13 @@ class Browser(unittest.TestCase):
         return page
 
     def city(self, page):
-        return page.locator("#receipt select option:checked").inner_text()
+        return page.get_by_role("combobox", name="Capital").input_value()
+
+    def pick(self, page, name):
+        picker = page.get_by_role("combobox", name="Capital")
+        picker.click()
+        page.get_by_role("option", name=name, exact=True).click()
+        self.assertEqual(self.city(page), name)
 
     def total(self, page):
         """The digits a reader sees in the total."""
@@ -326,6 +334,24 @@ class Browser(unittest.TestCase):
         # The outline of a dot grows with its radius, so a 79.6% chance has 0.892 of the full outline.
         self.assertAlmostEqual(faint / page.evaluate(length), 0.7962**0.5, delta=0.01)
 
+    def test_search_accents_keyboard_and_cancel(self):
+        page = self.open()
+        picker = page.get_by_role("combobox", name="Capital")
+        picker.click()
+        picker.fill("belem")
+        picker.press("Enter")
+        self.assertEqual(self.city(page), "Belém")
+        picker.fill("unknown")
+        self.assertTrue(page.get_by_text("No matches").is_visible())
+        picker.press("Escape")
+        self.assertEqual(self.city(page), "Belém")
+        self.assertEqual(picker.get_attribute("aria-expanded"), "false")
+        picker.press("ArrowDown")
+        picker.press("Home")
+        picker.press("Enter")
+        self.assertEqual(self.city(page), "São Paulo")
+        self.assertTrue(picker.evaluate("e => e === document.activeElement"))
+
     def test_every_way_to_choose_a_city(self):
         page = self.open()
         self.strip(page, "Belém").click()
@@ -333,7 +359,7 @@ class Browser(unittest.TestCase):
         page.wait_for_url("**#belem")
         page.keyboard.press("ArrowRight")  # The next strip is the next cheaper basket.
         self.assertEqual(self.city(page), "Recife")
-        page.get_by_label("Capital", exact=True).first.select_option("Natal")
+        self.pick(page, "Natal")
         self.assertEqual((self.city(page), self.total(page)), ("Natal", "71216"))
         self.assertEqual(self.strip(page, "Natal").get_attribute("aria-checked"), "true")
         page.goto(self.today.as_uri() + "#curitiba")
@@ -399,10 +425,10 @@ class Browser(unittest.TestCase):
 
     def test_nothing_collides_in_any_city(self):
         for path in (self.today, self.march):
-            for width in (320, 390, 768, 1000, 1280):
+            for width in (320, 360, 390, 768, 1000, 1280):
                 page = self.open(path, width=width, height=800)
-                for name in page.locator("#receipt option").all_inner_texts():
-                    page.locator("#receipt select").select_option(name)
+                for name in baskets():
+                    self.pick(page, name)
                     with self.subTest(page=path.name, width=width, city=name):
                         self.assertEqual(page.evaluate(COLLISIONS), [])
                 self.assertEqual(self.errors, [])
@@ -413,7 +439,7 @@ class Browser(unittest.TestCase):
         february = page.locator("#february")
         self.assertIn("R$ 1040.00", february.inner_text())
         self.assertEqual(self.total(page), "100718")  # The forecast keeps its own ink.
-        page.locator("#receipt select").select_option("Natal")
+        self.pick(page, "Natal")
         self.assertIn("NOT PUBLISHED", february.inner_text())
         self.assertNotIn("R$", february.inner_text())
         self.assertNotIn("999.99", page.content())
@@ -421,8 +447,8 @@ class Browser(unittest.TestCase):
     def test_the_committed_page_shows_only_committed_february_prices(self):
         published = {r["product"] for r in rows(PRICES) if r["month"] == "2027-02" and r["price"]}
         page = self.open(PAGE)
-        for name in page.locator("#receipt option").all_inner_texts():
-            page.locator("#receipt select").select_option(name)
+        for name in baskets():
+            self.pick(page, name)
             self.assertEqual("R$" in page.locator("#february").inner_text(), f"Basic basket, {name}" in published)
 
     def test_printing_never_mixes_two_hundreds_and_ends_in_the_same_picture(self):
