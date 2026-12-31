@@ -76,7 +76,7 @@ Do shops pass on rises faster than falls? The difference is clear for one produc
 
 ## What this does not show
 
-- **It is not a test of waste.** It follows the ups and downs of the Ceasa price, whatever caused them. A lasting saving could behave differently, and a loss avoided inside the shop never passes through the Ceasa.
+- **It is not a test of waste.** It follows the ups and downs of the Ceasa price, whatever caused them. A lasting saving could behave differently, and a loss avoided inside the shop never passes through the Ceasa. We also checked [what São Paulo records about unsold tomatoes](tomato-surplus.md).
 - **The evidence is mostly national.** Prices in the 11 cities rise and fall together, so 415 rows are far fewer than 415 independent tests. The ranges take this into account by drawing whole quarters. When we keep only what is particular to each city, the tomato effect stays at 0.52, while potatoes drop to 0.14 and carrots to 0.06.
 - **One product fails a check, and another may.** The Ceasa price of the next two months cannot move today's shop price, so its effect should be zero. It is 0.15 for prata bananas, with a range that excludes zero. For watermelons it is 0.10, with a range that includes it. Do not rely on those two.
 - **The products are not identical.** The Ceasa price mixes grades and sizes, and the shop price is an average of supermarkets, street markets and small shops. This matters most for the R$ table.
