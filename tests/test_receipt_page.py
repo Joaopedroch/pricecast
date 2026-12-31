@@ -403,14 +403,21 @@ class Browser(unittest.TestCase):
         edge = page.locator("#edge")
         edge.scroll_into_view_if_needed()
         box, before = edge.bounding_box(), page.evaluate("scrollY")
-        page.context.new_cdp_session(page).send("Input.synthesizeScrollGesture", {
-            "x": box["x"] + 60, "y": box["y"] + 20, "yDistance": -200, "gestureSourceType": "touch",
-        })
+        # Send contact points. Some headless Chromium builds turn a synthetic
+        # touch scroll into a tap, with no touchmove events at all.
+        page.evaluate("addEventListener('scrollend', () => window.swipeEnded = true, {once: true})")
+        touch = page.context.new_cdp_session(page)
+        x, y = box["x"] + 60, box["y"] + 20
+        touch.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
+        for dy in range(40, 201, 40):
+            touch.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x, "y": y - dy}]})
+        touch.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+        page.wait_for_function("window.swipeEnded")
         self.assertGreater(page.evaluate("scrollY"), before + 100)
         self.assertEqual(self.total(page), "90650")
         # The round handle is the part that tears. Pulled past the end, it stops at 982.93.
         edge.scroll_into_view_if_needed()
-        box, touch = edge.bounding_box(), page.context.new_cdp_session(page)
+        box = edge.bounding_box()
         thumb = [{"x": box["x"] + 60, "y": box["y"] + 20}]
         touch.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": thumb})
         self.assertEqual(self.total(page), "90650")
