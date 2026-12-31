@@ -28,7 +28,7 @@ from world_prices import FOLDER  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 FORECASTS = ROOT / "forecasts"
 SCORES = ROOT / "docs" / "world-warnings-score.md"
-WARN = 0.5  # a warning means that the jump is more likely than not
+WARN = 0.5  # a warning means the chance of a jump is at least 50%
 COLUMNS = ["made", "month", "product", "price", "warning", "prob_jump_10pct", "prob_jump_25pct",
            "usual_10pct", "usual_25pct", "q05", "q25", "q50", "q75", "q95", "price_from", "chance_from",
            "model_price", "model_prob_10pct", "latest_month", "latest_price", "currency"]
@@ -101,6 +101,14 @@ def digits(value):
     return f"{float(text):.0f}" if "e" in text else text
 
 
+def probability(value):
+    """Keep enough digits for a reader to reproduce the warning decision."""
+    rounded = f"{value:.3f}"
+    if (float(rounded) >= WARN) != (value >= WARN):
+        return str(float(value))
+    return rounded
+
+
 def make(folder, today):
     place = FORECASTS / f"world-{later(today.isoformat()[:7], 3)}"
     if place.exists():
@@ -117,10 +125,10 @@ def make(folder, today):
             out.writerow(COLUMNS)
             for r in group.itertuples():
                 out.writerow([today, target, r.product, digits(r.price), "yes" if r.chance_10 >= WARN else "no",
-                              *(f"{v:.3f}" for v in (r.chance_10, r.chance_25, r.usual_10, r.usual_25)),
+                              *(probability(v) for v in (r.chance_10, r.chance_25, r.usual_10, r.usual_25)),
                               digits(r.q05), digits(r.q25), digits(r.price), digits(r.q75), digits(r.q95),
                               "model" if r.trust_middle else "no change", "model" if r.trust_10 else "usual rate",
-                              digits(r.latest_price * np.exp(r.model_change)), f"{r.model_10:.3f}",
+                              digits(r.latest_price * np.exp(r.model_change)), probability(r.model_10),
                               r.latest_month, digits(r.latest_price), r.currency])
     rows.to_pickle(folder / "new.pkl")
     print(f"{len(rows)} forecasts for {rows['iso3'].nunique()} countries in {place}")

@@ -1,14 +1,21 @@
 """Offline tests for the worldwide 90-day warnings. All prices here are invented."""
 
+import csv
 import sys
 import tempfile
 import unittest
 import warnings
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
-import numpy as np
-import pandas as pd
+try:
+    import numpy as np
+    import pandas as pd
+except ModuleNotFoundError as exc:
+    if exc.name not in {"numpy", "pandas"}:
+        raise
+    raise unittest.SkipTest("The world warnings study needs NumPy and pandas") from exc
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import world_forecast as wf  # noqa: E402
@@ -192,6 +199,23 @@ class ScoringTheRecord(unittest.TestCase):
 
 
 class Files(unittest.TestCase):
+    def test_page_keeps_the_recorded_warning_even_at_the_rounding_boundary(self):
+        data = wp.gather()
+        folder = wf.FORECASTS / ("world-" + data["month"])
+        expected = Counter()
+        for path in folder.glob("*.csv"):
+            with path.open(encoding="utf-8", newline="") as file:
+                for row in csv.DictReader(file):
+                    chance = round(float(row["prob_jump_10pct"]) * 100, 1)
+                    expected[path.stem.upper(), chance, row["warning"] == "yes"] += 1
+        actual = Counter((food["c"], row[10], bool(row[17])) for food in data["foods"] for row in food["r"])
+        self.assertEqual(actual, expected)
+
+    def test_saved_probability_preserves_the_warning_threshold(self):
+        for chance in (0.25, 0.499, 0.4996, 0.499999, 0.5, 0.50001, 0.73):
+            with self.subTest(chance=chance):
+                self.assertEqual(float(wf.probability(chance)) >= wf.WARN, chance >= wf.WARN)
+
     def test_names_are_unique(self):
         series = pd.DataFrame({"iso3": ["A", "A", "B"], "commodity": ["Rice"] * 3, "unit": ["KG"] * 3,
                                "market": ["Town"] * 3, "market_id": [1, 2, 3], "currency": ["X"] * 3})

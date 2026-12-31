@@ -127,8 +127,8 @@ def gather():
             unit, market = rest.split(", ", 1)
             grouped.setdefault((iso3, food), []).append([
                 market, unit, r["currency"], r["latest_month"], *(float(r[k]) for k in ("latest_price", "q05", "q25", "price", "q75", "q95")),
-                *(round(100 * float(r[k])) for k in ("prob_jump_10pct", "usual_10pct", "prob_jump_25pct", "usual_25pct", "model_prob_10pct")),
-                int(r["chance_from"] == "model"), int(r["price_from"] == "model")])
+                *(round(100 * float(r[k]), 1) for k in ("prob_jump_10pct", "usual_10pct", "prob_jump_25pct", "usual_25pct", "model_prob_10pct")),
+                int(r["chance_from"] == "model"), int(r["price_from"] == "model"), int(r["warning"] == "yes")])
     for key in sorted(set(grouped) | set(record)):
         f = record.get(key)
         entry = {"c": key[0], "f": key[1], "r": grouped.get(key, [])}
@@ -144,6 +144,7 @@ def gather():
 def main():
     data = json.dumps(gather(), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     page = TEMPLATE.read_text(encoding="utf-8")
+    page = page.replace("{{SELECT}}", TEMPLATE.with_name("searchable_select.html").read_text(encoding="utf-8"))
     assert page.count("/*DATA*/null") == 1
     OUT.write_text(page.replace("/*DATA*/null", data), encoding="utf-8")
     print(OUT, f"{OUT.stat().st_size / 1e6:.2f} MB")

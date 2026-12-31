@@ -4,8 +4,13 @@ import sys
 import unittest
 from pathlib import Path
 
-import numpy as np
-import pandas as pd
+try:
+    import numpy as np
+    import pandas as pd
+except ModuleNotFoundError as exc:
+    if exc.name not in {"numpy", "pandas"}:
+        raise
+    raise unittest.SkipTest("The world staples study needs NumPy and pandas") from exc
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import world_chart as chart

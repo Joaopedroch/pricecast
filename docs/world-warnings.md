@@ -14,6 +14,8 @@
 
 **A warning is a hint, not a promise.** What a buyer lives through is the three months after the forecast. When the chance was 50% or more, the price rose at least 10% in those months **47% of the time**. Across all forecasts, that happened 22% of the time. These warnings caught 26% of such rises.
 
+We set the warning before rounding the probability. Three March 2027 forecasts just below the cutoff were saved as 0.500. The page shows these as **below 50%** using the original `warning` field. Future files keep extra digits when rounding would cross the cutoff.
+
 The chance itself counts from the latest published price, which is up to three months older than the forecast. Counted that way, 61% of the warnings were right and they caught 29% of the jumps. The gap is large: in 37% of the warnings the price had already risen 10% by the month of the forecast.
 
 | Warnings of 50% or more, by age of the latest price | Right, from the forecast month | Right, from the latest price | Already up 10% |

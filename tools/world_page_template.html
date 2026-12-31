@@ -14,8 +14,9 @@ h1{font-size:1.7rem;line-height:1.2;margin:.5rem 0 1rem}h2{font-size:1.25rem;lin
 p{margin:.5rem 0 .9rem}ul{margin:.5rem 0 1rem;padding-left:1.2rem}li{margin:.3rem 0}a{color:inherit;text-underline-offset:.15em}
 .soft{color:var(--soft)}.small{font-size:.86rem}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:1rem 0}
-.pick label{font-size:.86rem;color:var(--soft);display:block;min-width:0}.pick label.all{grid-column:1/-1}
-select{display:block;width:100%;margin-top:.2rem;padding:.6rem;font:inherit;color:var(--ink);background:var(--back);border:1px solid var(--quiet);border-radius:.4rem;min-height:2.8rem}
+.pick > div{min-width:0}.pick .all{grid-column:1/-1}
+.pick label{font-size:.86rem;color:var(--soft);display:block;margin-bottom:.2rem}
+@media(max-width:32rem){.pick{grid-template-columns:1fr}.pair .big{font-size:clamp(1.7rem,8vw,2.6rem)}}
 :focus-visible{outline:2px solid var(--mark);outline-offset:2px}
 .card{border:1px solid var(--line);border-radius:.6rem;padding:1rem;min-height:26rem}
 .card svg{max-width:27rem}.card h3{margin-top:1.4rem}.card h3:first-child{margin-top:0}
@@ -40,6 +41,7 @@ th,td{text-align:left;padding:.42rem .6rem .42rem 0;border-bottom:1px solid var(
 .old{border:2px solid var(--worse);border-radius:.5rem;padding:.7rem .9rem;font-weight:600}
 details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:.65rem 0;font-weight:600}
 </style>
+{{SELECT}}
 </head>
 <body>
 <main>
@@ -47,7 +49,7 @@ details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:.65re
 <p class="soft small">PriceCast · made on <span class="made"></span> for <span class="target"></span></p>
 <h1>Can public data warn of a food price jump 90 days ahead?</h1>
 <p><b>Yes, a little, in 33 of the 53 countries we could test.</b> In 2023 to 2026, years kept aside until the method was fixed, the error of our chance of a 10% jump was 11% lower than that of someone who knows how often prices usually jump there (90% range: 9% to 14%). In the other 20 countries we could not show that it helps.</p>
-<p>When we said a jump was more likely than not, the price rose 10% or more <b>in the next three months 47 times in 100</b>. Across all forecasts it happened 22 times in 100. Counted from the latest published price, which can be three months old, it came 61 times in 100, and that is what the chance on each card means. In 37 of 100 warnings the price had already risen 10% by the month of the forecast. So look at today's price first. This is a hint about where to look, not a promise.</p>
+<p>When we put the chance of a jump at 50% or higher, the price rose 10% or more <b>in the next three months 47 times in 100</b>. Across all forecasts it happened 22 times in 100. Counted from the latest published price, which can be three months old, it came 61 times in 100, and that is what the chance on each card means. In 37 of 100 warnings the price had already risen 10% by the month of the forecast. So look at today's price first. This is a hint about where to look, not a promise.</p>
 <h2>Who can use this</h2>
 <ul>
 <li><b>Food aid planners and school meal buyers</b>, who choose three months ahead where to send grain or when to sign. Where the chance is well above its usual level, check that market first, compare the expected price with today's price, and buy ahead only if what is left of the rise is larger than the cost of money and storage.</li>
@@ -58,19 +60,15 @@ details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:.65re
 
 <h2 id="look">Look up a food</h2>
 <div class="pick">
-<label>Country<select id="country"></select></label>
-<label>Food<select id="food"></select></label>
-<label class="all">Market<select id="market"></select></label>
+<div><label for="country">Country</label><div class="picker"><input id="country" type="text"></div></div>
+<div><label for="food">Food</label><div class="picker"><input id="food" type="text"></div></div>
+<div class="all"><label for="market">Market</label><div class="picker"><input id="market" type="text"></div></div>
 </div>
 <div class="card" id="card" aria-live="polite"></div>
 
 <h2>Where a warning has skill, and where it does not</h2>
 <p>Each country was scored on forecasts for January 2023 to <span id="lastmonth"></span>, months the method never used to make a choice. Tap a country.</p>
-<div class="pick"><label class="all">Show<select id="layer">
-<option value="chance">Chance of a 10% jump, against the usual rate</option>
-<option value="middle">Expected price, against no change</option>
-<option value="buyer">Saving for a buyer who can buy three months ahead</option>
-</select></label></div>
+<div class="pick"><div class="all"><label for="layer">Show</label><div class="picker"><input id="layer" type="text"></div></div></div>
 <div class="map" id="map"></div>
 <div class="legend" id="maplegend"></div>
 <p class="tip" id="tip"></p>
@@ -173,7 +171,7 @@ function card() {
     : c.chance.before <= 0 ? `The error there was ${error(g)} than with the usual rate from 2023 to 2026, but it was higher before 2023, and we ask for a gain in both.`
     : `Compared with the usual rate, the error there was ${error(g)} (${span}). With ${D.countries.filter(k => k.chance.v !== "not tested").length} countries tested at once, that could be luck.`;
   const lack = !f.said ? "This food has no scored forecast." : f.m < 24 ? `This food has only ${f.m} months of record, and we ask for 24.` : `For this food the error was ${f.g === 0 ? "no lower" : -f.g + "% higher"} than with the usual rate.`;
-  const trust = f.t ? ["This warning has a record.", `It beat the usual rate for this food and across ${c.name} from 2023 to 2026. ${c.buyer.v === "works" ? `Buying ahead on it would have saved ${c.buyer.g}% of what buyers there spent on staples.` : c.buyer.v === "not tested" ? "We could not test if buying ahead on it saves money there, because recent consumer prices are missing." : "But we could not show that buying ahead on it saves money there."}`]
+  const trust = f.t ? ["This forecast has a record.", `It beat the usual rate for this food and across ${c.name} from 2023 to 2026. ${c.buyer.v === "works" ? `Buying ahead on it would have saved ${c.buyer.g}% of what buyers there spent on staples.` : c.buyer.v === "not tested" ? "We could not test if buying ahead on it saves money there, because recent consumer prices are missing." : "But we could not show that buying ahead on it saves money there."}`]
     : c.chance.v === "works" ? ["This food did not pass our test.", `The method passed in ${c.name}, but not for this food. ${lack} The chance we show is the usual rate.${price}`]
     : c.chance.v === "not tested" ? ["Not tested.", `${c.name} has too few recent months to score.${r ? " The chance we show is the usual rate." + price : ""}`]
     : c.chance.v === "worse" ? ["This country did not pass our test.", `In ${c.name} the method did worse than the usual rate. The chance we show is the usual rate.${price}`]
@@ -181,8 +179,11 @@ function card() {
   let html = `<div class="trust"><b>${trust[0]}</b>${esc(trust[1])}</div>`;
   if (r) {
     const [market, unit, cur] = r;
+    // The original warning was decided before rounding the published probability.
+    const warned = r[17], chance = !warned && r[10] === 50 ? "&lt;50" : r[10];
     html += `<h3>${esc(f.f)} in ${esc(market)}, ${month(D.month)}</h3>
-<div class="pair"><div><p class="big">${r[10]}%</p><p>chance of a rise of 10% or more since ${month(r[3])}</p></div>
+<p class="small"><b>${warned ? "Warning" : "No warning"}</b> · The cutoff is 50% before rounding.</p>
+<div class="pair"><div><p class="big">${chance}%</p><p>chance of a rise of 10% or more since ${month(r[3])}</p></div>
 <div><p class="big soft">${r[11]}%</p><p>is the usual chance for this food in ${esc(c.name)}</p></div></div>
 <p>Rise of 25% or more: ${r[12]}%, usually ${r[13]}%.${r[15] ? "" : ` <span class="soft">The unproven model says ${r[14]}% for a 10% rise.</span>`}</p>
 <h3>Price per ${esc(unit)}, in ${esc(cur)}</h3>${range(r)}
@@ -199,27 +200,29 @@ function card() {
 
 function fill() {
   const list = foodsOf(now.c);
-  const label = f => esc(f.f) + (f.r.length ? "" : " (record only)");
-  $("food").innerHTML = list.map((f, i) => `<option value="${i}">${label(f)}</option>`).join("");
   now.f = list.find(f => f.t && f.r.length) || list.find(f => f.r.length) || list[0];
-  $("food").value = list.indexOf(now.f); markets();
+  food.setOptions(list.map((f, value) => ({value, label: f.f + (f.r.length ? "" : " (record only)")})), list.indexOf(now.f));
+  markets();
 }
 function markets() {
   now.r = 0;
-  $("market").innerHTML = now.f.r.map((r, i) => `<option value="${i}">${esc(r[0])}${now.f.r.some((q, k) => k !== i && q[0] === r[0]) ? ", " + esc(r[1]) : ""}</option>`).join("") || "<option>No recent price</option>";
-  $("market").disabled = !now.f.r.length; card();
+  market.setOptions(now.f.r.map((r, value, rows) => {
+    const duplicate = rows.some((q, k) => k !== value && q[0] === r[0]);
+    return {value, label: r[0] + (duplicate ? ", " + r[1] : "")};
+  }), 0);
+  card();
 }
-function choose(id) { now.c = id; $("country").value = id; fill(); draw(); tell(id); }
+function choose(id) { now.c = id; country.setValue(id); fill(); draw(); tell(id); }
 
 function range2(v, word) { return v.l === null ? "" : `, likely between ${word(v.l)} and ${word(v.h)}`; }
 function tell(id) {
-  const c = by[id], layer = $("layer").value, v = c[layer];
+  const c = by[id], layer = layerPicker.value, v = c[layer];
   let text = `<b>${esc(c.name)}.</b> ${WORDS[layer][v.v]}. `;
   if (v.g !== null && v.m) text += layer === "buyer" ? `Saving ${v.g}% of the money spent${range2(v, v => v + "%")}. A perfect forecast would save ${v.perfect}%.` : `Error ${error(v.g)}${range2(v, error)}, over ${v.m} months.`;
   $("tip").innerHTML = text;
 }
 function draw() {
-  const layer = $("layer").value;
+  const layer = layerPicker.value;
   let svg = `<path d="${D.land}" fill="var(--land)"/>`, dots = "";
   for (const c of D.countries) {
     const fill = COLOR[c[layer].v], on = (c[layer].v === "not tested" ? " none" : "") + (c.id === now.c ? " on" : "");
@@ -246,17 +249,23 @@ function age() {  // runs while the page is open, because people keep it for mon
 }
 age(); setInterval(age, 60000); document.addEventListener("visibilitychange", age);
 const ready = D.countries.filter(c => foodsOf(c.id).length).sort((a, b) => a.name.localeCompare(b.name));
-const option = c => `<option value="${c.id}">${esc(c.name)}</option>`;
-$("country").innerHTML = `<optgroup label="With a new forecast">${ready.filter(c => c.live).map(option).join("")}</optgroup><optgroup label="Past record only">${ready.filter(c => !c.live).map(option).join("")}</optgroup>`;
-$("country").onchange = e => choose(e.target.value);
-$("food").onchange = e => { now.f = foodsOf(now.c)[+e.target.value]; markets(); };
-$("market").onchange = e => { now.r = +e.target.value; card(); };
-$("layer").onchange = () => { draw(); tell(now.c); };
+const country = new Select($("country"), choose);
+const food = new Select($("food"), i => { now.f = foodsOf(now.c)[i]; markets(); });
+const market = new Select($("market"), i => { now.r = i; card(); });
+const layerPicker = new Select($("layer"), () => { draw(); tell(now.c); });
+country.setOptions(ready.sort((a, b) => b.live - a.live).map(c => ({
+  value: c.id, label: c.name + (c.live ? "" : " (record only)")
+})), ready[0].id);
+layerPicker.setOptions([
+  {value: "chance", label: "Chance of a 10% jump, against the usual rate"},
+  {value: "middle", label: "Expected price, against no change"},
+  {value: "buyer", label: "Saving for a buyer who can buy three months ahead"}
+], "chance");
 $("lastmonth").textContent = month(D.final["final years"][1]);
 $("table").innerHTML = `<table><thead><tr><th>Country</th><th>Warning of a 10% jump</th><th class="n">Error cut</th><th class="n">90% range</th><th>Expected price</th><th class="n">Error cut</th></tr></thead><tbody>${[...D.countries].sort((a, b) => a.name.localeCompare(b.name)).map(c => `<tr><td>${esc(c.name)}</td>${["chance", "middle"].map(k => `<td>${WORDS[k][c[k].v]}</td><td class="n">${c[k].g === null || !c[k].m ? "" : c[k].g + "%"}</td>${k === "chance" ? `<td class="n">${c[k].l === null ? "" : c[k].l + " to " + c[k].h}</td>` : ""}`).join("")}</tr>`).join("")}</tbody></table>`;
 const lead = D.foods.filter(f => f.t && f.r.length > 2).map(f => { const mean = k => f.r.reduce((a, r) => a + r[k], 0) / f.r.length; return {f, p: mean(10), u: mean(11)}; }).sort((a, b) => (b.p - b.u) - (a.p - a.u)).slice(0, 12);
 $("top").innerHTML = `<table><thead><tr><th>Country</th><th>Food</th><th class="n">Markets</th><th class="n">Chance of 10%</th><th class="n">Usual</th></tr></thead><tbody>${lead.map(({f, p, u}) => `<tr><td>${esc(by[f.c].name)}</td><td><a href="#look" data-go="${D.foods.indexOf(f)}">${esc(f.f)}</a></td><td class="n">${f.r.length}</td><td class="n">${Math.round(p)}%</td><td class="n">${Math.round(u)}%</td></tr>`).join("")}</tbody></table>`;
-document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", () => { const f = D.foods[+a.dataset.go]; choose(f.c); now.f = f; $("food").value = foodsOf(f.c).indexOf(f); markets(); }));
+document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", () => { const f = D.foods[+a.dataset.go]; choose(f.c); now.f = f; food.setValue(foodsOf(f.c).indexOf(f)); markets(); }));
 {
   const W = 340, H = 236, x = v => 40 + v * 290, y = v => 200 - v * 190;
   $("honest").innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="max-width:27rem" role="img" aria-label="What we said against what happened. The numbers are in the table below.">${[0, .25, .5, .75, 1].map(v => `<line x1="40" x2="330" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="35" y="${y(v) + 4}" text-anchor="end">${v * 100}%</text><text x="${x(v)}" y="216" text-anchor="middle">${v * 100}%</text>`).join("")}<line x1="${x(0)}" y1="${y(0)}" x2="${x(1)}" y2="${y(1)}" stroke="var(--soft)" stroke-dasharray="3 3"/>${D.calibration.map(b => `<circle cx="${x(b.said)}" cy="${y(b.happened)}" r="5" fill="var(--mark)" stroke="var(--back)" stroke-width="2"><title>Said ${Math.round(100 * b.said)}%, happened ${Math.round(100 * b.happened)}%, ${Math.round(100 * b.share)}% of forecasts</title></circle>`).join("")}<text x="185" y="232" text-anchor="middle">chance we said</text><text x="44" y="12">jumps that came</text></svg>
@@ -264,7 +273,7 @@ document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", 
 }
 {
   const first = (lead.find(e => e.f.r.length >= 10) || lead[0] || {f: foodsOf(ready[0].id)[0]}).f;
-  choose(first.c); now.f = first; $("food").value = foodsOf(first.c).indexOf(first); markets();
+  choose(first.c); now.f = first; food.setValue(foodsOf(first.c).indexOf(first)); markets();
 }
 </script>
 </body>
