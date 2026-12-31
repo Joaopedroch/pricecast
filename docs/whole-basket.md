@@ -78,6 +78,8 @@ These were tried on São Paulo, where the chosen method missed by 3.04% from Jan
 - **Mixing both methods**: 3.11% to 3.13%.
 - **Adding up each food's own range.** The result was far too wide. It covered 99% of outcomes instead of 80%.
 
+A later test [trained the five fresh foods on all 16 capitals together](experiments/pooled-capitals/llm-thought-process.md). It did not improve the basket forecast either.
+
 ## Limits
 
 - **The 15 capitals were not entirely unseen.** v2 had already been tested on five of these foods in the same cities. The other foods and the total were new.

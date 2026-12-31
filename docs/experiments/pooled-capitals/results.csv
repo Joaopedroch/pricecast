@@ -1,0 +1,36 @@
+stage,capital,period,baskets,method,tool_miss_pct,method_miss_pct
+selection,sao-paulo,2015-01 to 2025-11,131,gap,3.037,2.996
+selection,sao-paulo,2015-01 to 2025-11,131,pooled,3.037,2.935
+selection,sao-paulo,2015-01 to 2025-11,131,gap_pooled,3.037,2.962
+blind,all 15,2015-01 to 2026-11,2143,pooled,3.521,3.573
+blind,all 15,2025-12 to 2026-11,180,pooled,4.707,4.820
+blind,aracaju,2015-01 to 2026-11,143,pooled,3.822,3.665
+blind,aracaju,2025-12 to 2026-11,12,pooled,5.477,5.032
+blind,belem,2015-01 to 2026-11,143,pooled,3.209,3.444
+blind,belem,2025-12 to 2026-11,12,pooled,3.828,3.944
+blind,belo-horizonte,2015-01 to 2026-11,142,pooled,3.994,4.055
+blind,belo-horizonte,2025-12 to 2026-11,12,pooled,4.240,4.040
+blind,brasilia,2015-01 to 2026-11,142,pooled,4.303,4.417
+blind,brasilia,2025-12 to 2026-11,12,pooled,5.004,4.891
+blind,curitiba,2015-01 to 2026-11,143,pooled,3.097,3.094
+blind,curitiba,2025-12 to 2026-11,12,pooled,4.267,4.702
+blind,florianopolis,2015-01 to 2026-11,143,pooled,3.271,3.331
+blind,florianopolis,2025-12 to 2026-11,12,pooled,5.092,5.543
+blind,fortaleza,2015-01 to 2026-11,143,pooled,3.568,3.486
+blind,fortaleza,2025-12 to 2026-11,12,pooled,5.058,5.363
+blind,goiania,2015-01 to 2026-11,143,pooled,3.562,3.687
+blind,goiania,2025-12 to 2026-11,12,pooled,4.718,4.010
+blind,joao-pessoa,2015-01 to 2026-11,143,pooled,3.256,3.222
+blind,joao-pessoa,2025-12 to 2026-11,12,pooled,4.582,4.810
+blind,natal,2015-01 to 2026-11,143,pooled,3.149,3.233
+blind,natal,2025-12 to 2026-11,12,pooled,4.702,5.119
+blind,porto-alegre,2015-01 to 2026-11,143,pooled,3.192,3.414
+blind,porto-alegre,2025-12 to 2026-11,12,pooled,4.659,5.527
+blind,recife,2015-01 to 2026-11,143,pooled,3.492,3.778
+blind,recife,2025-12 to 2026-11,12,pooled,5.247,5.722
+blind,rio-de-janeiro,2015-01 to 2026-11,143,pooled,3.532,3.448
+blind,rio-de-janeiro,2025-12 to 2026-11,12,pooled,4.306,4.449
+blind,salvador,2015-01 to 2026-11,143,pooled,3.914,3.868
+blind,salvador,2025-12 to 2026-11,12,pooled,4.786,4.464
+blind,vitoria,2015-01 to 2026-11,143,pooled,3.466,3.463
+blind,vitoria,2025-12 to 2026-11,12,pooled,4.632,4.692
