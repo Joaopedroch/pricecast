@@ -1,7 +1,9 @@
 # Did the war at Hormuz reach food prices in Brazil?
 
 **It reached the diesel pump in about a week. Whether it reached the plate, we cannot tell.**
-On 1 March 2026 only 20 ships crossed the Strait of Hormuz, fewer than on any of the 365 days before.
+The war began on 28 February 2026, when the United States and Israel attacked Iran.
+Until then, about a fifth of the world's oil left the Persian Gulf through the Strait of Hormuz ([Brookings](https://www.brookings.edu/articles/from-chokepoint-to-crisis-the-strait-of-hormuz-and-global-oil-markets/)).
+On 1 March only 20 ships crossed it, fewer than on any of the 365 days before.
 In the pump survey of the next week, diesel in Brazil left its normal range.
 If the shock reached food in the shop, it was less than 7.9 cents per kilo for each 1,000 km of road by April to June 2026.
 A slow arrival would look like no arrival.
@@ -20,7 +22,7 @@ It works offline and on a phone.
 
 | Step | Left its normal range | After the ships | Size |
 | --- | --- | --- | --- |
-| Ships through Hormuz | 1 March 2026 | Start | 78.2 a day in February, 3.2 in March, still 3.0 in December |
+| Ships through Hormuz | 1 March 2026 | Start | 78.2 a day in February, 3.2 in March, still 3.0 in December, to the 27th |
 | Oil, Brent | March 2026 | Same month | US$ 71 a barrel in February, 104 in March, 120 in April, 125 in October |
 | Diesel S10 at the pump, Brazil | Week of 8 March | About one week | R$ 6.15 a litre, then 6.89, and 7.58 at the peak (weeks of 29 March and 5 April) |
 | Fertilizer (urea) bought by Brazil | March 2026 | Same month | US$ 407 a tonne in February, 492 in March, 586 in June. Normal again in July (418) |
@@ -32,7 +34,7 @@ It works offline and on a phone.
 - Oil and fertilizer are monthly averages, so we cannot say which day they moved.
 - Ships that turn off their signal are not counted.
 - The rise at the pump in that one week, 12.0%, is the second largest since 2013. The largest, 14.2%, was in the week of 13 March 2022.
-- The government softened the rise. It paid producers and importers R$ 0.32 a litre from 12 March (Decree 12,878), and importers up to R$ 1.20 more from April (Decree 12,930).
+- The government tried to soften the rise. It offered producers and importers R$ 0.32 a litre from 12 March, if they sold at or below a set price ([Decree 12,878](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12878.htm)). From April it offered importers up to R$ 1.20 more, with the same kind of condition ([Decree 12,930](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12930.htm)). We did not check how much was paid.
 - The first four steps were known before the plan was written.
 
 ## How we looked for it on the plate
@@ -50,6 +52,9 @@ Ordinary price moves are far bigger than that.
 [The plan](war-to-plate-plan.md) fixed the foods, the months, the limits, the checks and the words of each possible answer.
 It was frozen on 31 December 2026 at 15:55:28 UTC.
 By their own account, its authors had seen no Brazilian food price after February 2026.
+But the prices for March to November 2026 were already on disk 20 minutes before the freeze.
+A script had put them in a table and printed only the number of rows.
+Other agents, on another question, had opened files with 2026 food prices.
 Section 1 of the plan says who had seen what, including two headlines about rice seen by accident.
 
 This command gives its hash, `4faa1f1704175d05283ec82c370c726fc5948eeb7105862604d2b93ace2a91fd`:
@@ -73,6 +78,11 @@ The words fixed by the plan for this result: "We cannot tell. If it arrived, it 
 | --- | --- | --- |
 | **Main test, April to June 2026** | -3.1 to +7.9 | We cannot tell |
 
+Each end of the range is a one-sided 95% limit, made from 152 dates before the war ([section 4 of the plan](war-to-plate-plan.md)).
+For the lower end to pass zero, the estimate must beat 95% of those dates.
+The upper end adds 1.645 times the widest spread we measured on them, 2.95 cents.
+Both ends hold only if our model of who supplies whom is right.
+
 Zero, for nothing arrived, is inside the range.
 So is the cost of all the extra fuel, 1.9 to 5.5.
 We do not publish the centre of the range, because 15 of 152 dates before the war gave as much or more with no war.
@@ -94,15 +104,16 @@ The estimate stayed above zero without salt, without both sugars, without rice, 
 We ran the whole rule on 152 dates before the war and added an effect of a known size.
 This is how often it said "it arrived":
 
-| True effect, cents per kilo per 1,000 km | "It arrived" |
-| --- | ---: |
-| 0 | 3% |
-| 1.4, a slow arrival | 5% |
-| 1.9, 30-tonne truck one way | 6% |
-| 2.7, 14-tonne truck one way | 6% |
-| 5.5, 14-tonne truck, empty return | 29% |
+| True effect, cents per kilo per 1,000 km | All 152 dates | The 68 quiet dates since March 2017 |
+| --- | ---: | ---: |
+| 0 | 3% | 7% |
+| 1.4, a slow arrival | 5% | 10% |
+| 1.9, 30-tonne truck one way | 6% | 12% |
+| 2.7, 14-tonne truck one way | 6% | 12% |
+| 5.5, 14-tonne truck, empty return | 29% | 44% |
 
-- **Even if all the fuel had arrived, the round trip included, the test would have said so only 29 times in 100.**
+- **Even if all the fuel had arrived, the round trip included, the test would have said so only 29 times in 100, over all 152 dates.**
+- Quiet dates are those when diesel moved little. Prices were noisier after 2017, and the test says "it arrived" more often there, also with no effect at all.
 - It sees an effect 8 times in 10 only from about 8.6 cents up. No fuel cost in the table is that large.
 - So "we cannot tell" was the most likely answer from the start, and the plan said it.
 - "It did not arrive" was not a possible answer. The test is not sharp enough to say it.
@@ -111,16 +122,16 @@ This is how often it said "it arrived":
 ## Second tests
 
 They cannot change the answer.
-The p-values are corrected together (Holm).
+The p-values are corrected together (Holm), and the results use the words fixed by the plan.
 
 | Test | Range | Corrected p | Result |
 | --- | --- | ---: | --- |
-| Later months, September to November | -4.4 to +10.7 cents | 0.392 | Does not settle it |
-| Second survey, Conab, 27 capitals, no salt | +1.6 to +16.4 cents | 0.098 | Does not settle it |
-| All diesel moves, 2013 to November 2026 | -0.0073 to +0.0189 litres | 0.392 | Does not settle it |
+| Later months, September to November | -4.4 to +10.7 cents | 0.392 | Later months do not settle it: less than 10.7 cents |
+| Second survey, Conab, 27 capitals, no salt | +1.6 to +16.4 cents | 0.098 | A second survey does not settle it: less than 16.4 cents |
+| All diesel moves, 2013 to November 2026 | -0.0073 to +0.0189 litres | 0.392 | Across all diesel moves since 2013, less than 0.0189 litres reached the shop. One way in a 14-tonne truck uses 0.024 |
 
 - The range of the second survey starts above zero, but its corrected p-value is above the 0.05 of the plan. It is not a near-arrival. See the next section.
-- For the third test, 13 of its 14 years were already known when the plan was written. One way in a 14-tonne truck uses 0.024 litres per kilo for each 1,000 km.
+- For the third test, 13 of its 14 years were already known when the plan was written. Its unit is litres of diesel per kilo for each 1,000 km.
 
 ### What the nine foods did
 
@@ -146,6 +157,7 @@ Groceries as a whole did not, as the last row of the next table shows.
 
 **Everything in this section was done after the answer was known.
 Read it as leads, not as tests.**
+Its code and its extra downloads are not in this repository, so you cannot repeat it from here.
 
 | Question | What we saw |
 | --- | --- |
@@ -156,6 +168,8 @@ Read it as leads, not as tests.**
 | The same months in 2014 to 2025 | One year of 12, 2024, was higher, with diesel almost flat. The harvest season alone does not explain the result and is not ruled out |
 | Five other rules for who supplies whom | Upper limit from 7.0 to 8.4. With the crudest one, nearest state only, 14.1 |
 | Two other prices per kilo | Upper limit of 5.7 and 7.0 |
+| From mid-2025 to the war | Far food was gaining on near food. We do not know why |
+| Do the two price surveys agree on which places rose more? | Barely: a correlation of 0.21 |
 | Second survey without one state | Without Roraima the range starts at -1.9. Without Paraíba, at -1.5 |
 | The larger diesel rise of 2021-2022, R$ 3.46 | -7.8 to +11.7, against 5.8 to 16.5 of fuel. The test cannot tell there either |
 | Did groceries get dearer? | Yes, as a whole. Food at home rose 4.8% from December-February to April-June. The usual rise is 3.4% (middle of 2013 to 2025), and 2 of those 13 years rose more. Milk, tomatoes, potatoes, onions and carrots made about 3.1 of the 4.8 points. Our nine foods are 19% of that basket, with no fresh vegetable. Milk did not follow the road: it rose 18.9% in the nearer half of the places and 16.3% in the farther half |
@@ -166,8 +180,6 @@ Read it as leads, not as tests.**
 - **Who supplies whom is a model.** We know what each state makes and how many people it has, not who sold to whom. If the model is wrong, the true limit is probably higher.
 - **Few foods carry the result.** Rice has 31% of the weight, crystal sugar 27%, salt 26% and refined sugar 7%.
 - **How table salt travels decides the sign of the estimate.** We do not know how much goes by sea.
-- **The two price surveys barely agree** on which places rose more (correlation 0.21).
-- **From mid-2025 to the war, far food was gaining on near food.** We do not know why.
 - **No freight price actually paid was tested.** Conab publishes one by route, mostly for grain.
 - **State taxes on food in 2026 were not checked.**
 - **Fertilizer has no test.** A smaller harvest would only show in 2027.

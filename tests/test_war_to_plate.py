@@ -49,6 +49,11 @@ def plan():
     return "".join(re.findall(r"^> ?(.*\n)", read(PLAN), re.M))
 
 
+def section(name):
+    """One section of the study, from its heading to the next one of the same level."""
+    return re.search(rf"^## {name}\n.*?(?=^## |\Z)", read(TEXT), re.M | re.S)[0]
+
+
 def words(html):
     """The text a reader sees, without scripts, styles and tags."""
     html = re.sub(r"<(script|style)\b.*?</\1>", " ", html, flags=re.S)
@@ -307,9 +312,32 @@ class Claims(unittest.TestCase):
         text = " ".join(read(TEXT).split())
         for needed in (
             PLAN_HASH, RESULT_HASH, "15:55:28 UTC", "29 times in 100", "-3.1 to +7.9", "salt", "national price moves",
-            "not a blind test", "No person has checked these results yet",
+            "not a blind test", "No person has checked these results yet", "one-sided 95% limit",
+            "already on disk 20 minutes before the freeze", "had opened files with 2026 food prices",
         ):
             self.assertIn(needed, text)
+
+    def test_the_second_tests_use_the_words_of_the_plan(self):
+        shown, output = read(TEXT), read(RESULT)
+        limits = re.findall(r"\| X ([+.\d]+) \| fuel", output) + re.findall(r"^all diesel moves, .* range \S+ to ([+.\d]+) \|", output, re.M)
+        for name, letter, limit in zip(("Later months", "Second survey", "All diesel moves, 2013 to November 2026"), "XXU", limits, strict=True):
+            row = re.search(rf"^\| \*\*{name}\*\* \|.*\| \"([^\"]+)\" \|$", plan(), re.M)
+            self.assertIn(row[1].replace(f"less than {letter} ", f"less than {limit.strip('+')} "), shown, name)
+
+    def test_the_odds_are_the_two_columns_of_the_plan(self):
+        shown = section("What the test could and could not see")
+        odds = re.findall(r"^\| ([\d.]+)(?:, [^|]+)? \| (\d+%) \((\d+%)\) \|", plan(), re.M)
+        self.assertEqual(len(odds), 5)
+        for size, every, quiet in odds:
+            self.assertRegex(shown, rf"(?m)^\| {re.escape(size)}[^|]*\| {every} \| {quiet} \|$")
+
+    def test_what_was_seen_after_the_result_stays_in_its_section(self):
+        after = section("Exploration, after seeing the result")
+        rest = read(TEXT).replace(after, "")
+        for found in ("0.21", "mid-2025", "4.8%", "+0.6 to +12.4", "7.0 to 8.4"):
+            self.assertIn(found, after)
+            self.assertNotIn(found, rest)
+        self.assertIn("you cannot repeat it from here", after)
 
     def test_no_local_path_or_mail_address_is_published(self):
         kept = [PLAN, TEXT, PAGE, DATA, *(p for p in FROZEN.rglob("*") if p.is_file() and p.suffix != ".pyc"), ROOT / "tools/war_page.py", ROOT / "tools/war_to_plate.py", ROOT / "tools/war_page_template.html"]
