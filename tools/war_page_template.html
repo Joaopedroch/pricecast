@@ -10,7 +10,7 @@
 @media (prefers-color-scheme: dark) { :root { {{DARK}} } }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--back); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
-main { max-width: 76rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+main { max-width: 76rem; margin: 0 auto; padding: 1.25rem 1.25rem 3rem; }
 a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
 h1, h2, p, figure { margin: 0; }
 h1 { font-size: 1.65rem; line-height: 1.14; letter-spacing: -.022em; text-wrap: balance; }
@@ -70,7 +70,8 @@ html:not(.js) .play, html:not(.js) .axis input { display: none; }
 .note.under { transform: translateY(.28rem); }
 .note.over { transform: translateY(calc(-100% - .2rem)); }
 .note.end { font-weight: 650; font-variant-numeric: tabular-nums; }
-.note.scale { display: none; }
+.note.scale { right: 0; top: var(--below); color: var(--soft); font-variant-numeric: tabular-nums; transform: translateY(.2rem); }
+#ships .scale { display: none; }
 .note.before { margin-right: .5rem; }
 
 .veil, .needle, .now { position: absolute; visibility: hidden; pointer-events: none; }
@@ -108,6 +109,8 @@ th, td { padding: .35rem 0 .35rem .8rem; border-bottom: 1px solid var(--hair); t
 th:first-child { text-align: left; padding-left: 0; }
 thead th, thead td { color: var(--soft); }
 
+/* The slider is far below the date on a small screen, so the date stays. */
+@media (max-width: 59.99rem) { .js .when { position: sticky; top: 0; z-index: 2; margin-top: .5rem; padding: .4rem 0; background: var(--back); } }
 @media (min-width: 60rem) {
   :root { --gutter: 17rem; }
   main { padding: 1.75rem 2rem 4rem; }
@@ -122,7 +125,8 @@ thead th, thead td { color: var(--soft); }
   #food .plot { height: 10.5rem; }
   .unknown { font-size: 5.2rem; }
   .note { font-size: .82rem; }
-  .note.scale { display: block; left: calc(100% + .7rem); color: var(--soft); font-variant-numeric: tabular-nums; }
+  .note.scale, #ships .scale { display: block; left: calc(100% + .7rem); right: auto; top: var(--middle); transform: translateY(-50%); }
+  .narrow { display: none; }
   .y2025 { visibility: visible; }
   .axis b { display: none; }
   .axis b + b { display: block; }

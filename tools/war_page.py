@@ -138,7 +138,7 @@ def drawing(lane):
     gap = f'<path class="gap" d="M{span("2026-03-01")[0]} {dot}H{span(lane["woke"])[0]}"/>' if lane["id"] == "diesel" else ""
     circles = "".join(f'<circle class="{name}" cx="{x}%" cy="{dot}%" r="5.5"/>' for name in ("ring", "wake"))
     notes = {
-        "ships": f'<span class="note before" style="right:{100 - x}%;top:{dot}%">1 March</span><span class="note right" style="top:{(top + bottom) / 2:.1f}%">normal, the year before</span>',
+        "ships": f'<span class="note before" style="right:{100 - x}%;top:{dot}%">1 March</span><span class="note right" style="top:{(top + bottom) / 2:.1f}%">normal, the year before<span class="narrow">: {lane["normal"]["low"]:.0f} to {lane["normal"]["high"]:.0f}</span></span>',
         "diesel": f'<span class="note before" style="right:{100 - percent(span("2026-03-01")[0])}%;top:{dot}%">1 week</span>',
     }
     return f'<svg aria-hidden="true">{band}{stretched(grid() + steps(lane) + gap)}{circles}</svg>{notes.get(lane["id"], "")}'
@@ -233,10 +233,10 @@ def rows(data):
     for lane in data["lanes"]:
         low, high = (f"{lane['normal'][end]:.{2 if lane['id'] == 'diesel' else 0}f}" for end in ("low", "high"))
         y = height(lane)
-        middle = (y(lane["normal"]["low"]) + y(lane["normal"]["high"])) / 2
+        top, bottom = y(lane["normal"]["high"]), y(lane["normal"]["low"])
         lanes.append(
             f'<section class="lane" id="{lane["id"]}">{head(lane, "", still(lane))}\n<div class="plot">{drawing(lane)}{marks}'
-            f'<span class="note scale" style="top:{middle:.1f}%">{low} to {high}</span></div></section>'
+            f'<span class="note scale" style="--middle:{(top + bottom) / 2:.1f}%;--below:{bottom}%">{low} to {high}</span></div></section>'
         )
     food = data["food"]
     lanes.append(f'<section class="lane" id="food">{head(food, "We cannot tell", CENTS + " of road")}\n<div class="plot">{boxes(food)}{marks}</div></section>')

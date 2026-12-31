@@ -511,6 +511,25 @@ class Browser(unittest.TestCase):
             thumb = self.slider(page).evaluate("e => { const b = e.getBoundingClientRect(), t = parseFloat(getComputedStyle(e).getPropertyValue('--thumb')); return b.left + t / 2 + (b.width - t) * e.value / e.max; }")
             self.assertAlmostEqual(thumb, needle["x"] + needle["width"] / 2, delta=1.5)
 
+    def test_a_phone_keeps_the_date_on_screen_while_the_slider_moves(self):
+        for width, height in ((390, 664), (320, 568)):
+            page = self.open(width, height)
+            slider = self.slider(page)
+            slider.evaluate("e => e.scrollIntoView({block: 'end'})")
+            slider.press("Home")
+            date, track = page.locator("#date").bounding_box(), slider.bounding_box()
+            self.assertGreaterEqual(date["y"], 0, width)
+            self.assertLess(date["y"] + date["height"], track["y"], width)
+            self.assertGreaterEqual(width - track["x"] - track["width"], 8, width)  # Some phones use the edge to go back.
+            on_top = page.evaluate("([x, y]) => document.elementFromPoint(x, y).id", [date["x"] + 20, date["y"] + date["height"] / 2])
+            self.assertEqual(on_top, "date", width)
+
+    def test_every_width_shows_the_scale_of_each_lane(self):
+        for width in (320, 390, 768, 1280):
+            page = self.open(width)
+            for name, shown in (("ships", "48 to 112"), ("oil", "63 to 73"), ("diesel", "6.02 to 6.43"), ("fertilizer", "369 to 434")):
+                self.assertEqual([shown in text for text in page.locator(f"#{name} .note:visible").all_inner_texts()].count(True), 1, (width, name))
+
     def test_nothing_collides_at_any_width(self):
         for width in (320, 360, 390, 768, 1000, 1280, 1920):
             for place in ("", "#2026-03-15", "#2026-05-10", "#2026-10-11", "#2026-12-13"):
