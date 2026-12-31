@@ -19,7 +19,7 @@ DATA = ROOT / "docs" / "war-to-plate.json"
 TEMPLATE = Path(__file__).with_name("war_page_template.html")
 OUT = ROOT / "docs" / "war-to-plate.html"
 REPO = "https://github.com/Tokens4Humanity/pricecast/blob/main/"  # The page also works as a lone file.
-IMAGES = {"war-to-plate.png": 1200, "war-to-plate-phone.png": 390}
+IMAGES = {"war-to-plate.png": 1000, "war-to-plate-phone.png": 390}  # GitHub shows them about 830 and 390 wide.
 START, END = date(2025, 12, 1), date(2027, 1, 1)
 DAYS = (END - START).days
 YEAR = "December 2025 to December 2026"
@@ -331,6 +331,7 @@ def take_images():
         for name, width in IMAGES.items():
             shot = browser.new_page(viewport={"width": width, "height": 900}, device_scale_factor=2, java_script_enabled=False)
             shot.goto(OUT.as_uri())
+            shot.locator("header p").evaluate("words => words.remove()")  # The README says it in its own text.
             box = shot.locator("figure").bounding_box()
             clip = {"x": 0, "y": 0, "width": width, "height": round(box["y"] + box["height"]) + 16}
             shot.screenshot(path=ROOT / "assets" / name, full_page=True, clip=clip)
