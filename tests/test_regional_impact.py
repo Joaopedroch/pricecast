@@ -1,5 +1,6 @@
 """Offline tests for tools/regional_impact.py. The budget tables here are invented."""
 
+import json
 import sys
 import tempfile
 import unittest
@@ -122,6 +123,33 @@ class Rows(unittest.TestCase):
         for region in ri.REGIONS:
             self.assertIn(f"<td>{region}</td>", text)
         self.assertIn("Example: a family in the South earning up to R$1,908 spends 20.0%", text)
+
+class Map(unittest.TestCase):
+    def geojson(self, codes):
+        features = []
+        for n, code in enumerate(codes):
+            square = [[-60 + n, -10], [-59 + n, -10], [-59 + n, -9], [-60 + n, -9], [-60 + n, -10]]
+            features.append({"properties": {"codarea": code}, "geometry": {"type": "Polygon", "coordinates": [square]}})
+        path = Path(tempfile.mkdtemp()) / "regions.geojson"
+        path.write_text(json.dumps({"type": "FeatureCollection", "features": features}), encoding="utf-8")
+        return path
+
+    def test_area_codes_follow_the_order_of_the_regions(self):
+        shapes = ri.region_shapes(self.geojson(["1", "2", "3", "4", "5"]))
+        self.assertEqual(list(shapes), list(ri.REGIONS))
+        self.assertEqual(shapes["South"][0][0], [-57, -10])
+
+    def test_refuses_a_map_without_the_five_regions(self):
+        with self.assertRaises(SystemExit):
+            ri.region_shapes(self.geojson(["1", "2", "3", "4", "4"]))
+
+    def test_map_page_draws_both_income_groups(self):
+        shapes = ri.region_shapes(self.geojson(["1", "2", "3", "4", "5"]))
+        text = ri.map_page(Rows().rows(), shapes)
+        self.assertEqual(text.count("<svg"), 2)
+        self.assertEqual(text.count("<path"), 10)
+        self.assertIn("Families earning up to R$1,908 a month", text)
+
 
 if __name__ == "__main__":
     unittest.main()

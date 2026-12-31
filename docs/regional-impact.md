@@ -8,9 +8,10 @@ This is a first step on [issue 26](https://github.com/Tokens4Humanity/pricecast/
 python tools/regional_impact.py fetch
 python tools/regional_impact.py build > regional-impact.csv
 python tools/regional_impact.py page > regional-impact.html
+python tools/regional_impact.py map > regional-impact-map.html
 ```
 
-`fetch` saves the IBGE tables in a `pof` folder that Git ignores. `build` writes one row per region and income class. `page` writes the two tables below as a web page.
+`fetch` saves the IBGE tables and the map of the regions in a `pof` folder that Git ignores. `build` writes one row per region and income class. `page` writes the two tables below as a web page. `map` draws the food share of the poorest and the richest families on two maps of the regions, from the [IBGE map service](https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?intrarregiao=regiao&qualidade=minima&formato=application/vnd.geo%2Bjson).
 
 ## How much of the budget goes to food at home
 

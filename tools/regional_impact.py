@@ -6,11 +6,14 @@ Standard library only. See docs/regional-impact.md.
     python tools/regional_impact.py fetch
     python tools/regional_impact.py build > regional-impact.csv
     python tools/regional_impact.py page > regional-impact.html
+    python tools/regional_impact.py map > regional-impact-map.html
 """
 
 import argparse
 import csv
 import html
+import json
+import math
 import re
 import statistics
 import sys
@@ -23,6 +26,11 @@ from xml.etree import ElementTree
 POF_URL = (
     "https://ftp.ibge.gov.br/Orcamentos_Familiares/Pesquisa_de_Orcamentos_Familiares_2017_2018/"
     "Primeiros_resultados/tabelas_despesas/tabelas_despesas_xls_20191108.zip"
+)
+# IBGE's map of the five regions, lowest detail. Area codes 1 to 5 follow the order of REGIONS.
+GEO_URL = (
+    "https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR"
+    "?intrarregiao=regiao&qualidade=minima&formato=application/vnd.geo%2Bjson"
 )
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = Path("pof")
@@ -74,6 +82,9 @@ def fetch():
         target.write_bytes(response.read())
     with zipfile.ZipFile(target) as archive:
         archive.extractall(CACHE)
+    request = urllib.request.Request(GEO_URL, headers={"User-Agent": "PriceCast"})
+    with urllib.request.urlopen(request, timeout=120) as response:
+        (CACHE / "regions.geojson").write_bytes(response.read())
     print(f"Saved the IBGE tables in {CACHE}/", file=sys.stderr)
 
 
@@ -253,9 +264,96 @@ def page(rows):
     return "\n".join(out)
 
 
+def region_shapes(path=None):
+    """Region -> list of rings of (longitude, latitude), from the IBGE map saved by fetch."""
+    path = path or CACHE / "regions.geojson"
+    if not path.exists():
+        raise SystemExit(f"No region map in {CACHE}/. Run: python tools/regional_impact.py fetch")
+    names = dict(zip(map(str, range(1, 6)), REGIONS))
+    shapes = {}
+    for feature in json.loads(path.read_text(encoding="utf-8"))["features"]:
+        geometry = feature["geometry"]
+        polygons = geometry["coordinates"] if geometry["type"] == "MultiPolygon" else [geometry["coordinates"]]
+        shapes[names[str(feature["properties"]["codarea"])]] = [ring for polygon in polygons for ring in polygon]
+    if set(shapes) != set(REGIONS):
+        raise SystemExit("The region map does not have the five regions")
+    return shapes
+
+
+def svg_map(shapes, values, labels, top, width=380):
+    """One map of Brazil. Per region, values set the colour, up to top, and labels are lines of text."""
+    points = [p for rings in shapes.values() for ring in rings for p in ring]
+    west, east = min(p[0] for p in points), max(p[0] for p in points)
+    south, north = min(p[1] for p in points), max(p[1] for p in points)
+    squeeze = math.cos(math.radians((north + south) / 2))
+    scale = width / ((east - west) * squeeze)
+    height = round((north - south) * scale)
+
+    def xy(lon, lat):
+        return (lon - west) * squeeze * scale, (north - lat) * scale
+
+    out = [f"<svg viewBox='0 0 {width} {height}' width='{width}' height='{height}' role=img>"]
+    for region, rings in shapes.items():
+        path = " ".join("M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in map(lambda p: xy(*p), ring)) + "Z" for ring in rings)
+        out.append(
+            f"<path d='{path}' fill='{shade(values[region], top)}' stroke='#fff' stroke-width='1.5'>"
+            f"<title>{html.escape(region)}: {html.escape(', '.join(labels[region]))}</title></path>"
+        )
+    for region, rings in shapes.items():
+        ring = max(rings, key=len)
+        x = statistics.fmean(xy(*p)[0] for p in ring)
+        y = statistics.fmean(xy(*p)[1] for p in ring)
+        out.append(
+            f"<text x='{x:.0f}' y='{y:.0f}' text-anchor=middle font-size=12>"
+            f"<tspan x='{x:.0f}' font-weight=600>{html.escape(region)}</tspan>"
+            + "".join(f"<tspan x='{x:.0f}' dy=14>{html.escape(line)}</tspan>" for line in labels[region])
+            + "</text>"
+        )
+    out.append("</svg>")
+    return "".join(out)
+
+
+def map_page(rows, shapes):
+    by_region = {region: [r for r in rows if r["region"] == region] for region in REGIONS}
+    top = max(r["food_at_home_share_pct"] for r in rows)
+    rise = f"budget_points_if_{RISE}pct_rise"
+    panels = []
+    for title, pick in (("Families earning up to R$1,908 a month", 1), ("Families earning over R$23,850", -1)):
+        values = {region: chosen[pick]["food_at_home_share_pct"] for region, chosen in by_region.items()}
+        labels = {region: (f"{chosen[pick]['food_at_home_share_pct']:.1f}%",) for region, chosen in by_region.items()}
+        legend = "".join(
+            f"<tr><td>{html.escape(region)}</td><td>{chosen[pick]['food_at_home_share_pct']:.1f}%</td>"
+            f"<td>+{chosen[pick][rise]:.2f}</td></tr>"
+            for region, chosen in by_region.items()
+        )
+        panels.append(
+            f"<figure><figcaption>{html.escape(title)}</figcaption>{svg_map(shapes, values, labels, top)}"
+            f"<table><tr><th>Region</th><th>Food at home</th><th>Points if +{RISE}%</th></tr>{legend}</table></figure>"
+        )
+    return "\n".join(
+        [
+            "<!doctype html><html lang=en><meta charset=utf-8>",
+            "<meta name=viewport content='width=device-width,initial-scale=1'>",
+            "<title>Who feels a food price rise most in Brazil</title>",
+            "<style>body{font:15px/1.5 system-ui,sans-serif;max-width:64rem;margin:2rem auto;padding:0 1rem;color:#222}"
+            ".maps{display:flex;flex-wrap:wrap;gap:2.5rem}figure{margin:0}figcaption{font-weight:600;margin-bottom:.5rem}"
+            "table{border-collapse:collapse;margin-top:.5rem;font-size:13px}th,td{padding:.15rem .6rem;text-align:right}"
+            "th:first-child,td:first-child{text-align:left;padding-left:0}td{font-variant-numeric:tabular-nums}"
+            "svg{max-width:100%;height:auto}text{paint-order:stroke;stroke:#fff;stroke-width:3px}"
+            ".note{color:#555;font-size:13px}</style>",
+            "<h1>Who feels a food price rise most in Brazil</h1>",
+            f"<p>Share of the budget spent on food at home, and the points of budget a {RISE}% rise in food prices "
+            "would cost. Same colour scale on both maps.</p>",
+            f"<div class=maps>{''.join(panels)}</div>",
+            "<p class=note>Income in reais of January 2018. Sources: IBGE, POF 2017-2018, tables 1.2.1 to 1.2.5, "
+            "and the IBGE map of regions. See regional-impact.md for the limits.</p></html>",
+        ]
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("command", choices=["fetch", "build", "page"])
+    parser.add_argument("command", choices=["fetch", "build", "page", "map"])
     command = parser.parse_args().command
     sys.stdout.reconfigure(encoding="utf-8")
     if command == "fetch":
@@ -266,8 +364,10 @@ def main():
         writer = csv.DictWriter(sys.stdout, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    else:
+    elif command == "page":
         print(page(rows))
+    else:
+        print(map_page(rows, region_shapes()))
 
 
 if __name__ == "__main__":
