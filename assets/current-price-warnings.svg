@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 442" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" role="img" aria-label="Bars of right warnings out of 100, by method">
+<rect width="900" height="442" fill="#ffffff"/>
+<text x="24" y="38" font-size="19" fill="#191919" font-weight="600" text-anchor="start">Estimating today's price did not make the warnings better than simple retraining</text>
+<text x="24" y="64" font-size="14" fill="#666666" font-weight="400" text-anchor="start">Of every 100 warnings, how many were followed by a further rise of 10% or more in the next three months</text>
+<text x="24" y="84" font-size="14" fill="#666666" font-weight="400" text-anchor="start">Each method warned on about 12.3% of forecasts after weighting, 2023 to 2026</text>
+<line x1="300.0" x2="300.0" y1="110" y2="354" stroke="#e7e7e7"/>
+<text x="300.0" y="374" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">0</text>
+<line x1="472.0" x2="472.0" y1="110" y2="354" stroke="#e7e7e7"/>
+<text x="472.0" y="374" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">20</text>
+<line x1="644.0" x2="644.0" y1="110" y2="354" stroke="#e7e7e7"/>
+<text x="644.0" y="374" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">40</text>
+<line x1="816.0" x2="816.0" y1="110" y2="354" stroke="#e7e7e7"/>
+<text x="816.0" y="374" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">60</text>
+<text x="286" y="140" font-size="15" fill="#191919" font-weight="400" text-anchor="end">Guess: how often it usually rises</text>
+<path d="M300 118H629.3q4 0 4 4v26q0 4 -4 4H300z" fill="#b5b5b5"/>
+<text x="643.3" y="141" font-size="17" fill="#191919" font-weight="600" text-anchor="start">39</text>
+<text x="286" y="195" font-size="15" fill="#191919" font-weight="400" text-anchor="end">Current system</text>
+<text x="286" y="213" font-size="12.5" fill="#666666" font-weight="400" text-anchor="end">starts from the last published price</text>
+<path d="M300 180H700.6q4 0 4 4v26q0 4 -4 4H300z" fill="#b5b5b5"/>
+<text x="714.6" y="203" font-size="17" fill="#191919" font-weight="600" text-anchor="start">47</text>
+<text x="286" y="257" font-size="15" fill="#191919" font-weight="600" text-anchor="end">Estimate today's price, then warn</text>
+<text x="286" y="275" font-size="12.5" fill="#666666" font-weight="400" text-anchor="end">the idea tested here</text>
+<path d="M300 242H718.6q4 0 4 4v26q0 4 -4 4H300z" fill="#257de0"/>
+<text x="732.6" y="265" font-size="17" fill="#191919" font-weight="600" text-anchor="start">49</text>
+<text x="286" y="319" font-size="15" fill="#191919" font-weight="400" text-anchor="end">Retrained, no estimate</text>
+<text x="286" y="337" font-size="12.5" fill="#666666" font-weight="400" text-anchor="end">same model, taught the new question</text>
+<path d="M300 304H721.6q4 0 4 4v26q0 4 -4 4H300z" fill="#b5b5b5"/>
+<text x="735.6" y="327" font-size="17" fill="#191919" font-weight="600" text-anchor="start">49</text>
+<line x1="487.9" x2="487.9" y1="110" y2="354" stroke="#191919" stroke-width="1.5" stroke-dasharray="2 4"/>
+<text x="24" y="404" font-size="13" fill="#666666" font-weight="400" text-anchor="start">Dotted line: a rise of 10% follows 22 of every 100 forecasts, with or without a warning.</text>
+<text x="24" y="424" font-size="13" fill="#666666" font-weight="400" text-anchor="start">Source: World Food Programme prices, via the Humanitarian Data Exchange (CC BY 3.0 IGO). Our calculations.</text>
+</svg>

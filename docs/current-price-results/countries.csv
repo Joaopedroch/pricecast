@@ -1,0 +1,86 @@
+iso3,delay,months_estimate,gain_estimate,low_estimate,high_estimate,verdict_estimate,verdict_estimate_12,months_usual,gain_usual,low_usual,high_usual,verdict_usual,verdict_usual_12,months_current,gain_current,low_current,high_current,verdict_current,verdict_current_12,months_retrained,gain_retrained,low_retrained,high_retrained,verdict_retrained,verdict_retrained_12,months_retrained_usual,gain_retrained_usual,low_retrained_usual,high_retrained_usual,verdict_retrained_usual,verdict_retrained_usual_12
+AFG,0,0,,,,not tested,not tested,48,4.27,-1.56,10.10,not shown,not shown,48,-1.29,-3.05,0.47,not shown,not shown,48,3.13,-0.74,7.00,not shown,not shown,48,1.18,-2.17,4.52,not shown,not shown
+AGO,1,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested
+ARM,1,47,7.17,4.39,9.94,works,works,47,16.37,6.54,26.20,works,not shown,47,11.40,3.94,18.87,not shown,not shown,47,3.41,0.56,6.27,not shown,not shown,47,13.42,4.56,22.28,works,not shown
+BDI,3,46,12.37,10.79,13.95,works,works,46,11.58,8.43,14.73,works,works,46,10.67,6.60,14.75,works,not shown,46,1.68,0.69,2.66,not shown,not shown,46,10.07,6.71,13.43,works,works
+BEN,1,47,0.95,0.52,1.39,works,not shown,47,6.89,4.66,9.12,works,works,47,0.27,-0.98,1.52,not shown,not shown,47,-0.37,-0.98,0.24,not shown,not shown,47,7.23,4.96,9.50,works,works
+BFA,1,47,3.88,2.28,5.48,works,works,47,5.06,-0.80,10.91,not shown,not shown,47,0.73,-1.38,2.84,not shown,not shown,47,-1.23,-2.33,-0.13,not shown,not shown,47,6.21,0.42,12.00,not shown,not shown
+BGD,1,47,-0.74,-2.27,0.80,not shown,not shown,47,-1.94,-7.95,4.07,not shown,not shown,47,2.60,-0.90,6.10,not shown,not shown,47,-2.08,-5.00,0.84,not shown,not shown,47,0.14,-4.03,4.30,not shown,not shown
+BOL,2,46,3.04,0.62,5.46,not shown,not shown,46,6.20,0.01,12.40,not shown,not shown,46,-0.91,-3.49,1.68,not shown,not shown,46,0.04,-2.20,2.27,not shown,not shown,46,6.17,1.00,11.34,not shown,not shown
+BTN,1,20,4.67,,,not tested,not tested,15,-2.84,,,not tested,not tested,15,-9.80,,,not tested,not tested,15,-4.85,,,not tested,not tested,15,1.92,,,not tested,not tested
+CAF,1,47,4.38,3.59,5.16,works,works,47,20.78,17.28,24.28,works,works,47,4.26,0.94,7.58,not shown,not shown,47,0.11,-1.22,1.44,not shown,not shown,47,20.69,16.91,24.46,works,works
+CHN,1,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested
+CIV,1,45,0.67,-0.63,1.96,not shown,not shown,44,1.27,-3.14,5.68,not shown,not shown,44,1.87,0.05,3.70,not shown,not shown,44,0.63,-0.68,1.94,not shown,not shown,44,0.64,-4.02,5.31,not shown,not shown
+CMR,3,45,2.47,1.16,3.78,works,not shown,45,-0.95,-7.94,6.05,not shown,not shown,45,2.99,0.36,5.63,not shown,not shown,45,-1.15,-2.79,0.49,not shown,not shown,45,0.20,-7.49,7.89,not shown,not shown
+COD,3,34,1.38,0.22,2.55,not shown,not shown,28,4.22,-1.91,10.35,not shown,not shown,28,-2.90,-8.80,3.01,not shown,not shown,28,-0.17,-1.26,0.91,not shown,not shown,28,4.38,-2.13,10.90,not shown,not shown
+COG,3,36,1.95,-0.28,4.18,not shown,not shown,30,-1.56,-6.75,3.63,not shown,not shown,30,-1.64,-6.11,2.83,not shown,not shown,30,-0.10,-1.08,0.87,not shown,not shown,30,-1.46,-7.02,4.10,not shown,not shown
+COL,1,42,0.77,-1.16,2.70,not shown,not shown,42,12.57,6.69,18.45,works,works,42,0.90,-2.11,3.92,not shown,not shown,42,0.29,-0.86,1.45,not shown,not shown,42,12.31,6.53,18.10,works,works
+CPV,1,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested
+DJI,3,40,-0.00,-0.35,0.35,not shown,not shown,37,5.38,-2.50,13.25,not shown,not shown,37,-1.48,-4.32,1.36,not shown,not shown,37,0.59,-1.39,2.57,not shown,not shown,37,4.82,-3.69,13.32,not shown,not shown
+DOM,1,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested
+ECU,1,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested
+EGY,2,44,5.71,-0.37,11.80,not shown,not shown,43,11.66,-1.13,24.44,not shown,not shown,43,2.78,-4.76,10.32,not shown,not shown,43,-0.02,-9.40,9.35,not shown,not shown,43,11.68,-6.36,29.72,not shown,not shown
+ETH,1,45,0.40,-0.39,1.19,not shown,not shown,44,2.01,-0.48,4.49,not shown,not shown,44,2.25,0.34,4.16,not shown,not shown,44,1.26,0.01,2.51,not shown,not shown,44,0.76,-2.57,4.08,not shown,not shown
+GHA,1,7,-0.16,,,not tested,not tested,7,-7.93,,,not tested,not tested,7,-3.48,,,not tested,not tested,7,0.32,,,not tested,not tested,7,-8.27,,,not tested,not tested
+GIN,2,46,-0.43,-1.64,0.78,not shown,not shown,46,0.37,-1.96,2.69,not shown,not shown,46,0.88,-0.25,2.02,not shown,not shown,46,-0.57,-1.53,0.40,not shown,not shown,46,0.93,-1.70,3.56,not shown,not shown
+GMB,3,45,-0.02,-0.06,0.03,not shown,not shown,45,7.24,0.64,13.83,not shown,not shown,45,2.57,0.39,4.75,not shown,not shown,45,-2.46,-4.86,-0.05,not shown,not shown,45,9.46,1.16,17.76,not shown,not shown
+GNB,3,26,1.05,-0.25,2.34,not shown,not shown,26,3.86,0.31,7.40,not shown,not shown,26,1.57,-3.55,6.70,not shown,not shown,26,0.07,-1.37,1.50,not shown,not shown,26,3.79,1.09,6.50,not shown,not shown
+GTM,1,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested
+HND,1,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested
+HTI,1,22,-0.55,,,not tested,not tested,22,4.78,,,not tested,not tested,22,-0.41,,,not tested,not tested,22,-0.03,,,not tested,not tested,22,4.81,,,not tested,not tested
+IDN,1,47,-0.30,-2.45,1.84,not shown,not shown,47,2.71,-1.72,7.14,not shown,not shown,47,5.30,0.08,10.52,not shown,not shown,47,0.85,-0.67,2.36,not shown,not shown,47,1.88,-2.89,6.64,not shown,not shown
+IND,1,7,4.55,,,not tested,not tested,7,14.27,,,not tested,not tested,7,3.32,,,not tested,not tested,7,-0.00,,,not tested,not tested,7,14.27,,,not tested,not tested
+IRQ,1,45,0.41,-0.03,0.84,not shown,not shown,44,4.71,1.60,7.82,works,not shown,44,1.23,-0.79,3.24,not shown,not shown,44,-0.33,-0.86,0.20,not shown,not shown,44,5.02,2.25,7.79,works,not shown
+JOR,1,47,6.19,2.96,9.43,works,not shown,47,6.96,-4.86,18.77,not shown,not shown,47,10.23,3.31,17.15,not shown,not shown,47,1.45,-0.34,3.24,not shown,not shown,47,5.59,-5.87,17.05,not shown,not shown
+JPN,1,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested
+KAZ,1,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested
+KEN,1,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested
+KGZ,1,47,0.31,-1.11,1.73,not shown,not shown,47,2.76,-1.78,7.30,not shown,not shown,47,4.72,0.71,8.73,not shown,not shown,47,0.45,-0.43,1.32,not shown,not shown,47,2.32,-1.92,6.57,not shown,not shown
+KHM,3,37,-0.59,-3.96,2.77,not shown,not shown,35,10.08,0.39,19.78,not shown,not shown,35,0.60,-5.79,6.99,not shown,not shown,35,-2.55,-8.89,3.78,not shown,not shown,35,12.32,3.55,21.09,not shown,not shown
+LAO,1,44,-0.41,-3.66,2.85,not shown,not shown,44,8.53,2.01,15.05,not shown,not shown,44,0.08,-3.08,3.25,not shown,not shown,44,-0.68,-2.73,1.37,not shown,not shown,44,9.15,1.60,16.69,not shown,not shown
+LBN,2,46,1.43,-3.60,6.46,not shown,not shown,46,16.37,-6.88,39.61,not shown,not shown,46,-16.38,-41.92,9.16,not shown,not shown,46,-6.48,-10.71,-2.26,not shown,not shown,46,21.46,-1.79,44.71,not shown,not shown
+LBR,1,33,2.56,0.78,4.33,works,not shown,27,8.50,3.67,13.32,works,not shown,27,4.37,0.90,7.84,not shown,not shown,27,-0.55,-1.94,0.85,not shown,not shown,27,9.00,4.58,13.41,works,not shown
+LBY,1,35,0.99,0.33,1.65,works,not shown,26,1.44,-0.51,3.38,not shown,not shown,26,-2.07,-6.76,2.62,not shown,not shown,26,-0.77,-2.06,0.51,not shown,not shown,26,2.19,-0.10,4.49,not shown,not shown
+LKA,1,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested
+LSO,2,46,4.41,0.95,7.87,not shown,not shown,46,-3.14,-18.47,12.19,not shown,not shown,46,3.03,-3.17,9.24,not shown,not shown,46,-1.70,-6.55,3.16,not shown,not shown,46,-1.42,-11.86,9.02,not shown,not shown
+MDA,1,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested
+MDG,1,44,1.25,0.16,2.34,not shown,not shown,42,5.62,-0.58,11.82,not shown,not shown,42,0.53,-3.35,4.42,not shown,not shown,42,-0.40,-1.79,0.99,not shown,not shown,42,6.00,-0.13,12.13,not shown,not shown
+MEX,1,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested
+MLI,2,44,2.79,0.63,4.96,not shown,not shown,43,6.62,2.83,10.42,works,not shown,43,1.61,-1.43,4.64,not shown,not shown,43,-0.29,-1.41,0.84,not shown,not shown,43,6.89,3.21,10.58,works,not shown
+MMR,1,45,1.54,0.15,2.92,not shown,not shown,44,7.90,3.77,12.04,works,not shown,44,4.32,0.96,7.69,not shown,not shown,44,1.54,-0.37,3.45,not shown,not shown,44,6.47,3.17,9.76,works,not shown
+MNG,1,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested
+MOZ,1,13,-0.85,,,not tested,not tested,12,3.13,,,not tested,not tested,12,-2.36,,,not tested,not tested,12,0.08,,,not tested,not tested,12,3.06,,,not tested,not tested
+MRT,2,46,0.39,-0.71,1.49,not shown,not shown,46,0.18,-2.80,3.16,not shown,not shown,46,0.35,-0.92,1.63,not shown,not shown,46,-0.54,-1.33,0.24,not shown,not shown,46,0.72,-2.77,4.20,not shown,not shown
+MWI,1,37,5.88,3.86,7.90,works,works,32,0.62,-10.18,11.41,not shown,not shown,32,0.96,-4.92,6.85,not shown,not shown,32,-3.02,-5.66,-0.39,not shown,not shown,32,3.54,-7.18,14.26,not shown,not shown
+NAM,1,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested
+NER,1,47,8.79,5.26,12.32,works,works,47,8.04,0.09,16.00,not shown,not shown,47,-0.79,-3.42,1.84,not shown,not shown,47,-2.20,-4.28,-0.13,not shown,not shown,47,10.03,2.54,17.51,not shown,not shown
+NGA,1,45,2.22,-0.56,4.99,not shown,not shown,42,4.34,-6.37,15.05,not shown,not shown,42,-1.56,-11.66,8.53,not shown,not shown,42,-2.41,-5.10,0.27,not shown,not shown,42,6.59,-2.84,16.02,not shown,not shown
+NIC,1,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested
+NPL,1,43,-0.10,-0.78,0.59,not shown,not shown,41,7.36,5.24,9.48,works,works,41,0.86,-0.77,2.49,not shown,not shown,41,0.17,-0.17,0.52,not shown,not shown,41,7.20,5.19,9.21,works,works
+PAK,2,46,2.05,0.47,3.63,not shown,not shown,46,5.31,1.70,8.93,works,not shown,46,-2.41,-5.50,0.67,not shown,not shown,46,0.20,-2.86,3.25,not shown,not shown,46,5.13,3.23,7.03,works,not shown
+PAN,1,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested
+PER,1,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested
+PHL,1,47,2.58,1.32,3.84,works,works,47,5.90,3.83,7.98,works,works,47,1.34,-1.49,4.17,not shown,not shown,47,0.58,-0.37,1.53,not shown,not shown,47,5.35,3.23,7.47,works,works
+PRY,1,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested
+PSE,1,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested
+RUS,1,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested
+RWA,1,44,3.42,2.36,4.48,works,works,44,6.05,2.63,9.47,works,not shown,44,2.43,-0.38,5.23,not shown,not shown,44,-0.56,-1.17,0.06,not shown,not shown,44,6.57,3.02,10.11,works,not shown
+SDN,1,47,2.23,0.27,4.18,not shown,not shown,47,-4.31,-9.41,0.78,not shown,not shown,47,7.53,1.25,13.81,not shown,not shown,47,1.34,-1.61,4.29,not shown,not shown,47,-5.73,-12.44,0.98,not shown,not shown
+SEN,2,46,2.33,1.70,2.96,works,works,46,4.77,1.10,8.44,not shown,not shown,46,-2.13,-3.68,-0.58,not shown,not shown,46,-1.12,-2.15,-0.10,not shown,not shown,46,5.83,2.47,9.19,works,not shown
+SLE,3,43,-0.03,-0.78,0.72,not shown,not shown,42,1.57,-1.57,4.71,not shown,not shown,42,3.60,0.42,6.78,not shown,not shown,42,1.84,0.22,3.46,not shown,not shown,42,-0.27,-3.86,3.32,not shown,not shown
+SLV,1,5,-4.64,,,not tested,not tested,2,-4.99,,,not tested,not tested,2,6.40,,,not tested,not tested,2,0.77,,,not tested,not tested,2,-5.81,,,not tested,not tested
+SOM,1,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested
+SSD,1,47,3.31,1.69,4.92,works,works,47,3.05,-2.94,9.04,not shown,not shown,47,2.27,-4.11,8.65,not shown,not shown,47,0.89,-1.09,2.87,not shown,not shown,47,2.18,-3.46,7.81,not shown,not shown
+SWZ,3,37,-0.69,-2.20,0.82,not shown,not shown,35,8.91,5.79,12.04,works,works,35,2.99,-0.79,6.78,not shown,not shown,35,-4.13,-7.09,-1.17,not shown,not shown,35,12.53,8.87,16.18,works,works
+SYR,1,40,2.72,0.57,4.88,not shown,not shown,39,4.09,-4.67,12.84,not shown,not shown,39,-0.22,-8.51,8.08,not shown,not shown,39,-0.97,-3.60,1.65,not shown,not shown,39,5.01,-5.44,15.46,not shown,not shown
+TCD,2,46,4.80,3.20,6.40,works,works,46,8.05,2.95,13.16,works,not shown,46,5.28,1.06,9.51,not shown,not shown,46,0.13,-0.79,1.05,not shown,not shown,46,7.93,2.65,13.22,works,not shown
+TGO,1,47,0.37,-0.51,1.25,not shown,not shown,47,3.37,-1.37,8.10,not shown,not shown,47,-0.17,-2.25,1.91,not shown,not shown,47,-0.22,-1.17,0.74,not shown,not shown,47,3.58,-0.61,7.76,not shown,not shown
+TJK,0,0,,,,not tested,not tested,48,11.58,7.68,15.47,works,works,48,0.40,-1.38,2.18,not shown,not shown,48,0.38,-1.65,2.41,not shown,not shown,48,11.24,6.65,15.83,works,not shown
+TLS,3,43,1.44,-0.04,2.92,not shown,not shown,43,3.16,-0.58,6.89,not shown,not shown,43,0.84,-1.41,3.10,not shown,not shown,43,-1.55,-2.95,-0.14,not shown,not shown,43,4.63,0.03,9.24,not shown,not shown
+TUR,1,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested
+TZA,1,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested
+UGA,2,46,3.45,1.91,4.98,works,not shown,46,6.05,2.44,9.66,works,not shown,46,3.74,-0.62,8.09,not shown,not shown,46,-0.19,-0.90,0.52,not shown,not shown,46,6.23,2.52,9.93,works,not shown
+UKR,2,46,7.31,3.10,11.53,works,not shown,46,-1.36,-5.94,3.22,not shown,not shown,46,0.09,-2.14,2.33,not shown,not shown,46,-1.32,-3.54,0.90,not shown,not shown,46,-0.04,-4.46,4.37,not shown,not shown
+YEM,2,44,0.95,-2.52,4.43,not shown,not shown,43,1.84,-2.85,6.53,not shown,not shown,43,1.68,-3.49,6.85,not shown,not shown,43,-1.30,-3.53,0.93,not shown,not shown,43,3.10,-1.13,7.33,not shown,not shown
+ZMB,1,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested
+ZWE,1,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested,0,,,,not tested,not tested
