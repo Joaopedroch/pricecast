@@ -36,6 +36,12 @@ The newer v2 model disagrees. It gives no warning for any of the five foods. [Co
 
 [When coffee jumps in price, how long does it stay expensive?](docs/coffee-spikes.md) In 16 capitals since 1995, only 16 of 180 jumps were over within six months. That is about as rare as luck would make it.
 
+[Did the war at Hormuz reach food prices in Brazil?](docs/war-to-plate.md) From 1 March 2026, ships almost stopped at the Strait of Hormuz, the way out for about a fifth of the world's oil. The shock reached the diesel pump in Brazil in about a week. Whether it reached the plate, we cannot tell. If it did, it was less than 7.9 cents of a real per kilo for each 1,000 km of road by April to June 2026. A slow arrival would look like no arrival.
+
+<p align="center">
+  <a href="docs/war-to-plate.md"><picture><source media="(max-width: 600px)" srcset="assets/war-to-plate-phone.png"><img src="assets/war-to-plate.png" width="100%" alt="One time line from December 2025 to December 2026 with five lanes. Ships through Hormuz almost stop from 1 March: 78 a day in February, 3 in March. Oil and fertilizer rise in March. Diesel in Brazil rises one week after the ships, from R$ 6.15 to 6.89 a litre. Food in the shop has two hatched boxes with a question mark, because &quot;nothing arrived&quot; and &quot;all the fuel cost arrived&quot; both fit inside them."></picture></a>
+</p>
+
 ## Try it in your city
 
 1. **Choose a basket.** List five staples, their quantities, currency, location and public price sources. Keep the product sizes and units consistent.
