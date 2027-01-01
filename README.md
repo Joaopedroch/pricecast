@@ -62,6 +62,7 @@ A second question comes from [@victorrennan1](https://github.com/orgs/Tokens4Hum
 [Who feels a food price rise most?](docs/regional-impact.md) A poor family in the North or Northeast spends about 22% of its budget on food at home. In the Southeast, the richest spend 5%.
 
 Would following the rice warnings save a family money? [In São Paulo, about R$2.40 a year](docs/rice-alerts.md).
+Buying ahead after any price rise, with no model, saved as much.
 
 Not every idea works. Before adding weather data to a forecast, see [what we tried and why we left it out](docs/experiments/weather/llm-thought-process.md).
 

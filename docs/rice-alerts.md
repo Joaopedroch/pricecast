@@ -1,12 +1,12 @@
 # Would a family save money by following our rice alerts?
 
-**In São Paulo, yes, but only about R$2.40 a year.** That is 1% of the rice bill of a household that buys 5 kg a month. The alerts picked good moments, better than chance would. The amount is too small to matter much to a family.
+**In São Paulo, yes, but only about R$2.40 a year.** That is 1% of the rice bill of a household that buys 5 kg a month. The alerts picked good moments, better than chance would. But a rule with no model did as well in total: buying ahead whenever rice got more expensive last month saved R$25.55 over the ten years, against R$24.10. It needed three times as many purchases ahead. Either amount is too small to matter much to a family.
 
 This answers [issue 14](https://github.com/Tokens4Humanity/pricecast/issues/14). [`tools/buy_ahead.py`](../tools/buy_ahead.py) replays the household. It needs Python 3.11 or later and no packages.
 
 ## The household
 
-The rules were fixed before any saving was computed.
+The rules were fixed before any saving was computed. One comparison came later, on December 31, after we had seen the results: buying ahead after a price rise.
 
 - **Same rice, same stock.** It buys and eats 5 kg every month, from January 2017 to November 2026: 119 purchases that cost R$2,434. Every rule buys the same total and ends with the same stock.
 - **One purchase per alert.** An alert made in February uses the January price and is about April. The household buys April's rice in February, along with February's own, and buys nothing in April. It never has more than two extra bags at home.
@@ -20,6 +20,7 @@ The rules were fixed before any saving was computed.
 | **v2 alert** | **15** | **24.10** | **2.43** | **1.0%** | **11.95** | **53.40** |
 | v1 alert | 28 | 29.55 | 2.98 | 1.2% | 16.05 | 60.80 |
 | After a price drop | 65 | -7.00 | -0.71 | -0.3% | -3.05 | 59.45 |
+| After a price rise (added later) | 48 | 25.55 | 2.58 | 1.0% | 13.10 | 61.30 |
 | Always ahead, every month | 119 | 19.05 | 1.92 | 0.8% | 10.20 | 61.30 |
 | Knowing every price | 55 | 60.15 | 6.07 | 2.5% | 34.25 | 59.65 |
 
@@ -27,6 +28,7 @@ The rules were fixed before any saving was computed.
 - **Worst year.** v2 never lost money in a calendar year. It saved in six years and gave no alert in the other four. The worst year of v1 was 2017, at -R$0.35.
 - **Most of it is one episode.** 2020 gives R$12.80 of the R$24.10. The 15 alerts form only five separate groups.
 - **Buying after a price drop loses money.** Rice that got cheaper often kept getting cheaper.
+- **Buying after a price rise saves as much as the alert.** It moved 48 purchases instead of 15 and saved R$0.53 on each instead of R$1.61. It lost money in four of the ten years. The worst was 2025, at -R$2.45. With room for one extra bag it saved R$15.00, against R$14.75 for the alert. Fourteen of the 15 alerts came after a rise, and those 14 saved R$23.00. So the model picks the better rises, but it does not add to the total.
 - **Even perfect knowledge is worth little.** Knowing every price in advance would have saved R$6 a year.
 
 ## At what cash limit does the alert stop helping?
@@ -49,11 +51,13 @@ v2 was built on São Paulo, so the [15 other capitals](brazil-capitals-v2.md) ar
 | --- | ---: | ---: | ---: |
 | v2 alert (11 purchases moved) | 20.97 | 9.60 | 1.89 |
 | After a price drop | -13.00 | -6.03 | -0.23 |
+| After a price rise (56 purchases moved) | 32.84 | 16.00 | 0.59 |
 | Always ahead, every month | 20.64 | 10.63 | 0.17 |
 
-- **All 15 saved money,** from R$10.00 in Porto Alegre to R$31.75 in Florianópolis over the whole period, also when buying a month late.
-- **It was not just luck.** We moved the alerts of all capitals together to 108 other positions in the calendar. None saved as much (p = 0.009, the smallest this test can give). The same holds for São Paulo alone.
-- **Buying ahead every month saves the same total,** because rice got more expensive over these years. It takes ten times as many purchases ahead. There, the advantage of the alert is less rice at home, not a larger total.
+- **All 15 saved money,** from R$10.00 in Porto Alegre to R$31.75 in Florianópolis over the whole period, also when buying a month late. But 2020 alone gives 70% of it. Without 2020, the average is R$6.37.
+- **Some false alarms cost money there.** Of 62 false alarms, 12 lost money, R$6.90 in all. Together, the 62 still saved R$38.75.
+- **It was not just luck.** We moved the alerts of all capitals together to 108 other positions in the calendar. None saved as much (p = 0.009, the smallest this test can give). The same holds for São Paulo alone. The test does not show that the model is needed: buying after a price rise passes it too, with the same p.
+- **Two rules with no model save as much or more.** Buying ahead every month saves the same total, because rice got more expensive over these years. Buying ahead after a price rise saved more than the alert in all 15 capitals. They take ten and five times as many purchases ahead. The advantage of the alert is less rice at home, not a larger total.
 
 ## Limits
 
