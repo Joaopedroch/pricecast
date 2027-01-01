@@ -105,11 +105,13 @@ A later test [trained the five fresh foods on all 16 capitals together](experime
 
 ```sh
 pip install -r requirements-v2.txt
-python tools/dieese_forecast.py fetch natal
+python tools/dieese_forecast.py fetch natal --through 2026-11
 # Save the World Bank monthly file as prices/dieese-v2/worldbank-pink-sheet-2026-12.xlsx
 python tools/basket_forecast.py backtest prices/dieese-v2/natal.html
-python tools/basket_forecast.py forecast prices/dieese-v2/natal.html
+python tools/basket_forecast.py forecast prices/dieese-v2/natal.html --made 2026-12-29
 ```
+
+These commands repeat the February 2027 forecast. For a new one, leave out `--through` and `--made`. The World Bank file and the exchange rates must then reach the last month DIEESE has published, or the tool stops.
 
 Each city takes about 45 seconds on 8 cores. You can pass several files at once, and `--out` saves the forecasts. The file name must be the city name, as `fetch` saves it. The World Bank file is on its [commodity markets page](https://www.worldbank.org/en/research/commodity-markets). Run with Python 3.12, scikit-learn 1.10.0 and pandas 3.1.2. Other versions may move a value slightly.
 
