@@ -117,6 +117,9 @@ class Rows(unittest.TestCase):
         self.assertEqual(low["budget_points_high"], 2.0)
         self.assertEqual(low[f"budget_points_if_{ri.RISE}pct_rise"], 1.0)
 
+    def test_forecast_link_works_outside_the_docs_directory(self):
+        self.assertIn("href='https://github.com/Tokens4Humanity/pricecast/blob/main/docs/whole-basket.md'", ri.page(self.rows()))
+
     def test_page_lists_every_region(self):
         text = ri.page(self.rows())
         for region in ri.REGIONS:

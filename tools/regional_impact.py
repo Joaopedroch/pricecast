@@ -192,7 +192,7 @@ def build_rows(data, changes):
 
 def shade(value, top):
     level = min(max(value / top, 0), 1)
-    return f"rgb({round(250 - 105 * level)},{round(240 - 150 * level)},{round(228 - 180 * level)})"
+    return f"rgb({round(250 - 70 * level)},{round(240 - 110 * level)},{round(228 - 142 * level)})"
 
 
 def page(rows):
@@ -205,8 +205,8 @@ def page(rows):
         "<meta name=viewport content='width=device-width,initial-scale=1'>",
         "<title>Who feels a food price rise most in Brazil</title>",
         "<style>body{font:15px/1.5 system-ui,sans-serif;max-width:64rem;margin:2rem auto;padding:0 1rem;color:#222}"
-        "table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{padding:.4rem .5rem;text-align:right}"
-        "th{font-weight:600;font-size:13px;vertical-align:bottom}th:first-child,td:first-child{text-align:left}"
+        "table{border-collapse:separate;border-spacing:0;width:100%;margin:1rem 0}th,td{padding:.4rem .5rem;text-align:right}"
+        "th{font-weight:600;font-size:13px;vertical-align:bottom}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#fff;box-shadow:4px 0 #fff}"
         "td{font-variant-numeric:tabular-nums;white-space:nowrap}.wrap{overflow-x:auto}.note{color:#555;font-size:13px}</style>",
         "<h1>Who feels a food price rise most in Brazil</h1>",
         "<p>Share of a family's consumption spending that goes to food bought for the home, by region and monthly "
@@ -247,7 +247,7 @@ def page(rows):
     out.append("</table></div>")
     out.append(
         "<p class=note>The basket change is the average over each region's capitals in "
-        "<a href='whole-basket.md'>the whole-basket forecast</a>. It assumes all food bought for the home moves "
+        "<a href='https://github.com/Tokens4Humanity/pricecast/blob/main/docs/whole-basket.md'>the whole-basket forecast</a>. It assumes all food bought for the home moves "
         "like the basket's foods.</p></html>"
     )
     return "\n".join(out)
