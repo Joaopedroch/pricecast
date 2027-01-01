@@ -191,7 +191,7 @@
    "every": "month",
    "source": "Comex Stat, Ministry of Development, Industry, Trade and Services, product code 31021010, price at the port of origin (FOB)",
    "url": "https://comexstat.mdic.gov.br/",
-   "terms": "Data published by the federal government is free to use (Decree 8,777 of 2016, article 4). The site's footer says CC BY-ND 3.0. Whether a chart and a table count as a derivative is not settled. Changed here: value divided by weight.",
+   "terms": "MDIC permits calculations and redistribution of trade data, including commercial use, with source credit. See MDIC FAQ, questions 25 and 26 at https://www.gov.br/mdic/pt-br/assuntos/comercio-exterior/estatisticas/perguntas-frequentes-faq/ We calculated the price by dividing value by weight.",
    "woke": "2026-03",
    "normal": {
     "low": 369.0,
