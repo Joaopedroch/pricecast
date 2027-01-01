@@ -24,7 +24,8 @@ def draw(final):
     bottom = y + STEP * len(table)
     text(24, 38, "Estimating today's price did not make the warnings better than simple retraining", 19, INK, 600)
     text(24, 64, "Of every 100 warnings, how many were followed by a further rise of 10% or more in the next three months", 14, SOFT)
-    text(24, 84, "Every method gives the same number of warnings. 62 countries, 2023 to 2026", 14, SOFT)
+    rate = table[1][2]["share warned"]
+    text(24, 84, f"Each method warned on about {rate:.1%} of forecasts after weighting, 2023 to 2026", 14, SOFT)
     for value in (0, 20, 40, 60):
         x = LEFT + value * SCALE
         lines.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{y - 8}" y2="{bottom - 12}" stroke="{GRID}"/>')

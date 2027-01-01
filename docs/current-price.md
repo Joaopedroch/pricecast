@@ -1,6 +1,6 @@
 # If we estimate today's price first, do warnings get better?
 
-**No.** We can estimate today's price a little better than "the last published price, unchanged" (2.3% less error, 90% interval 1.6 to 3.0). But that estimate did not improve the warnings. A model that was simply retrained on the right question, with no estimate, did as well: adding the estimate made its error 0.4% larger, a difference that could be chance (−1.1 to 0.1 in gain). At the same number of warnings, 49% were right with the estimate, 49% with retraining alone, and 47% with the current system. Our [plan](current-price-plan.md), written before any score, asked for at least 3 points more than the current system. We got 2. So by our own rule the idea failed, and **no new forecasts go on record**.
+**No.** We can estimate today's price a little better than "the last published price, unchanged" (2.3% less error, 90% interval 1.6 to 3.0). But that estimate did not improve the warnings. A model that was simply retrained on the right question, with no estimate, did as well: adding the estimate made its error 0.4% larger, a difference that could be chance (−1.1 to 0.1 in gain). At the same weighted warning rate, 49% were right with the estimate, 49% with retraining alone, and 47% with the current system. Our [plan](current-price-plan.md), written before any score, asked for at least 3 points more than the current system. We got 2. So by our own rule the idea failed, and **no new forecasts go on record**.
 
 These are results for 2023 to 2026, years this project had already looked at. They are not unseen years. **No person has checked them yet.**
 
@@ -37,7 +37,7 @@ It did better than the unchanged price in 41 of 51 countries. In 18 of them the 
 
 ### The warnings
 
-Less error is measured with the Brier score. Every method gives the same number of warnings on the same forecasts.
+Less error is measured with the Brier score. Each method warns on roughly 12.26% of forecasts after weighting. Each country and month gets equal weight, divided equally among foods and then among their markets. The raw counts differ. The current system issued 50,583 warnings, retraining alone issued 49,292 and adding the estimate issued 49,729.
 
 | Method | Less error than the usual rate | Right | Rises caught | Already up 10% |
 | --- | ---: | ---: | ---: | ---: |
@@ -68,7 +68,7 @@ The retrained model meets rule 2 but not rule 4: +2.4 points (0.1 to 4.6). The p
 
 ### By age of the last published price
 
-Share of warnings that were right, at the same number of warnings:
+We matched the weighted warning rate within each age group and measured the share of warnings that were right.
 
 | Age | Forecasts | Current system | Retrained | Estimate, then forecast |
 | --- | ---: | ---: | ---: | ---: |
@@ -159,7 +159,7 @@ Their move, added to our last published price, was further from the truth than n
 - **Four years hold few separate price shocks.** The intervals redraw countries and 12-month blocks, so foods and months that move together stay together. That helps only as far as four years can.
 - **Each country has one delay,** so the table by age also compares different countries.
 - **A few countries weigh a lot.** South Sudan and Sudan hold about a fifth of the new warnings.
-- **The number of warnings was matched over all four years at once.** That compares rankings. It is not a cutoff someone could have set in advance.
+- **The overall comparison matched the weighted warning rate across all four years.** That compares rankings. It is not a cutoff someone could have set in advance.
 - **Exchange rates were left out.** The monthly file of the International Monetary Fund arrives about as late as the prices.
 - **We tested one family of models.** Another kind of estimate could do better.
 
